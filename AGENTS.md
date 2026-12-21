@@ -1,35 +1,33 @@
 # SMW LAN World — Architecture & Coding Conventions
 
 ## Goal
-A Super Mario World–inspired 2D platformer in Godot 4.8 designed for LAN party free-roam:
-- Every player plays independently on their own screen (no shared screen, no turn waiting).
-- Players can explore different areas simultaneously or meet in the same area, see each other, and interact (head-bounce, shared blocks, coins, enemies).
+A Super Mario World–complete (and beyond) 2D platformer in Godot 4.8 designed for 4+ player LAN party free-roam (architectural analogue: *SM64 Coop Deluxe*):
+- Every player plays independently on their own screen (no shared screen, no host compositing, no turn waiting).
+- Players explore different areas simultaneously or meet in the same area, see each other, and interact in real time.
+- **Build Order**: Game + faithful SMW physics + rock-solid netcode + handcrafted levels FIRST; 3-Tier Intentional AI Generation (Intent Brief -> Deterministic Spine -> Realization + Validator) bolts on in Phase 11.
+
+## Quality Bar (Important)
+- **Validity is table stakes, not the target.** Levels and mechanics must feel **intentional** and authentically **Super Mario World** (physics constants calibrated to SMW Central documentation).
+- **Clean-room assets only**: Never commit ROM-derived binary data or copyrighted rips to this repo.
 
 ## Engine & Style Rules
-- **Engine**: Godot 4.8 (GDScript 2.0). Never use Godot 3 syntax (use `move_and_slide()`, `super()`, `@export`, `@rpc`, `Vector2i`, etc.).
-- **Viewport**: 640x360 virtual resolution, `canvas_items` stretch mode, `keep` aspect, crisp pixel feel.
-- **No external binary assets** in Milestone 1: build visuals procedurally using `_draw()`, `Polygon2D`, `ColorRect`, `Label`, etc.
+- **Engine**: Godot 4.8 (GDScript 2.0). Never use Godot 3 syntax (use `move_and_slide()`, `super()`, `@export`, `@rpc`, `Vector2i`, `TileMapLayer`, etc.).
+- **Viewport & Grid**: `16x16` tile grid, `640x360` virtual resolution, `canvas_items` stretch, `keep` aspect, `Nearest` texture filter.
 - **Minimal `.tscn` files**: Keep `scenes/main.tscn` minimal; construct nodes cleanly in GDScript to avoid fragile `.tscn` sub-resource IDs.
-- **Avoid unused variable warnings** and keep code clean, modular, and strictly typed where practical.
+- **Zero warnings**: Avoid unused variables/parameters and use clear static typing.
 
 ## Collision Layers
-- Layer 1 (bit `1`): `World` (solid ground, walls, pipes, solid blocks)
-- Layer 2 (bit `2`): `OneWay` (one-way semisolid platforms)
+- Layer 1 (bit `1`): `World` (solid terrain, slopes, pipes, solid blocks)
+- Layer 2 (bit `2`): `OneWay` (one-way semisolid ledges & clouds)
 - Layer 3 (bit `4`): `Player` (player CharacterBody2D)
-- Layer 4 (bit `8`): `Enemy` (stompable enemies)
-- Layer 5 (bit `16`): `Interactable` (warp portals, coins, triggers)
+- Layer 4 (bit `8`): `Enemy` (enemies, bosses, active shells)
+- Layer 5 (bit `16`): `Interactable` (warps, coins, switches, checkpoints, keyholes)
+- Layer 6 (bit `32`): `Hazard` (spikes, lava, munchers, firebars)
+- Layer 7 (bit `64`): `Carryable` (shells, P-switches, keys, springboards)
+- Layer 8 (bit `128`): `Water` / `Climbable` (water volumes, vines, fences)
 
 ## Multi-Area Free-Roam Architecture
-- Each area has a deterministic `index` and `world_offset = Vector2(index * 32768.0, 0.0)`.
-- Area coordinates in `AreaRegistry` are local to the area origin `(0, 0)` and shifted by `world_offset` in world space.
-- All peers instantiate the areas at their deterministic `world_offset` so coordinates match identically across host and clients with zero translation drift.
-- Each local player's `Camera2D` clamps to their current area's `bounds` shifted by `world_offset`, so players in different areas never see or collide with each other, while players in the same area naturally share physics, blocks, coins, enemies, and player-to-player interactions.
+- Deterministic 2D spatial grid slots: `world_offset = Vector2((slot_id % 16) * 32768.0, (slot_id / 16) * 32768.0)`.
+- `ENetMultiplayerPeer` (UDP `42420`) + UDP LAN discovery (`42421`) + `MultiplayerSpawner` / `MultiplayerSynchronizer`, host-authoritative.
+- Each local player's `Camera2D` clamps strictly to their current area's `bounds + world_offset`.
 - Warping moves only the warping player to the destination area's `world_offset + spawn_point` and updates their `area_id` in `NetworkManager`.
-
-## Autoloads
-1. `AreaRegistry` (`res://autoload/area_registry.gd`)
-2. `NetworkManager` (`res://autoload/network_manager.gd`)
-
-## Default Network Ports
-- Game ENet port: `42420`
-- LAN UDP discovery broadcast port: `42421`

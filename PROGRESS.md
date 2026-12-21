@@ -106,13 +106,13 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [ ] M83 — Live Friend Spectator Camera
 - [ ] M84 — End-of-Session LAN Party Awards Screen
 
-## Phase 11: Beyond SMW — Live Level Editor & Endless Star Road
-- [ ] M85 — In-Game 16x16 Level Editor + Instant Playtest
-- [ ] M86 — Collaborative LAN Co-Editing
-- [ ] M87 — Custom Stage & World Pack Browser + Auto LAN Transfer
-- [ ] M88 — Procedural Seeded Stage Generator
-- [ ] M89 — Endless Star Road Co-op Gauntlet
-- [ ] M90 — Custom PNG Tileset & Sprite Mod Loader
+## Phase 11: Intentional 3-Tier AI World Generation & Live Level Editor
+- [ ] M85 — Tier 1: Intent Layer Brief Schema & Pluggable `IntentProvider`
+- [ ] M86 — Tier 2: Deterministic Spine Compiler (`SpineCompiler`)
+- [ ] M87 — Tier 3: Spine-Anchored Realization Layer (`StageRealizer`)
+- [ ] M88 — Physics Reachability & Intentionality Validator + Curation Loop
+- [ ] M89 — Live AI Frontier ("Endless Star Road" Streaming Generated Areas)
+- [ ] M90 — Collaborative LAN Level Editor, Custom Packs & Mod Loader
 - [ ] M91 — Always-On Dedicated Server Admin CLI & Dashboard
 
 ## Phase 12: Hardening, Performance & Release Packaging

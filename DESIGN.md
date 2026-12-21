@@ -1,62 +1,55 @@
-# SMW LAN World — Master Design Document & 96-Milestone Build Plan
+# SMW LAN World — Master Design Document & 96-Milestone Build Plan (v3)
 
-## 1. Vision & Design Pillars
+## 1. Vision, Precedent & Core Pillars
 
-**SMW LAN World** is an open-ended, **Super Mario World–complete (and beyond)** 2D platformer built in **Godot 4.8** from the ground up for **LAN party free-roam**:
+**SMW LAN World** is an open-ended, **Super Mario World–complete (and beyond)** 2D platformer built in **Godot 4.8** for **4+ player LAN party free-roam** (architectural analogue: ***SM64 Coop Deluxe***):
 
-1. **Zero-Friction Independent Free-Roam**: Up to 16 players on LAN roam completely independently across any stage, sub-area, or the Overworld Map—no shared camera, no tethering, no waiting for turns.
-2. **Seamless Shared Presence**: The instant two or more players enter the same area, they see each other and interact in real time—bouncing off heads, tossing friends or shells, triggering switches, fighting bosses, and discovering secret exits together.
-3. **Configurable Party Rules**: The host controls the exact flavor of multiplayer chaos (solid player collision, head-bouncing, grab/throw teammates, shared vs. personal pickups, friendly shell hits, warp-to-friend).
-4. **Shared World Progression, Personal Loadout**: Switch Palaces, secret exits, Overworld paths, and Dragon Coin/Star totals unlock live for the whole party and persist in the host's world save; power-ups, Reserve Item Box, Yoshi mounts, and coins are personal, with fast respawns and zero Game Over interruptions.
-5. **Full 16-bit SMW Feature Parity — Then Beyond**: Reaches the mechanical density of *Super Mario World* (96-exit-style secrets, Cape flight, 4 Yoshi colors, slopes, swimming, climbing fences, Ghost Houses, Castles, Bosses, Switch Palaces, Star Road, Special World), and then pushes further with **Co-op Party Modes**, **Live LAN Level Editor**, **Procedural Endless Star Road**, and **Dedicated Server** support.
+1. **Zero-Friction Independent Free-Roam**: Players roam a persistent shared world simultaneously on separate screens—no camera tether, no split-screen compositing on host, no turn waiting.
+2. **Seamless Shared Presence**: Players in different areas play independently; players in the same area immediately see each other and interact in real time.
+3. **Faithful SMW Physics & Vocabulary**: Movement constants are implemented faithfully from **SMW Central** documentation (`snesrev/smw` and `mstan/SuperMarioWorldRecomp` as behavioral references). *"Familiar"* does real work here.
+4. **Configurable Party Rules**: Host toggles player collision, head-bouncing, grab/throw, shared vs. per-player pickups, friendly shell hits, and warp-to-friend live.
+5. **Shared World Progression, Personal Loadout**: Switch Palaces, secret exits, Overworld paths, and Dragon Coins unlock live for everyone and persist in the host save; power-ups, Reserve Item Box, Yoshi mounts, and coins are personal, with fast respawns and no Game Over.
+6. **Intentional AI-Generated Areas (After Game Is Fun)**: Build order is strictly **game + faithful physics + netcode + hand-authored levels FIRST**, then bolt on the **3-Tier Intentional AI Generation Subsystem**.
+
+**Quality Bar**: Validity is table stakes, not the target. Levels (handcrafted and AI-generated) must feel **intentional**. AI absurdity is a **feature**, expressed strictly on the Intent Layer so weird briefs stay playable by construction.
 
 ## 2. System Architecture
 
-### 2.1 Multi-Area Spatial Island & Streaming Architecture
-- **Deterministic Spatial Grid**: Every area has an integer `slot_id` and deterministic world offset:
-  `world_offset = Vector2((slot_id % 16) * 32768.0, (slot_id / 16) * 32768.0)`
-  Supports **256 areas** with `< 0.03 px` float32 precision and **zero coordinate translation bugs** between peers.
-- **Active Area Streaming (`AreaManager`)**:
-  - **Phase 1**: Loads the 4 lightweight generic test areas at startup.
-  - **Phase 3+**: Server keeps an area instantiated only while `player_count >= 1` (plus a 30s grace period before unloading); clients instantiate only the single area their local player currently occupies.
-- **Interest Filtering**: Position/entity RPCs include `area_id` (or are routed only to peers in the same `area_id`).
-- **Authority Matrix**:
-  - **Player movement & camera**: Owner-authoritative with smooth remote interpolation (`~30–60 Hz` state snapshots).
-  - **World state, warps, blocks, switches, enemies, bosses, pickups, party rules, world save**: Server-authoritative.
+- **Engine**: Godot 4.8, GDScript 2.0, `TileMapLayer` + `TileSet` terrain rules, `640x360` virtual viewport (`16x16` tile grid, `Nearest` filter).
+- **Networking**: `ENetMultiplayerPeer` (UDP `42420`) + UDP LAN discovery (`42421`) + `MultiplayerSpawner` / `MultiplayerSynchronizer`, host-authoritative, per-client `Camera2D` (host never composites).
+- **Spatial Grid & Streaming**: Deterministic 2D grid slots (`world_offset = Vector2((slot_id % 16) * 32768.0, (slot_id / 16) * 32768.0)`). Phase 1 loads 4 generic areas; Phase 7+ streams active areas/chunks on demand with interest filtering.
+- **Clean-Room Assets**: Zero ROM-derived binary data in repo; procedural/original bundled assets + optional `user://mods/` local pack loader.
+- **Collision Layers**: `1`: World, `2`: OneWay, `3`: Player, `4`: Enemy, `5`: Interactable, `6`: Hazard, `7`: Carryable, `8`: Water/Climbable.
+- **Party Rules**: `player_head_bounce` (`true`), `player_solid_collision` (`false`), `player_grab_throw` (`true`), `shared_pickups` (`false`), `friendly_shell_hits` (`false`), `allow_warp_to_friend` (`true`), `coop_assist_respawn` (`true`), `pvp_tag_mode` (`false`).
 
-### 2.2 Technical Standards
-- **Engine**: Godot 4.8, GDScript 2.0 (strict typing, clean signals, zero Godot 3 APIs).
-- **Resolution & Grid**: `16x16 px` tile grid, `640x360` virtual viewport (`canvas_items`, `keep` aspect, `Nearest` texture filter).
-- **Standardized Collision Layers**:
-  - `1` (`1`): `World` — solid terrain, slopes, pipes, solid blocks
-  - `2` (`2`): `OneWay` — semisolid ledges & cloud platforms
-  - `3` (`4`): `Player` — player bodies
-  - `4` (`8`): `Enemy` — enemies, bosses, active shells
-  - `5` (`16`): `Interactable` — warps, coins, switches, checkpoints, keyholes
-  - `6` (`32`): `Hazard` — spikes, lava, munchers, firebars
-  - `7` (`64`): `Carryable` — shells, P-switches, keys, springboards, POW blocks
-  - `8` (`128`): `Water` / `Climbable` — water volumes, vines, fences
+## 3. Intentional AI Level Generation Subsystem (3-Tier Architecture)
 
-### 2.3 Configurable Party Rules (`PartyRules`)
-- `player_head_bounce` (default `true`)
-- `player_solid_collision` (default `false`)
-- `player_grab_throw` (default `true`)
-- `shared_pickups` (default `false`)
-- `friendly_shell_hits` (default `false`)
-- `allow_warp_to_friend` (default `true`)
-- `coop_assist_respawn` (default `true`)
-- `pvp_tag_mode` (default `false`)
+Core lesson from prior art (`janEbert/SMWLevelGenerator`): **The validator is the product; the generator is trivial.**
 
-## 3. Complete 12-Phase, 96-Milestone Master Build Plan (`M01`–`M96`)
+1. **Tier 1 — Intent Layer (`IntentProvider`)**: Pluggable LLM (local `qwen4-35b-a3b` or hosted API) authors a JSON **Level Design Brief**: 4-beat teaching arc, difficulty curve, one signature set-piece, planned callbacks, optional secret exit clue, and optional **absurdity hook** (absurdity lives ONLY here).
+2. **Tier 2 — Structure Layer (`SpineCompiler`)**: 100% deterministic. Compiles the brief into a **guaranteed-walkable topological spine** using exact owned SMW physics reachability envelopes, placing beat anchors, gating, checkpoints, set-piece arena, and secret fork.
+3. **Tier 3 — Realization Layer (`StageRealizer`)**: Grammar/WFC/small-model fills tiles, enemies, blocks, coins, and secrets strictly around the locked spine. Never invents the route.
+4. **Validator & Curation Loop (`StageValidator`)**:
+   - **Hard Gate**: Computes exact physics reachability (start -> midpoint -> goal + secret exit, zero softlocks); rejects & resamples failures at the realization tier.
+   - **Soft Gate**: Scores intentionality (pacing arc, beat fidelity, callback payoff, sightlines, density). Samples `N` candidates and keeps the best (curated peak quality is the metric).
+
+### Open Design Decisions (Resolved in Their Target Phases)
+1. Intent-layer brief JSON schema (`M85`)
+2. Chunk streaming & authoritative interest-management granularity (`M51`)
+3. Realization-tier reachability & intentionality validator heuristics (`M88`)
+4. Optional corpus provenance & size (if grammar-mining/fine-tuning is ever added)
+5. Hosted vs. local LLM default for `IntentProvider` (`M85`)
+
+## 4. Complete 12-Phase, 96-Milestone Build Plan (`M01`–`M96`)
 
 ### Phase 1: Core Engine, Networking & Generic Free-Roam Prototype (`M01`–`M10`)
 - **M01**: Project Skeleton & Area Registry (`project.godot`, `scenes/main.tscn`, `autoload/area_registry.gd`)
 - **M02**: ENet Network Manager & Party Rules (`autoload/network_manager.gd`)
-- **M03**: UDP LAN Auto-Discovery (port `42421`) & Dedicated `--server` Flag
+- **M03**: UDP LAN Auto-Discovery (`42421`) & Dedicated `--server` Flag
 - **M04**: Procedural 16x16 Generic Area Builder (`scripts/world/area_builder.gd`)
 - **M05**: Bidirectional Warp Portals — Pipes & Doors (`scripts/world/warp_portal.gd`)
-- **M06**: SMW Core Player Movement & Area-Clamped Camera (`scripts/player/player.gd`)
-- **M07**: Smooth Multiplayer Player Sync & Configurable Interactions (head-bounce, push, grab/throw)
+- **M06**: Faithful SMW Core Player Physics & Area-Clamped Camera (`scripts/player/player.gd`)
+- **M07**: Smooth Multiplayer Player Sync & Configurable Interactions
 - **M08**: Synced Interactive World Objects (`question_block.gd`, `coin_pickup.gd`, `brick_block.gd`)
 - **M09**: Stompable Test Enemy (`test_enemy.gd`) & Fast Respawn
 - **M10**: Lobby UI, Live HUD, `main.gd` & 2-Instance Local LAN Smoke Test
@@ -83,7 +76,7 @@
 
 ### Phase 4: Interactive Blocks, Switches, Secrets & Persistence (`M27`–`M34`)
 - **M27**: Rotating Turn Blocks, Multi-Coin, Invisible & Vine Blocks
-- **M28**: Blue & Silver P-Switches (Timed Coin/Block & Enemy Swap)
+- **M28**: Blue & Silver P-Switches
 - **M29**: ON/OFF Switches & Dotted Track/Block Toggles
 - **M30**: Color Switch Palaces (Yellow/Green/Red/Blue Live Global Unlock)
 - **M31**: Midpoint Tape Gates, Goal Posts & Bonus Star Roulette
@@ -100,7 +93,7 @@
 - **M40**: Chargin' Chuck Variants & Monty Mole
 - **M41**: Underwater Enemies (Cheep-Cheep, Blooper, Urchin, Rip Van Fish, Torpedo Ted)
 - **M42**: Ghost House Enemies (Multi-Player Gaze Boo, Big Boo, Eerie, Boo Rings)
-- **M43**: Castle Hazards (Thwomp, Thwimp, Dry Bones, Bony Beetle, Firebar, Podoboo, Ball 'n' Chain)
+- **M43**: Castle & Fortress Hazards (Thwomp, Thwimp, Dry Bones, Bony Beetle, Firebar, Podoboo, Ball 'n' Chain)
 - **M44**: Bullet Bills, Banzai Bills & Enraged Wiggler
 
 ### Phase 6: Boss Encounters & Co-op Scaling (`M45`–`M50`)
@@ -111,8 +104,8 @@
 - **M49**: Big Boo Boss (Ghost House Grab-Block Battle)
 - **M50**: Final Boss: Multi-Phase Clown Car Showdown & LAN Credits
 
-### Phase 7: Playable Overworld Map & Area Streaming (`M51`–`M58`)
-- **M51**: On-Demand `AreaManager` Streaming (Dynamic Server/Client Area Lifecycle)
+### Phase 7: Playable Overworld Map & Area/Chunk Streaming (`M51`–`M58`)
+- **M51**: On-Demand `AreaManager` & Chunk Streaming + Interest Filtering
 - **M52**: Interactive Overworld Map Engine (Nodes, Paths, Locked Routes)
 - **M53**: Live Friend Pins & Map Telemetry + Warp-to-Friend
 - **M54**: Animated Path, Bridge & Boulder Unlocks
@@ -133,8 +126,8 @@
 - **M67**: Special World (8 Expert Stages + Autumn Overworld Reward)
 - **M68**: Automated Campaign Exit & Graph-Reachability Audit
 
-### Phase 9: 16-bit SNES Art, Parallax & Retro Audio (`M69`–`M76`)
-- **M69**: 16x16 SNES Tilesets & Auto-Tiling (7 Biomes + Animated Water/Lava)
+### Phase 9: 16-bit Clean-Room SNES Art, Parallax & Retro Audio (`M69`–`M76`)
+- **M69**: 16x16 Clean-Room Tilesets & `TileSet` Auto-Tiling (7 Biomes + Animated Water/Lava)
 - **M70**: Multi-Layer Parallax Backgrounds per Biome
 - **M71**: Animated 16-bit Player `SpriteFrames` & 16-Color Shader Palette Swap
 - **M72**: Animated Enemy, Block, Particle & Iris-Out Transitions
@@ -153,13 +146,13 @@
 - **M83**: Live Friend Spectator Camera
 - **M84**: End-of-Session LAN Party Awards Screen
 
-### Phase 11: Beyond SMW — Live Level Editor & Endless Star Road (`M85`–`M91`)
-- **M85**: In-Game 16x16 Tile & Entity Level Editor + Instant Playtest
-- **M86**: Collaborative LAN Co-Editing (Live Multi-Cursor Sync)
-- **M87**: Custom Stage & World Pack Browser + Auto Host-to-Client Transfer
-- **M88**: Procedural Seeded Stage Generator (Guaranteed-Solvable Chunks)
-- **M89**: Endless Star Road Co-op Gauntlet with Modifiers
-- **M90**: Custom PNG Tileset & Sprite Mod Loader (`user://mods/`)
+### Phase 11: Intentional 3-Tier AI World Generation & Live Level Editor (`M85`–`M91`)
+- **M85**: Tier 1 — Intent Layer Brief Schema & Pluggable `IntentProvider` (Local/Hosted LLM)
+- **M86**: Tier 2 — Deterministic Spine Compiler (`SpineCompiler`) with Exact SMW Physics Envelopes
+- **M87**: Tier 3 — Spine-Anchored Realization Layer (`StageRealizer`, Grammar/WFC/Small Model)
+- **M88**: Physics Reachability & Intentionality Validator + Curation Loop (`StageValidator`)
+- **M89**: Live AI Frontier ("Endless Star Road" Streaming Generated Areas to LAN Clients)
+- **M90**: Collaborative LAN Level Editor, Custom Pack Browser & `user://mods/` Loader
 - **M91**: Always-On Dedicated Server Admin CLI & Status Dashboard
 
 ### Phase 12: Hardening, Performance & Release Packaging (`M92`–`M96`)
