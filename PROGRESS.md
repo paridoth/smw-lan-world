@@ -1,0 +1,123 @@
+# SMW LAN World — Milestone Progress Tracker
+
+Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
+
+## Phase 1: Core Engine, Networking & Generic Free-Roam Prototype
+- [ ] M01 — Project Skeleton & Area Registry
+- [ ] M02 — ENet Network Manager & Party Rules
+- [ ] M03 — UDP LAN Auto-Discovery & Dedicated `--server` Flag
+- [ ] M04 — Procedural 16x16 Generic Area Builder
+- [ ] M05 — Bidirectional Warp Portals (Pipes & Doors)
+- [ ] M06 — SMW Core Player Movement & Area-Clamped Camera
+- [ ] M07 — Smooth Multiplayer Player Sync & Configurable Interactions
+- [ ] M08 — Synced Interactive World Objects
+- [ ] M09 — Stompable Test Enemy & Fast Respawn
+- [ ] M10 — Lobby UI, Live HUD, `main.gd` & 2-Instance LAN Smoke Test
+
+## Phase 2: Full SMW Movement, Physics & Terrain Mastery
+- [ ] M11 — Slopes & Crouch-Sliding
+- [ ] M12 — One-Way Clouds, Moving Platforms & Falling Bridges
+- [ ] M13 — Water Volumes & SMW Swimming Physics
+- [ ] M14 — Climbable Vines, Wire Fences & Flip Panels
+- [ ] M15 — Unified Carry, Drop, Kick & Upward-Throw System
+- [ ] M16 — Portable Springboards & Triangular Wall-Run Blocks
+- [ ] M17 — Conveyor Belts, Ice Physics & Wind Zones
+- [ ] M18 — Co-op Bubble Respawn & Partner Assist
+
+## Phase 3: Power-Ups, Reserve Box & Yoshi Mounts
+- [ ] M19 — Power-Up State Machine & Hitbox Scaling
+- [ ] M20 — Reserve Item Box & Drop Mechanic
+- [ ] M21 — Super Mushroom, Fire Flower & Starman
+- [ ] M22 — Cape Feather (Spin Attack, Takeoff, Glide & Dive-Bomb)
+- [ ] M23 — Yoshi Mount Core (Ride, Tongue, Swallow & Flutter)
+- [ ] M24 — 4 Yoshi Shell Powers & Color Variants
+- [ ] M25 — Baby Yoshi, Berries & Yoshi Wings Coin Heaven
+- [ ] M26 — Power-Up & Mount Network Sync Audit
+
+## Phase 4: Interactive Blocks, Switches, Secrets & Persistence
+- [ ] M27 — Rotating Turn Blocks, Multi-Coin, Invisible & Vine Blocks
+- [ ] M28 — Blue & Silver P-Switches
+- [ ] M29 — ON/OFF Switches & Dotted Track/Block Toggles
+- [ ] M30 — Color Switch Palaces (Live Global World Unlock)
+- [ ] M31 — Midpoint Tape Gates, Goal Posts & Bonus Star Roulette
+- [ ] M32 — Key & Keyhole Secret Exits
+- [ ] M33 — Dragon Coins & Exit Progress Trackers
+- [ ] M34 — `WorldState` JSON Save / Load & Backup System
+
+## Phase 5: Classic SMW Enemy Bestiary
+- [ ] M35 — `EnemyBase` Architecture & Combo Score Matrix
+- [ ] M36 — Galoombas, Paragoombas & Rex
+- [ ] M37 — Koopas, Beach Koopas & Paratroopas
+- [ ] M38 — Piranha Plants, Jumping Piranhas & Munchers
+- [ ] M39 — Spiny, Buzzy Beetle, Lakitu & Swooper
+- [ ] M40 — Chargin' Chuck & Monty Mole
+- [ ] M41 — Underwater Enemies
+- [ ] M42 — Ghost House Enemies (Multi-Player Gaze Boo)
+- [ ] M43 — Castle & Fortress Hazards
+- [ ] M44 — Bullet Bills, Banzai Bills & Wiggler
+
+## Phase 6: Boss Encounters & Co-op Scaling
+- [ ] M45 — Boss Arena Controller & Co-op HP Scaling
+- [ ] M46 — Reznor (Fortress Rotating Wheel Boss)
+- [ ] M47 — Koopaling Archetypes A
+- [ ] M48 — Koopaling Archetypes B
+- [ ] M49 — Big Boo Boss
+- [ ] M50 — Final Boss: Clown Car Showdown & LAN Credits
+
+## Phase 7: Playable Overworld Map & Area Streaming
+- [ ] M51 — On-Demand `AreaManager` Streaming
+- [ ] M52 — Interactive Overworld Map Engine
+- [ ] M53 — Live Friend Pins & Warp-to-Friend
+- [ ] M54 — Animated Path, Bridge & Boulder Unlocks
+- [ ] M55 — Sub-Maps & Star Road / Special World Transitions
+- [ ] M56 — Data-Driven `TileMapLayer` Stage Loader
+- [ ] M57 — Camera Zones, Auto-Scroll & Bonus Sub-Areas
+- [ ] M58 — Non-Blocking Pause Menu & Host Rules Editor
+
+## Phase 8: Full Handcrafted Campaign Worlds
+- [ ] M59 — World 1: Yoshi's Meadow
+- [ ] M60 — World 2: Donut Highlands
+- [ ] M61 — World 3: Vanilla Caverns
+- [ ] M62 — World 4: Twin Bridges & Skyways
+- [ ] M63 — World 5: Forest of Illusion
+- [ ] M64 — World 6: Chocolate Crags
+- [ ] M65 — World 7: Valley of Bowser
+- [ ] M66 — Star Road (5 Secret Stages)
+- [ ] M67 — Special World (8 Expert Stages + Autumn Reward)
+- [ ] M68 — Automated Campaign Exit & Graph-Reachability Audit
+
+## Phase 9: 16-bit SNES Art, Parallax & Retro Audio
+- [ ] M69 — 16x16 SNES Tilesets & Auto-Tiling
+- [ ] M70 — Multi-Layer Parallax Backgrounds
+- [ ] M71 — Animated 16-bit Player Sprites & 16-Color Palette Swap
+- [ ] M72 — Animated Enemy, Block, Particle & Iris-Out Transitions
+- [ ] M73 — Retro SFX Synthesizer & Area-Filtered `AudioManager`
+- [ ] M74 — Adaptive Area Music & Special Themes
+- [ ] M75 — Full Gamepad Support & Remappable Controls
+- [ ] M76 — Integer Pixel Scaling & Optional CRT Filter
+
+## Phase 10: Beyond SMW — Co-op Synergies & LAN Party Modes
+- [ ] M77 — Co-op Synergies (Totem Stack, Partner Boost, Dual-Stomp)
+- [ ] M78 — Radial Quick-Emotes, Map Pings & LAN Chat
+- [ ] M79 — Live World Events (Golden Coin Rush & Star Meteor)
+- [ ] M80 — Party Mode: Coin Rush & Speedrun Relay
+- [ ] M81 — Party Mode: Free-Roam Tag / Super Crown Keep-Away
+- [ ] M82 — Co-op Boss Rush Arena
+- [ ] M83 — Live Friend Spectator Camera
+- [ ] M84 — End-of-Session LAN Party Awards Screen
+
+## Phase 11: Beyond SMW — Live Level Editor & Endless Star Road
+- [ ] M85 — In-Game 16x16 Level Editor + Instant Playtest
+- [ ] M86 — Collaborative LAN Co-Editing
+- [ ] M87 — Custom Stage & World Pack Browser + Auto LAN Transfer
+- [ ] M88 — Procedural Seeded Stage Generator
+- [ ] M89 — Endless Star Road Co-op Gauntlet
+- [ ] M90 — Custom PNG Tileset & Sprite Mod Loader
+- [ ] M91 — Always-On Dedicated Server Admin CLI & Dashboard
+
+## Phase 12: Hardening, Performance & Release Packaging
+- [ ] M92 — 16-Player Headless Bot Stress Test & Delta Compression
+- [ ] M93 — Desync & Edge-Case Hardening Suite
+- [ ] M94 — Unified Automated Regression Suite (`scripts/run_tests.sh`)
+- [ ] M95 — Cross-Platform Export Presets (Linux & Windows)
+- [ ] M96 — LAN Party Quick-Start `README.md` & `v1.0.0` Release Tag
