@@ -48,8 +48,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M35 — `EnemyBase` Architecture & Combo Score Matrix
 - [x] M36 — Galoombas, Paragoombas & Rex
 - [x] M37 — Koopas, Beach Koopas & Paratroopas
-- [ ] M38 — Piranha Plants, Jumping Piranhas & Munchers
-- [ ] M39 — Spiny, Buzzy Beetle, Lakitu & Swooper
+- [x] M38 — Piranha Plants, Jumping Piranhas & Munchers
+- [~] M39 — Spiny, Buzzy Beetle, Lakitu & Swooper
 - [ ] M40 — Chargin' Chuck & Monty Mole
 - [ ] M41 — Underwater Enemies
 - [ ] M42 — Ghost House Enemies (Multi-Player Gaze Boo)
