@@ -101,7 +101,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M77 — Co-op Synergies (Totem Stack, Partner Boost, Dual-Stomp)
 - [x] M78 — Radial Quick-Emotes, Map Pings & LAN Chat
 - [x] M79 — Live World Events (Golden Coin Rush & Star Meteor)
-- [ ] M80 — Party Mode: Coin Rush & Speedrun Relay
+- [x] M80 — Party Mode: Coin Rush & Speedrun Relay
 - [ ] M81 — Party Mode: Free-Roam Tag / Super Crown Keep-Away
 - [ ] M82 — Co-op Boss Rush Arena
 - [ ] M83 — Live Friend Spectator Camera
