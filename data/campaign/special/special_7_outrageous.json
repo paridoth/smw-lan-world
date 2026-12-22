@@ -1,0 +1,81 @@
+{
+	"id": "special_7_outrageous",
+	"display_name": "Outrageous",
+	"world": 9,
+	"biome": "special",
+	"size_tiles": [200, 34],
+	"spawns": { "default": [4, 26] },
+	"solids": [
+		[0, 27, 18, 7],
+		[30, 29, 5, 5],
+		[44, 26, 4, 2],
+		[56, 29, 6, 5],
+		[74, 28, 4, 6],
+		[90, 29, 8, 5],
+		[110, 26, 4, 2],
+		[124, 29, 6, 5],
+		[142, 27, 5, 7],
+		[158, 29, 8, 5],
+		[176, 27, 24, 7]
+	],
+	"slopes": [],
+	"one_ways": [
+		[18, 23, 4],
+		[62, 25, 4],
+		[98, 25, 4],
+		[130, 25, 4],
+		[166, 24, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 10, "ty": 23, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 45, "ty": 22, "meta": {}},
+		{"type": "turn", "tx": 75, "ty": 24, "meta": {}},
+		{"type": "question", "tx": 99, "ty": 21, "meta": {"reward_type": "oneup"}},
+		{"type": "brick", "tx": 131, "ty": 21, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 167, "ty": 20, "meta": {"reward_type": "life_fruit"}}
+	],
+	"coins": [
+		[19, 21], [20, 21],
+		[45, 24], [46, 24],
+		[99, 23], [100, 23],
+		[131, 23], [132, 23],
+		[167, 22], [168, 22]
+	],
+	"dragon_coins": [
+		[31, 27],
+		[64, 23],
+		[100, 23],
+		[143, 25],
+		[190, 24]
+	],
+	"enemies": [
+		{"type": "bullet_bill", "tx": 22, "ty": 12, "variant": ""},
+		{"type": "wiggler", "tx": 34, "ty": 28, "variant": ""},
+		{"type": "chargin_chuck", "tx": 58, "ty": 28, "variant": ""},
+		{"type": "bullet_bill", "tx": 66, "ty": 16, "variant": ""},
+		{"type": "wiggler", "tx": 92, "ty": 28, "variant": ""},
+		{"type": "chargin_chuck", "tx": 104, "ty": 25, "variant": ""},
+		{"type": "bullet_bill", "tx": 112, "ty": 14, "variant": ""},
+		{"type": "wiggler", "tx": 126, "ty": 28, "variant": ""},
+		{"type": "chargin_chuck", "tx": 148, "ty": 26, "variant": ""},
+		{"type": "bullet_bill", "tx": 150, "ty": 18, "variant": ""},
+		{"type": "koopa", "tx": 168, "ty": 26, "variant": "paratroopa"},
+		{"type": "chargin_chuck", "tx": 184, "ty": 26, "variant": ""}
+	],
+	"midpoint": [94, 27],
+	"goal_post": [194, 24],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The obstacle-course blitz: Outrageous layers SMW's three meanest ground threats — Bullet Bill barrages, Wiggler grinders and Chargin' Chuck lanes — into one 200-tile gauntlet where each threat has its own dodge grammar and they overlap on purpose.",
+		"signature_set_piece": "The crossfire notch at mid-course: a 4-tile stone pillar sits exactly where a Bullet Bill line and a Chuck charge lane intersect — teams cape over the bills, drop into the notch, then launch off the turn block as the bill volley resets.",
+		"callback": "World 7's valley taught bullet-reading in tight corridors; Outrageous moves that same read into open ground where Wiggler segments wall off the safe lanes behind you.",
+		"beat_sheet": [
+			"Beat 1 — The warning whistle: first Bullet Bill crosses HIGH over the launch shelf, teaching the low-crouch read before the barrage lines go live.",
+			"Beat 2 — The Wiggler grinder: three Wigglers patrol stone blocks in overlapping arcs; each stomp only splits them, so teams must route around segment floods.",
+			"Beat 3 — The crossfire notch: the signature bill/Chuck intersection — time the pillar drop exactly as the Chuck's charge passes under the bill line.",
+			"Beat 4 — The outrageous dash: final Paratroopa-screened sprint past two Chargin' Chucks to the goal post, life-fruit brick over the last corridor."
+		]
+	}
+}

@@ -1,0 +1,86 @@
+{
+	"id": "special_3_way_cool",
+	"display_name": "Way Cool",
+	"world": 9,
+	"biome": "special",
+	"size_tiles": [216, 32],
+	"spawns": { "default": [4, 23] },
+	"solids": [
+		[0, 24, 14, 8],
+		[196, 24, 20, 8],
+		[60, 28, 4, 4],
+		[120, 27, 5, 5]
+	],
+	"slopes": [],
+	"one_ways": [
+		[14, 22, 4],
+		[24, 19, 4],
+		[34, 22, 4],
+		[44, 18, 4],
+		[56, 21, 4],
+		[70, 17, 4],
+		[82, 20, 4],
+		[94, 16, 4],
+		[106, 19, 4],
+		[118, 22, 4],
+		[130, 18, 4],
+		[142, 21, 4],
+		[154, 17, 4],
+		[166, 20, 4],
+		[178, 16, 4],
+		[190, 21, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 8, "ty": 20, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 26, "ty": 15, "meta": {}},
+		{"type": "brick", "tx": 46, "ty": 14, "meta": {"reward_type": "life_fruit"}},
+		{"type": "question", "tx": 72, "ty": 13, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 96, "ty": 12, "meta": {}},
+		{"type": "brick", "tx": 132, "ty": 14, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 156, "ty": 13, "meta": {"reward_type": "oneup"}}
+	],
+	"coins": [
+		[15, 20], [16, 20],
+		[25, 17], [26, 17],
+		[45, 16],
+		[71, 15], [72, 15], [73, 15],
+		[95, 14],
+		[131, 16], [132, 16],
+		[155, 15], [156, 15]
+	],
+	"dragon_coins": [
+		[36, 20],
+		[71, 15],
+		[107, 17],
+		[143, 19],
+		[179, 14]
+	],
+	"enemies": [
+		{"type": "koopa", "tx": 6, "ty": 23, "variant": ""},
+		{"type": "koopa", "tx": 25, "ty": 18, "variant": "paratroopa"},
+		{"type": "koopa", "tx": 45, "ty": 17, "variant": ""},
+		{"type": "koopa", "tx": 57, "ty": 20, "variant": "paratroopa"},
+		{"type": "koopa", "tx": 71, "ty": 16, "variant": ""},
+		{"type": "koopa", "tx": 83, "ty": 19, "variant": "paratroopa"},
+		{"type": "koopa", "tx": 95, "ty": 15, "variant": ""},
+		{"type": "koopa", "tx": 119, "ty": 21, "variant": "paratroopa"},
+		{"type": "koopa", "tx": 143, "ty": 20, "variant": ""},
+		{"type": "koopa", "tx": 167, "ty": 19, "variant": "paratroopa"}
+	],
+	"midpoint": [108, 18],
+	"goal_post": [204, 22],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The springboard sky track: Way Cool is SMW's signature moving-platform marathon — expert teams ride bouncing cloud shelves across an endless blue void where one mistimed hop drops you 20 tiles onto nothing. Rhythm, not reaction, clears this stage.",
+		"signature_set_piece": "The triple-spring shaft at mid-course: three bounce shelves stacked over open sky launch a cape rider through a coin ring guarded by two green Paratroopas — the only Dragon Coin on the main route demands the full spring chain.",
+		"callback": "World 4's Butter Bridge taught cloud-platform patience; Way Cool takes that same floaty grammar to expert tempo with Paratroopa flocks patrolling every landing shelf.",
+		"beat_sheet": [
+			"Beat 1 — The launch shelf: a breezy cliff start with one question block; the Koopa here teaches shell-carries across narrow ledges.",
+			"Beat 2 — The bounce line: ascending springboard cloud shelves over void gaps; each landing is a 3-tile platform patrolled or bounced off by Paratroopas.",
+			"Beat 3 — The coin-ring shaft: the triple-spring signature jump lines up the mid-route Dragon Coin between two looping Paratroopa flight paths.",
+			"Beat 4 — The victory glide: final descending platform cascade into the goal-post terrace, with a life-fruit brick hidden over the last gap as a fall-save."
+		]
+	}
+}

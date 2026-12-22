@@ -11,11 +11,28 @@ signal stage_all_dragon_coins_collected(stage_id: String)
 signal world_state_synced()
 signal world_saved(save_path: String)
 signal world_loaded(save_path: String)
+## M67 — emitted once when the full Special World sweep unlocks the
+## permanent Autumn Overworld palette reward.
+signal autumn_palette_changed(unlocked: bool)
 
 ## Bump when the save-file schema changes.
 const SAVE_VERSION: int = 1
 ## Default directory (under user://) for world saves.
 const SAVE_DIR: String = "user://saves"
+
+## M67 — The eight Special World expert stages. Clearing a normal (or
+## secret) exit in ALL of them permanently unlocks the Autumn Overworld
+## palette across the campaign.
+const SPECIAL_STAGE_IDS: Array[String] = [
+	"special_1_gnarly",
+	"special_2_tubular",
+	"special_3_way_cool",
+	"special_4_awesome",
+	"special_5_groovy",
+	"special_6_mondo",
+	"special_7_outrageous",
+	"special_8_funky",
+]
 
 ## Every stage hides exactly this many Dragon Coins (SMW convention).
 const DRAGON_COINS_PER_STAGE: int = 5
@@ -29,6 +46,8 @@ var unlocked_exits: Dictionary = {}
 ## stage_id -> Array[int] of collected dragon coin indices (0..4).
 var dragon_coins: Dictionary = {}
 var total_exits_count: int = 0
+## M67 — true once every SPECIAL_STAGE_IDS stage has a cleared exit.
+var autumn_palette_unlocked: bool = false
 
 # ------------------------------------------------------------------ queries
 
@@ -158,6 +177,26 @@ func unlock_exit(stage_id: String, exit_type: String = "normal", peer_id: int = 
 	flags[exit_type] = true
 	total_exits_count += 1
 	emit_signal("exit_unlocked", stage_id, exit_type, peer_id)
+	# M67: exit clears feed the Autumn Overworld palette reward check.
+	check_autumn_palette_unlock()
+	return true
+
+## Convenience alias for campaign/goal callers: marks a stage exit cleared
+## and (via unlock_exit) auto-checks the M67 Special World sweep reward.
+func mark_exit_cleared(stage_id: String, exit_type: String = "normal", peer_id: int = 1) -> bool:
+	return unlock_exit(stage_id, exit_type, peer_id)
+
+## M67 — Returns true when all eight Special World stages have at least one
+## cleared exit. On first completion sets autumn_palette_unlocked and emits
+## autumn_palette_changed(true). Idempotent.
+func check_autumn_palette_unlock() -> bool:
+	if autumn_palette_unlocked:
+		return true
+	for stage_id in SPECIAL_STAGE_IDS:
+		if not is_exit_unlocked(stage_id, "normal") and not is_exit_unlocked(stage_id, "secret"):
+			return false
+	autumn_palette_unlocked = true
+	emit_signal("autumn_palette_changed", true)
 	return true
 
 # ------------------------------------------------------------------ reset
@@ -169,6 +208,7 @@ func reset_state() -> void:
 	unlocked_exits.clear()
 	dragon_coins.clear()
 	total_exits_count = 0
+	autumn_palette_unlocked = false
 
 # ------------------------------------------------------------ save/load (M34)
 
@@ -182,6 +222,7 @@ func to_save_dict(party_rules: Dictionary = {}) -> Dictionary:
 		"unlocked_exits": unlocked_exits.duplicate(true),
 		"dragon_coins": dragon_coins.duplicate(true),
 		"total_exits_count": total_exits_count,
+		"autumn_palette_unlocked": autumn_palette_unlocked,
 		"party_rules": party_rules.duplicate(true),
 	}
 
@@ -218,6 +259,7 @@ func from_save_dict(data: Dictionary) -> bool:
 			total_exits_count += 1
 		if bool(flags.get("secret", false)):
 			total_exits_count += 1
+	autumn_palette_unlocked = bool(data.get("autumn_palette_unlocked", false))
 	emit_signal("world_state_synced")
 	return true
 

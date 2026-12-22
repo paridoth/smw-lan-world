@@ -1,0 +1,81 @@
+{
+	"id": "special_8_funky",
+	"display_name": "Funky",
+	"world": 9,
+	"biome": "special",
+	"size_tiles": [184, 32],
+	"spawns": { "default": [4, 25] },
+	"solids": [
+		[0, 26, 22, 6],
+		[34, 27, 6, 5],
+		[52, 28, 4, 4],
+		[70, 26, 6, 6],
+		[92, 27, 6, 5],
+		[112, 28, 4, 4],
+		[130, 26, 6, 6],
+		[150, 27, 6, 5],
+		[166, 24, 18, 8]
+	],
+	"slopes": [
+		[22, 34, 26, 27, 32],
+		[156, 166, 27, 24, 32]
+	],
+	"one_ways": [
+		[40, 23, 4],
+		[58, 24, 4],
+		[78, 22, 4],
+		[98, 23, 4],
+		[118, 24, 4],
+		[138, 22, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 8, "ty": 22, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 41, "ty": 19, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 79, "ty": 18, "meta": {}},
+		{"type": "question", "tx": 99, "ty": 19, "meta": {"reward_type": "oneup"}},
+		{"type": "brick", "tx": 139, "ty": 18, "meta": {"reward_type": "life_fruit"}},
+		{"type": "question", "tx": 170, "ty": 20, "meta": {"reward_type": "coin"}}
+	],
+	"coins": [
+		[9, 21], [10, 21], [11, 21], [12, 21], [13, 21], [14, 21],
+		[41, 21], [42, 21],
+		[79, 20], [80, 20],
+		[99, 21], [100, 21],
+		[139, 20], [140, 20],
+		[171, 22], [172, 22]
+	],
+	"dragon_coins": [
+		[15, 24],
+		[43, 21],
+		[81, 20],
+		[120, 22],
+		[161, 22]
+	],
+	"enemies": [
+		{"type": "galoomba", "tx": 18, "ty": 25, "variant": ""},
+		{"type": "chargin_chuck", "tx": 36, "ty": 26, "variant": ""},
+		{"type": "koopa", "tx": 53, "ty": 27, "variant": "paratroopa"},
+		{"type": "chargin_chuck", "tx": 72, "ty": 25, "variant": ""},
+		{"type": "galoomba", "tx": 94, "ty": 26, "variant": "red"},
+		{"type": "chargin_chuck", "tx": 113, "ty": 27, "variant": ""},
+		{"type": "koopa", "tx": 132, "ty": 25, "variant": ""},
+		{"type": "chargin_chuck", "tx": 152, "ty": 26, "variant": ""},
+		{"type": "galoomba", "tx": 172, "ty": 23, "variant": ""}
+	],
+	"midpoint": [96, 25],
+	"goal_post": [178, 20],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The funky victory sprint: Funky is SMW's celebration lap — the last Special World stage trades cruelty for tempo, chaining springboard bounces over a shimmering coin-homage trail while Chargin' Chucks bounce you onward like the finale should feel. Clear it and the whole overworld blooms into autumn.",
+		"signature_set_piece": "The coin-homage skyline: a 20-tile floating coin arc mirrors the campaign's first coin line from World 1-1, routed so a springboard chain collects five in one unbroken bounce — the exact rhythm that unlocked the Special World door.",
+		"callback": "Every Special World trick returns as rhythm here — Gnarly's springs, Tubular's ledges, Mondo's hops — compressed into one joyful sprint straight back toward Yoshi's Island's doorstep.",
+		"beat_sheet": [
+			"Beat 1 — The encore shelf: Galoomba confetti and a question block restart the World 1-1 coin rhythm at double tempo.",
+			"Beat 2 — The spring chain: two-stage bounce pads launch the five-coin homage arc; miss one and the trail resets, so the team breathes together.",
+			"Beat 3 — The Chuck chorus: three Chargin' Chucks bounce the squad across Funky's ridgelines — let each charge launch you, don't fight it.",
+			"Beat 4 — The island door: final slope sprint to the goal post that waves the party home toward Yoshi's Island as the autumn palette takes hold."
+		]
+	}
+}

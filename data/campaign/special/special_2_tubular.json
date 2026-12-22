@@ -1,0 +1,84 @@
+{
+	"id": "special_2_tubular",
+	"display_name": "Tubular",
+	"world": 9,
+	"biome": "special",
+	"size_tiles": [208, 34],
+	"spawns": { "default": [4, 26] },
+	"solids": [
+		[0, 27, 16, 7],
+		[28, 29, 6, 5],
+		[46, 30, 6, 4],
+		[66, 29, 6, 5],
+		[90, 30, 6, 4],
+		[112, 29, 8, 5],
+		[140, 30, 6, 4],
+		[164, 29, 8, 5],
+		[188, 27, 20, 7]
+	],
+	"slopes": [],
+	"one_ways": [
+		[16, 23, 5],
+		[22, 20, 4],
+		[34, 24, 5],
+		[52, 25, 4],
+		[72, 23, 5],
+		[96, 24, 6],
+		[120, 22, 5],
+		[128, 18, 5],
+		[146, 25, 5],
+		[172, 23, 6],
+		[182, 20, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 10, "ty": 23, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 36, "ty": 20, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 74, "ty": 19, "meta": {"reward_type": "oneup"}},
+		{"type": "turn", "tx": 98, "ty": 20, "meta": {}},
+		{"type": "brick", "tx": 122, "ty": 18, "meta": {}},
+		{"type": "question", "tx": 148, "ty": 21, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 174, "ty": 19, "meta": {}}
+	],
+	"coins": [
+		[17, 21], [18, 21],
+		[35, 22], [36, 22],
+		[73, 21], [74, 21], [75, 21],
+		[97, 22],
+		[123, 20], [124, 20],
+		[147, 23], [148, 23],
+		[173, 21], [174, 21]
+	],
+	"dragon_coins": [
+		[30, 26],
+		[92, 27],
+		[114, 21],
+		[129, 15],
+		[190, 24]
+	],
+	"enemies": [
+		{"type": "koopa", "tx": 8, "ty": 26, "variant": ""},
+		{"type": "piranha_plant", "tx": 30, "ty": 27, "variant": ""},
+		{"type": "chargin_chuck", "tx": 68, "ty": 28, "variant": ""},
+		{"type": "koopa", "tx": 92, "ty": 29, "variant": "paratroopa"},
+		{"type": "piranha_plant", "tx": 114, "ty": 27, "variant": ""},
+		{"type": "chargin_chuck", "tx": 142, "ty": 29, "variant": ""},
+		{"type": "koopa", "tx": 166, "ty": 28, "variant": ""},
+		{"type": "piranha_plant", "tx": 192, "ty": 25, "variant": ""}
+	],
+	"midpoint": [114, 28],
+	"goal_post": [200, 25],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The aerial cape gauntlet: Tubular drops expert teams onto a bottomless pier of note-block ledges and pipe stacks — cape dives, one-frame platform landings and Piranha Plants that snap out of pipes on fixed timers make every crossing a commitment read.",
+		"signature_set_piece": "The double-pipe Piranha pinch mid-course: two pipes flank a single 3-tile note block over the void, forcing a timed cape glide through the gap exactly as both plants retract in sync.",
+		"callback": "World 2 taught ledge-grabbing on Donut's bridges; Tubular demands the same reads with Chargin' Chucks charging the pier behind you and no ground to retreat to.",
+		"beat_sheet": [
+			"Beat 1 — The dock run: a short pier start with one question block and a lone Koopa re-teaches momentum before the void swallows the floor.",
+			"Beat 2 — The note-block hops: spaced one-way ledges over an instant-death pit; missing one costs the whole crossing, so teams cape-chain the gaps expert-fast.",
+			"Beat 3 — The pipe pinch: Piranha Plants erupt on timer from pipe stacks while Chargin' Chucks bulldoze the platforms — lure Chuck charges into plant teeth to clear the lane.",
+			"Beat 4 — The final glide: a long cape dive from the turn-block launch pad onto the goal-post pier, with Paratroopas swooping the last gap."
+		]
+	}
+}

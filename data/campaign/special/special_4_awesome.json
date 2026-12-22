@@ -1,0 +1,82 @@
+{
+	"id": "special_4_awesome",
+	"display_name": "Awesome",
+	"world": 9,
+	"biome": "special",
+	"size_tiles": [232, 26],
+	"spawns": { "default": [4, 19] },
+	"solids": [
+		[0, 20, 96, 6],
+		[112, 20, 60, 6],
+		[188, 20, 44, 6],
+		[96, 22, 16, 4],
+		[172, 22, 16, 4],
+		[64, 16, 3, 4],
+		[150, 15, 3, 5]
+	],
+	"slopes": [
+		[40, 56, 20, 18, 26],
+		[56, 64, 18, 20, 26],
+		[200, 214, 20, 17, 26]
+	],
+	"one_ways": [
+		[30, 17, 5],
+		[78, 16, 5],
+		[128, 16, 5],
+		[196, 14, 5]
+	],
+	"warps": [],
+	"surface_modifier_zones": [
+		{"name": "ice_field_1", "rect_tiles": [0, 18, 232, 8], "modifier_type": "ice", "friction_scale": 0.25},
+		{"name": "ice_ramp_1", "rect_tiles": [40, 15, 24, 11], "modifier_type": "ice", "friction_scale": 0.3}
+	],
+	"blocks": [
+		{"type": "brick", "tx": 10, "ty": 16, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 32, "ty": 14, "meta": {"reward_type": "oneup"}},
+		{"type": "brick", "tx": 80, "ty": 13, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 129, "ty": 13, "meta": {}},
+		{"type": "question", "tx": 178, "ty": 15, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 210, "ty": 14, "meta": {"reward_type": "life_fruit"}}
+	],
+	"coins": [
+		[11, 15], [12, 15],
+		[79, 12], [80, 12], [81, 12],
+		[129, 12],
+		[177, 14], [178, 14],
+		[205, 13], [206, 13]
+	],
+	"dragon_coins": [
+		[46, 14],
+		[98, 19],
+		[130, 12],
+		[151, 12],
+		[224, 17]
+	],
+	"enemies": [
+		{"type": "rex", "tx": 20, "ty": 19, "variant": ""},
+		{"type": "koopa", "tx": 36, "ty": 19, "variant": ""},
+		{"type": "koopa", "tx": 58, "ty": 17, "variant": "blue"},
+		{"type": "rex", "tx": 74, "ty": 19, "variant": ""},
+		{"type": "koopa", "tx": 92, "ty": 21, "variant": ""},
+		{"type": "rex", "tx": 120, "ty": 19, "variant": ""},
+		{"type": "koopa", "tx": 140, "ty": 19, "variant": "paratroopa"},
+		{"type": "rex", "tx": 160, "ty": 19, "variant": ""},
+		{"type": "koopa", "tx": 180, "ty": 19, "variant": ""},
+		{"type": "rex", "tx": 206, "ty": 18, "variant": ""}
+	],
+	"midpoint": [104, 19],
+	"goal_post": [226, 17],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The ice sprint: Awesome is SMW's friction expert exam — a glassy surface-modifier field where acceleration, skid and slide all multiply against you. Expert teams learn to brake-cape and feather the run button across two full screens of polished rink.",
+		"signature_set_piece": "The double Rex checkmate at the mid-gap: two stomp-bouncing Rexes stand on the only dry ledge before a 16-tile ice pit — teams must bounce one off the other's head to chain a cape vault across the slide zone.",
+		"callback": "The ice palaces of Worlds 3-4 taught friction reads; Awesome floods an entire sprint route with the same slick surface_modifier_zones and demands full-speed momentum through them.",
+		"beat_sheet": [
+			"Beat 1 — The rink entrance: a gentle iced flat with one Rex re-teaches that stomping ice changes your own slide vector.",
+			"Beat 2 — The ramp gallery: two icy up-ramps launch cape glides over cracked floor seams; land wrong and you skid straight into the pit line.",
+			"Beat 3 — The Rex checkmate: the signature double-Rex stomp chain over the 16-tile ice gap — the only clean line to the mid-route Dragon Coin.",
+			"Beat 4 — The final slide: last ramp into a full-tilt frictionless dash where blue Koopas skid alongside you; first teammate to touch the goal post wins the race."
+		]
+	}
+}

@@ -1,0 +1,84 @@
+{
+	"id": "special_1_gnarly",
+	"display_name": "Gnarly",
+	"world": 9,
+	"biome": "special",
+	"size_tiles": [64, 64],
+	"spawns": { "default": [4, 59] },
+	"solids": [
+		[0, 61, 18, 3],
+		[26, 57, 10, 2],
+		[44, 52, 8, 2],
+		[4, 47, 8, 2],
+		[30, 42, 10, 2],
+		[50, 36, 10, 2],
+		[16, 32, 8, 2],
+		[40, 26, 8, 2],
+		[54, 20, 8, 2],
+		[22, 16, 8, 2],
+		[46, 10, 12, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[18, 58, 6],
+		[36, 54, 6],
+		[12, 49, 6],
+		[18, 44, 6],
+		[40, 39, 6],
+		[24, 34, 6],
+		[26, 29, 6],
+		[48, 23, 6],
+		[30, 19, 6],
+		[32, 13, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "turn", "tx": 8, "ty": 56, "meta": {}},
+		{"type": "turn", "tx": 10, "ty": 52, "meta": {}},
+		{"type": "turn", "tx": 12, "ty": 48, "meta": {}},
+		{"type": "vine", "tx": 34, "ty": 40, "meta": {"block_type": "vine"}},
+		{"type": "turn", "tx": 58, "ty": 34, "meta": {}},
+		{"type": "turn", "tx": 60, "ty": 30, "meta": {}},
+		{"type": "turn", "tx": 20, "ty": 28, "meta": {}},
+		{"type": "vine", "tx": 56, "ty": 18, "meta": {"block_type": "vine"}},
+		{"type": "question", "tx": 48, "ty": 8, "meta": {"reward_type": "oneup"}}
+	],
+	"coins": [
+		[9, 55], [11, 51], [13, 47],
+		[41, 38], [42, 37],
+		[59, 33], [60, 29],
+		[33, 18], [34, 17]
+	],
+	"dragon_coins": [
+		[30, 55],
+		[51, 34],
+		[18, 30],
+		[24, 14],
+		[55, 8]
+	],
+	"enemies": [
+		{"type": "koopa", "tx": 6, "ty": 60, "variant": ""},
+		{"type": "galoomba", "tx": 29, "ty": 56, "variant": "red"},
+		{"type": "koopa", "tx": 47, "ty": 51, "variant": "paratroopa"},
+		{"type": "spiny", "tx": 33, "ty": 41, "variant": ""},
+		{"type": "koopa", "tx": 52, "ty": 35, "variant": "blue"},
+		{"type": "koopa", "tx": 19, "ty": 31, "variant": ""},
+		{"type": "galoomba", "tx": 43, "ty": 25, "variant": ""},
+		{"type": "koopa", "tx": 56, "ty": 19, "variant": "paratroopa"}
+	],
+	"midpoint": [30, 41],
+	"goal_post": [54, 8],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The vertical ascent: Gnarly is SMW's opening Special World expert climb — a single towering shaft where springboard launches, donut-lift bounce shelves and vine climbs must be chained without a single long safe footing. Players relearn committed vertical chain-jumps under pressure.",
+		"signature_set_piece": "The turn-block + vine 'donut lift' chimney above the mid-shelf: three flip-blocks launch you onto a bouncing ledge, then a hidden vine lets expert teams vault the final Paratroopa-guarded cornice to the summit flag.",
+		"callback": "Teams that learned block-flipping in World 1 now chain-flip blocks with no ground beneath them at all — pure SMW muscle memory over a 50-tile drop back to the shaft floor.",
+		"beat_sheet": [
+			"Beat 1 — The shaft mouth: a short stone base with one Galoomba and a turn-block tutorial jump re-teaches the hit-from-below rhythm at expert tempo over a bottomless gutter.",
+			"Beat 2 — The donut-lift chimney: ascending bounce shelves and two hidden vine blocks force precise one-hop wall climbs while red Paratroopas patrol the drop zone.",
+			"Beat 3 — The cornice gauntlet: zig-zagging one-way cloud ledges over a 30-tile void, each landing patrolled by Spiny or blue Koopa — cape dashes are mandatory.",
+			"Beat 4 — The summit flag: final turn-block chain and springboard launch to the goal post above the 1-Up block, rewarding expert teams with the autumn-bloom vista."
+		]
+	}
+}

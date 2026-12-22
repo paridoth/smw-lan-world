@@ -1,0 +1,85 @@
+{
+	"id": "special_6_mondo",
+	"display_name": "Mondo",
+	"world": 9,
+	"biome": "special",
+	"size_tiles": [192, 34],
+	"spawns": { "default": [4, 25] },
+	"water_volumes": [
+		{"name": " Mondo Sea", "rect_tiles": [0, 8, 192, 26], "current_force_x": 0}
+	],
+	"solids": [
+		[0, 27, 14, 7],
+		[30, 26, 5, 2],
+		[48, 29, 4, 2],
+		[64, 25, 6, 2],
+		[84, 28, 5, 3],
+		[104, 24, 6, 3],
+		[126, 27, 5, 2],
+		[146, 29, 4, 2],
+		[162, 25, 6, 2],
+		[178, 22, 14, 12]
+	],
+	"slopes": [],
+	"one_ways": [
+		[20, 22, 4],
+		[38, 20, 4],
+		[56, 22, 4],
+		[92, 21, 4],
+		[116, 20, 4],
+		[136, 22, 4],
+		[156, 20, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 8, "ty": 23, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 22, "ty": 18, "meta": {"reward_type": "oneup"}},
+		{"type": "brick", "tx": 66, "ty": 21, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 106, "ty": 20, "meta": {}},
+		{"type": "question", "tx": 148, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 164, "ty": 21, "meta": {"reward_type": "life_fruit"}}
+	],
+	"coins": [
+		[21, 20], [22, 20], [23, 20],
+		[39, 18],
+		[67, 22], [68, 22],
+		[105, 22], [106, 22],
+		[147, 26], [148, 26],
+		[163, 22], [164, 22]
+	],
+	"dragon_coins": [
+		[31, 24],
+		[58, 20],
+		[93, 19],
+		[117, 18],
+		[183, 20]
+	],
+	"enemies": [
+		{"type": "water", "tx": 24, "ty": 26, "variant": "cheep"},
+		{"type": "water", "tx": 40, "ty": 24, "variant": "blooper"},
+		{"type": "water", "tx": 52, "ty": 30, "variant": "torpedo_ted"},
+		{"type": "water", "tx": 70, "ty": 28, "variant": "cheep"},
+		{"type": "water", "tx": 88, "ty": 24, "variant": "blooper"},
+		{"type": "koopa", "tx": 105, "ty": 23, "variant": ""},
+		{"type": "water", "tx": 112, "ty": 27, "variant": "rip_van_fish"},
+		{"type": "water", "tx": 128, "ty": 25, "variant": "cheep"},
+		{"type": "water", "tx": 140, "ty": 30, "variant": "torpedo_ted"},
+		{"type": "koopa", "tx": 163, "ty": 24, "variant": ""},
+		{"type": "water", "tx": 152, "ty": 27, "variant": "blooper"}
+	],
+	"midpoint": [86, 26],
+	"goal_post": [186, 20],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The water precision course: Mondo is SMW's island-hopping exam — a submerged archipelago where Cheep-Cheep shoals surge on waves, Torpedo Teds lock onto swim-lines and every island landing is a 2-tile precision platform. Swimming here is dancing, not travel.",
+		"signature_set_piece": "The rip-van pinch at the mid-sea: a sleeping Rip Van Fish dozes across the only gap between two moving Cheep wave lanes — teams must wake it with a shell throw and swim the half-second it takes to re-arm.",
+		"callback": "World 3's Crystal Lake taught underwater momentum; Mondo doubles the current pressure with island precision landings and Blooper drags that punish greedy cape lines.",
+		"beat_sheet": [
+			"Beat 1 — The reef shallows: first Cheep school swims the launch shelf in a fixed wave pattern; teams time two-beat dashes between surges.",
+			"Beat 2 — The island line: three 2-tile precision platforms with Torpedo Teds locked in the swim corridors between them — no dash, just committed strokes.",
+			"Beat 3 — The rip-van pinch: the signature wake-and-swim window between Blooper drag lanes over the mid-route Dragon Coin shelf.",
+			"Beat 4 — The lagoon climb: Koopa-guarded final islands stair-step up to the goal-post reef, life-fruit brick hidden over the last surge."
+		]
+	}
+}

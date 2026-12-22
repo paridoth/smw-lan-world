@@ -564,6 +564,78 @@ const STAR_ROAD_SHORTCUTS: Array[Dictionary] = [
 	},
 ]
 
+## M67 — World 9 is the Special World: SMW's eight expert stages, unlocked
+## via Star World 5's secret exit. The overworld chain runs ow_special_1 ->
+## ... -> ow_special_8, and clearing Funky (ow_special_8) loops the party
+## back to Yoshi's Island's doorstep (ow_w1_1) — its reward is the permanent
+## Autumn Overworld palette, not another door.
+const SPECIAL_WORLD_STAGES: Array[Dictionary] = [
+	{
+		"stage_id": "special_1_gnarly",
+		"display_name": "Gnarly",
+		"biome": "special",
+		"file": "res://data/campaign/special/special_1_gnarly.json",
+		"overworld_node": "ow_special_1",
+		"edges": ["ow_special_2"],
+	},
+	{
+		"stage_id": "special_2_tubular",
+		"display_name": "Tubular",
+		"biome": "special",
+		"file": "res://data/campaign/special/special_2_tubular.json",
+		"overworld_node": "ow_special_2",
+		"edges": ["ow_special_3"],
+	},
+	{
+		"stage_id": "special_3_way_cool",
+		"display_name": "Way Cool",
+		"biome": "special",
+		"file": "res://data/campaign/special/special_3_way_cool.json",
+		"overworld_node": "ow_special_3",
+		"edges": ["ow_special_4"],
+	},
+	{
+		"stage_id": "special_4_awesome",
+		"display_name": "Awesome",
+		"biome": "special",
+		"file": "res://data/campaign/special/special_4_awesome.json",
+		"overworld_node": "ow_special_4",
+		"edges": ["ow_special_5"],
+	},
+	{
+		"stage_id": "special_5_groovy",
+		"display_name": "Groovy",
+		"biome": "special",
+		"file": "res://data/campaign/special/special_5_groovy.json",
+		"overworld_node": "ow_special_5",
+		"edges": ["ow_special_6"],
+	},
+	{
+		"stage_id": "special_6_mondo",
+		"display_name": "Mondo",
+		"biome": "special",
+		"file": "res://data/campaign/special/special_6_mondo.json",
+		"overworld_node": "ow_special_6",
+		"edges": ["ow_special_7"],
+	},
+	{
+		"stage_id": "special_7_outrageous",
+		"display_name": "Outrageous",
+		"biome": "special",
+		"file": "res://data/campaign/special/special_7_outrageous.json",
+		"overworld_node": "ow_special_7",
+		"edges": ["ow_special_8"],
+	},
+	{
+		"stage_id": "special_8_funky",
+		"display_name": "Funky",
+		"biome": "special",
+		"file": "res://data/campaign/special/special_8_funky.json",
+		"overworld_node": "ow_special_8",
+		"edges": ["ow_w1_1"],
+	},
+]
+
 ## Registry keyed by world number. M61-M68 append new worlds here without
 ## touching the accessor API below.
 const WORLD_REGISTRY: Dictionary = {
@@ -575,6 +647,7 @@ const WORLD_REGISTRY: Dictionary = {
 	6: WORLD_6_STAGES,
 	7: WORLD_7_STAGES,
 	8: STAR_ROAD_STAGES,
+	9: SPECIAL_WORLD_STAGES,
 }
 
 ## Returns deep-copied manifest records for `world_num` in play order.

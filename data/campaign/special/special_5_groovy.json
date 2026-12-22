@@ -1,0 +1,76 @@
+{
+	"id": "special_5_groovy",
+	"display_name": "Groovy",
+	"world": 9,
+	"biome": "special",
+	"size_tiles": [208, 28],
+	"spawns": { "default": [4, 21] },
+	"solids": [
+		[0, 22, 70, 6],
+		[82, 23, 46, 5],
+		[140, 22, 68, 6],
+		[70, 24, 12, 4],
+		[128, 24, 12, 4],
+		[48, 18, 3, 4],
+		[160, 17, 3, 5]
+	],
+	"slopes": [
+		[20, 40, 22, 19, 28],
+		[40, 48, 19, 22, 28],
+		[170, 196, 22, 18, 28]
+	],
+	"one_ways": [
+		[26, 19, 5],
+		[58, 17, 5],
+		[96, 19, 5],
+		[150, 17, 5]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 18, "meta": {"reward_type": "life_fruit"}},
+		{"type": "question", "tx": 30, "ty": 16, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 60, "ty": 14, "meta": {"reward_type": "life_fruit"}},
+		{"type": "question", "tx": 98, "ty": 16, "meta": {"reward_type": "oneup"}},
+		{"type": "brick", "tx": 152, "ty": 14, "meta": {"reward_type": "coin"}}
+	],
+	"coins": [
+		[27, 18], [28, 18],
+		[59, 16], [60, 16],
+		[97, 18], [98, 18], [99, 18],
+		[151, 16], [152, 16]
+	],
+	"dragon_coins": [
+		[34, 15],
+		[74, 21],
+		[104, 18],
+		[161, 14],
+		[196, 18]
+	],
+	"enemies": [
+		{"type": "chargin_chuck", "tx": 24, "ty": 21, "variant": ""},
+		{"type": "monty_mole", "tx": 44, "ty": 21, "variant": ""},
+		{"type": "galoomba", "tx": 56, "ty": 21, "variant": ""},
+		{"type": "chargin_chuck", "tx": 88, "ty": 22, "variant": ""},
+		{"type": "monty_mole", "tx": 100, "ty": 22, "variant": ""},
+		{"type": "chargin_chuck", "tx": 116, "ty": 22, "variant": ""},
+		{"type": "monty_mole", "tx": 146, "ty": 21, "variant": ""},
+		{"type": "koopa", "tx": 158, "ty": 20, "variant": ""},
+		{"type": "chargin_chuck", "tx": 176, "ty": 20, "variant": ""},
+		{"type": "galoomba", "tx": 190, "ty": 21, "variant": "red"}
+	],
+	"midpoint": [132, 21],
+	"goal_post": [200, 18],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The rolling plains sprint: Groovy is SMW's pure momentum test — two full screens of open turf where Chargin' Chuck charges and burrowing Monty Mole bombs arrive on a rolling cadence. Expert teams run the grooviest dash line in the game, Yoshi-first.",
+		"signature_set_piece": "The Berry Dash: two hidden life-fruit bricks flank the first Chuck charge lane, letting a swallow-carrying Yoshi tank one hit while the team sprints the 30-tile open flat at full tilt.",
+		"callback": "World 6's Chocolate plains taught charge-dodging; Groovy stacks three Chargin' Chuck lanes with mole bombs erupting BETWEEN them — every dodge is a directional choice under timer pressure.",
+		"beat_sheet": [
+			"Beat 1 — The groove start: berry bricks over the launch flat teach Yoshi carrying while the first Galoomba hops the tutorial line.",
+			"Beat 2 — The mole field: Monty Mole bombs erupt in a fixed rhythm across the turf; teams sprint stone-to-stone between eruption tells.",
+			"Beat 3 — The Chuck lanes: three Chargin' Chuck charge corridors separated by mole-belt gaps — cross each lane exactly as the Chuck's charge passes.",
+			"Beat 4 — The victory lap: final ramp and one-way cloud line into the goal post, coin trail spelling the team's reward: the autumn bloom begins."
+		]
+	}
+}
