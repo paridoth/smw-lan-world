@@ -10,6 +10,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 InputConfig="*res://autoload/input_config.gd"
 AreaRegistry="*res://autoload/area_registry.gd"
+NetworkManager="*res://autoload/network_manager.gd"
 
 [display]
 
