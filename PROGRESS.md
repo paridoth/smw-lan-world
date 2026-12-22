@@ -98,7 +98,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M76 — Integer Pixel Scaling & Optional CRT Filter
 
 ## Phase 10: Beyond SMW — Co-op Synergies & LAN Party Modes
-- [ ] M77 — Co-op Synergies (Totem Stack, Partner Boost, Dual-Stomp)
+- [x] M77 — Co-op Synergies (Totem Stack, Partner Boost, Dual-Stomp)
 - [ ] M78 — Radial Quick-Emotes, Map Pings & LAN Chat
 - [ ] M79 — Live World Events (Golden Coin Rush & Star Meteor)
 - [ ] M80 — Party Mode: Coin Rush & Speedrun Relay
