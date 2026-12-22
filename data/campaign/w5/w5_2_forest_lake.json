@@ -1,0 +1,76 @@
+{
+	"id": "w5_2_forest_lake",
+	"display_name": "Forest Lake",
+	"world": 5,
+	"biome": "water",
+	"size_tiles": [192, 34],
+	"spawns": {"default": [5, 26]},
+	"solids": [
+		[0, 28, 192, 6],
+		[24, 8, 4, 14],
+		[56, 8, 4, 12],
+		[92, 10, 4, 16],
+		[128, 8, 4, 14],
+		[160, 12, 6, 14]
+	],
+	"slopes": [],
+	"one_ways": [
+		[36, 14, 8],
+		[72, 12, 8],
+		[108, 16, 8],
+		[144, 12, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 16, "ty": 24, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 40, "ty": 20, "meta": {}},
+		{"type": "invisible", "tx": 84, "ty": 10, "meta": {}},
+		{"type": "question", "tx": 118, "ty": 22, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 150, "ty": 18, "meta": {"reward_type": "coin"}}
+	],
+	"coins": [
+		[38, 16], [39, 16], [40, 16],
+		[74, 14], [75, 14],
+		[110, 18], [111, 18],
+		[146, 14], [147, 14],
+		[170, 22]
+	],
+	"dragon_coins": [
+		[40, 12],
+		[85, 9],
+		[112, 14],
+		[150, 15],
+		[186, 20]
+	],
+	"enemies": [
+		{"type": "water", "tx": 14, "ty": 20, "variant": "urchin"},
+		{"type": "water", "tx": 34, "ty": 18, "variant": "rip_van_fish"},
+		{"type": "water", "tx": 50, "ty": 24, "variant": "urchin"},
+		{"type": "water", "tx": 70, "ty": 16, "variant": "rip_van_fish"},
+		{"type": "water", "tx": 98, "ty": 22, "variant": "urchin"},
+		{"type": "water", "tx": 106, "ty": 12, "variant": "rip_van_fish"},
+		{"type": "water", "tx": 134, "ty": 20, "variant": "urchin"},
+		{"type": "water", "tx": 152, "ty": 16, "variant": "rip_van_fish"}
+	],
+	"midpoint": [96, 27],
+	"goal_post": [184, 27],
+	"secret_exit": {
+		"key_tx": 85,
+		"key_ty": 8,
+		"keyhole_tx": 180,
+		"keyhole_ty": 26,
+		"target_area": "w5_blue_palace"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Sleep-sting navigation: Rip Van Fish only chase sleeping players, so the lake forces swim-rest-swim rhythm control while static Urchins punish greedy straight lines through the pillar maze.",
+		"beat_sheet": [
+			"Beat 1 — Shallow reed entry: two lone Urchins in the entry shelf teach the 'never swim straight' dodge; the surface current is kind here.",
+			"Beat 2 — The pillar maze: four stone pillars split the lake into current rooms; Rip Van Fish drift each chamber, chasing only the player who lingers too still.",
+			"Beat 3 — Sleep-wake relay: a sunken air pocket (invisible block) hides the key; teams must float deliberately still to let a partner grab it while the Rip Van Fish patrol cycles.",
+			"Beat 4 — The drain gate: the keyhole waits in the lakebed at the far shore; diving with a full swim meter beats the last Urchin nest and warps to the Blue Switch Palace."
+		],
+		"signature_set_piece": "The still-water gamble: the entire team freezes mid-swim so the Rip Van Fish glide past, then one player surge-darts for the hidden key while the others body-block chasing fish off course.",
+		"callback": "Rip Van Fish sleep-chase logic returns in later water fortresses where lit candle power-ups weaponize it, and the pillar-maze swim rhythm previews Crystal Lake's ladder crossings."
+	}
+}

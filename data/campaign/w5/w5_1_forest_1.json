@@ -1,0 +1,79 @@
+{
+	"id": "w5_1_forest_1",
+	"display_name": "Forest of Illusion 1",
+	"world": 5,
+	"biome": "meadow",
+	"size_tiles": [208, 36],
+	"spawns": {"default": [5, 30]},
+	"solids": [
+		[0, 31, 44, 5],
+		[56, 31, 40, 5],
+		[108, 31, 32, 5],
+		[156, 31, 52, 5],
+		[70, 26, 6, 5],
+		[132, 24, 6, 7]
+	],
+	"slopes": [],
+	"one_ways": [
+		[44, 24, 8],
+		[92, 21, 8],
+		[118, 23, 10],
+		[150, 19, 8],
+		[176, 24, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 14, "ty": 27, "meta": {"reward_type": "mushroom"}},
+		{"type": "question", "tx": 15, "ty": 27, "meta": {"reward_type": "coin"}},
+		{"type": "vine", "tx": 96, "ty": 18, "meta": {}},
+		{"type": "brick", "tx": 122, "ty": 20, "meta": {"reward_type": "coin"}},
+		{"type": "invisible", "tx": 178, "ty": 21, "meta": {}},
+		{"type": "brick", "tx": 196, "ty": 26, "meta": {}}
+	],
+	"coins": [
+		[45, 23], [46, 23], [47, 23],
+		[93, 20], [94, 20],
+		[121, 19], [122, 19],
+		[152, 18], [153, 18],
+		[179, 20], [180, 20]
+	],
+	"dragon_coins": [
+		[96, 15],
+		[46, 19],
+		[153, 14],
+		[179, 16],
+		[198, 24]
+	],
+	"enemies": [
+		{"type": "wiggler", "tx": 20, "ty": 30, "variant": ""},
+		{"type": "koopa", "tx": 34, "ty": 30, "variant": "green"},
+		{"type": "wiggler", "tx": 62, "ty": 30, "variant": ""},
+		{"type": "galoomba", "tx": 72, "ty": 25, "variant": ""},
+		{"type": "wiggler", "tx": 94, "ty": 26, "variant": ""},
+		{"type": "koopa", "tx": 118, "ty": 30, "variant": "green"},
+		{"type": "wiggler", "tx": 134, "ty": 23, "variant": ""},
+		{"type": "galoomba", "tx": 162, "ty": 30, "variant": ""},
+		{"type": "wiggler", "tx": 178, "ty": 26, "variant": ""}
+	],
+	"midpoint": [104, 30],
+	"goal_post": [202, 30],
+	"secret_exit": {
+		"key_tx": 152,
+		"key_ty": 17,
+		"keyhole_tx": 199,
+		"keyhole_ty": 29,
+		"target_area": "w5_ghost_house_2"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Vertical trust: Wiggler burrows punish floor-huggers while treetop one-way canopies teach players to read the forest ABOVE the path — and a hidden keyhole in the far canopy breaks the Forest of Illusion loop entirely.",
+		"beat_sheet": [
+			"Beat 1 — Rootbound warm-up: mossy ground rolls with two slow Wigglers teaching stomp-bounce timing before any height is required.",
+			"Beat 2 — The false flat: a mid-stage stump wall and vine hint that the real route climbs; canopy one-ways appear over the pit gap as the safe high road.",
+			"Beat 3 — Wiggler treetop run: three Wigglers patrol the canopy ledges themselves, so teams must bounce or shell them across the upper route while floor players take the lower pipe detour.",
+			"Beat 4 — The illusory grove exit: an invisible block above the final hill reveals the key; grabbing it opens the hidden keyhole at the forest's edge and warps the taker to the Forest Ghost House, breaking the loop."
+		],
+		"signature_set_piece": "The canopy shell-surf: a player pops a Wiggler off a treetop ledge with a shell, rides the bounce chain across three one-way canopies without touching the forest floor — the whole team reroutes above the loop.",
+		"callback": "The loop-breaking keyhole trick returns in Hollow Woods for the Secret Area route, and Wiggler stomp-bounce cadence resurfaces as the canopy gauntlet in Canopy Run."
+	}
+}

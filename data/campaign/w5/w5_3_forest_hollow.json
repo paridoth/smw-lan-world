@@ -1,0 +1,85 @@
+{
+	"id": "w5_3_forest_hollow",
+	"display_name": "Hollow Woods",
+	"world": 5,
+	"biome": "meadow",
+	"size_tiles": [192, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 56, 4],
+		[72, 30, 48, 4],
+		[136, 30, 56, 4],
+		[24, 26, 8, 4],
+		[36, 22, 8, 8],
+		[88, 24, 8, 6],
+		[104, 20, 8, 10],
+		[152, 26, 8, 4],
+		[172, 22, 8, 8]
+	],
+	"slopes": [
+		[56, 72, 30, 30, 34],
+		[120, 136, 30, 30, 34]
+	],
+	"one_ways": [
+		[60, 24, 8],
+		[116, 22, 8],
+		[146, 20, 8],
+		[180, 18, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 13, "ty": 26, "meta": {"reward_type": "vine"}},
+		{"type": "brick", "tx": 78, "ty": 25, "meta": {}},
+		{"type": "on_off", "tx": 110, "ty": 26, "meta": {}},
+		{"type": "dotted", "tx": 112, "ty": 27, "meta": {}},
+		{"type": "brick", "tx": 158, "ty": 24, "meta": {"reward_type": "coin"}},
+		{"type": "invisible", "tx": 182, "ty": 16, "meta": {}}
+	],
+	"coins": [
+		[61, 23], [62, 23],
+		[79, 24], [80, 24],
+		[117, 21], [118, 21],
+		[147, 19], [148, 19],
+		[159, 23]
+	],
+	"dragon_coins": [
+		[62, 20],
+		[110, 18],
+		[38, 18],
+		[148, 15],
+		[183, 14]
+	],
+	"enemies": [
+		{"type": "piranha_plant", "tx": 26, "ty": 25, "variant": "green"},
+		{"type": "galoomba", "tx": 46, "ty": 29, "variant": ""},
+		{"type": "koopa", "tx": 60, "ty": 29, "variant": "green"},
+		{"type": "piranha_plant", "tx": 90, "ty": 23, "variant": "green"},
+		{"type": "galoomba", "tx": 100, "ty": 29, "variant": ""},
+		{"type": "koopa", "tx": 126, "ty": 29, "variant": "red"},
+		{"type": "piranha_plant", "tx": 154, "ty": 25, "variant": "red"},
+		{"type": "galoomba", "tx": 168, "ty": 29, "variant": ""},
+		{"type": "koopa", "tx": 186, "ty": 29, "variant": "green"}
+	],
+	"midpoint": [96, 29],
+	"goal_post": [186, 21],
+	"secret_exit": {
+		"key_tx": 110,
+		"key_ty": 24,
+		"keyhole_tx": 183,
+		"keyhole_ty": 20,
+		"target_area": "w5_5_forest_secret"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Pipe-timing discipline: Piranha Plants only emerge from the hollow pipe stumps, so players learn extend-withdraw cadence while Galoomba and Koopa patrols deny safe standing stills on the forest floor.",
+		"beat_sheet": [
+			"Beat 1 — Stump garden rhythm: three green-pipe stumps telegraph the extend-withdraw tell; players cross by counting plant cycles, not reacting.",
+			"Beat 2 — The fallen-log bridge: a slope gap forces a low commit run past a red-pipe Galoomba pair; shells kicked at the pipes stun patrols for the window.",
+			"Beat 3 — The hollow knoll: an ON/OFF block staircase opens over a Koopa patrol line; the key hides beneath it, rewarding players who slow-walk the 'empty' stump field.",
+			"Beat 4 — Skyward stump: the far red pipe's crown hides a keyhole above the canopy; taking it launches the team into the high-altitude Forest Secret Area instead of looping back."
+		],
+		"signature_set_piece": "The shell-stun cascade: one player shells through three pipe stumps in a row, freezing every Piranha Plant mid-emerge so the team sprints the floor route behind a wall of stunned green heads.",
+		"callback": "Red-pipe patrols reappear in Canopy Run as ground-level shooters under the trees, and the keyhole-above-the-crown trick previews the Ghost House exit warp."
+	}
+}

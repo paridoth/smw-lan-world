@@ -255,6 +255,81 @@ const WORLD_4_STAGES: Array[Dictionary] = [
 	},
 ]
 
+## M63 — World 5 models the Forest of Illusion's iconic overworld loop:
+## normal exits cycle w5_1 -> w5_2 -> w5_3 -> w5_4 -> back to ow_w5_1, while
+## each stage's JSON secret_exit breaks out to a side route (Ghost House,
+## Blue Switch Palace, Forest Secret Area) or straight into Roy Castle,
+## which carries the campaign onward to World 6.
+const WORLD_5_STAGES: Array[Dictionary] = [
+	{
+		"stage_id": "w5_1_forest_1",
+		"display_name": "Forest of Illusion 1",
+		"biome": "meadow",
+		"file": "res://data/campaign/w5/w5_1_forest_1.json",
+		"overworld_node": "ow_w5_1",
+		"edges": ["ow_w5_2", "ow_w5_ghost_house"],
+	},
+	{
+		"stage_id": "w5_2_forest_lake",
+		"display_name": "Forest Lake",
+		"biome": "water",
+		"file": "res://data/campaign/w5/w5_2_forest_lake.json",
+		"overworld_node": "ow_w5_2",
+		"edges": ["ow_w5_3", "ow_w5_blue_palace"],
+	},
+	{
+		"stage_id": "w5_3_forest_hollow",
+		"display_name": "Hollow Woods",
+		"biome": "meadow",
+		"file": "res://data/campaign/w5/w5_3_forest_hollow.json",
+		"overworld_node": "ow_w5_3",
+		"edges": ["ow_w5_4", "ow_w5_secret"],
+	},
+	{
+		"stage_id": "w5_4_forest_canopy",
+		"display_name": "Canopy Run",
+		"biome": "plains",
+		"file": "res://data/campaign/w5/w5_4_forest_canopy.json",
+		"overworld_node": "ow_w5_4",
+		"edges": ["ow_w5_1", "ow_w5_castle"],
+	},
+	{
+		"stage_id": "w5_ghost_house_2",
+		"display_name": "Forest Ghost House",
+		"biome": "ghost",
+		"file": "res://data/campaign/w5/w5_ghost_house_2.json",
+		"overworld_node": "ow_w5_ghost_house",
+		"edges": ["ow_w5_4"],
+		"is_secret": true,
+	},
+	{
+		"stage_id": "w5_blue_palace",
+		"display_name": "Blue Switch Palace",
+		"biome": "meadow",
+		"file": "res://data/campaign/w5/w5_blue_palace.json",
+		"overworld_node": "ow_w5_blue_palace",
+		"edges": ["ow_w5_3"],
+		"is_secret": true,
+	},
+	{
+		"stage_id": "w5_5_forest_secret",
+		"display_name": "Forest Secret Area",
+		"biome": "sky",
+		"file": "res://data/campaign/w5/w5_5_forest_secret.json",
+		"overworld_node": "ow_w5_secret",
+		"edges": ["ow_w5_4"],
+		"is_secret": true,
+	},
+	{
+		"stage_id": "w5_castle_5",
+		"display_name": "Roy Castle",
+		"biome": "castle",
+		"file": "res://data/campaign/w5/w5_castle_5.json",
+		"overworld_node": "ow_w5_castle",
+		"edges": ["ow_w6_1"],
+	},
+]
+
 ## Registry keyed by world number. M61-M68 append new worlds here without
 ## touching the accessor API below.
 const WORLD_REGISTRY: Dictionary = {
@@ -262,6 +337,7 @@ const WORLD_REGISTRY: Dictionary = {
 	2: WORLD_2_STAGES,
 	3: WORLD_3_STAGES,
 	4: WORLD_4_STAGES,
+	5: WORLD_5_STAGES,
 }
 
 ## Returns deep-copied manifest records for `world_num` in play order.

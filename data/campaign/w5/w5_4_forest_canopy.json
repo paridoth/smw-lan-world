@@ -1,0 +1,77 @@
+{
+	"id": "w5_4_forest_canopy",
+	"display_name": "Canopy Run",
+	"world": 5,
+	"biome": "plains",
+	"size_tiles": [200, 36],
+	"spawns": {"default": [5, 30]},
+	"solids": [
+		[0, 31, 48, 5],
+		[64, 31, 40, 5],
+		[120, 31, 32, 5],
+		[168, 31, 32, 5],
+		[80, 27, 8, 4],
+		[140, 27, 8, 4]
+	],
+	"slopes": [],
+	"one_ways": [
+		[30, 25, 10],
+		[58, 21, 10],
+		[96, 17, 12],
+		[134, 21, 10],
+		[162, 25, 10],
+		[186, 21, 10]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 18, "ty": 27, "meta": {"reward_type": "flower"}},
+		{"type": "brick", "tx": 60, "ty": 19, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 100, "ty": 15, "meta": {}},
+		{"type": "brick", "tx": 138, "ty": 19, "meta": {}},
+		{"type": "question", "tx": 166, "ty": 23, "meta": {"reward_type": "oneup"}},
+		{"type": "vine", "tx": 190, "ty": 18, "meta": {}}
+	],
+	"coins": [
+		[59, 20], [60, 20], [61, 20],
+		[97, 16], [98, 16], [99, 16],
+		[135, 20], [136, 20],
+		[187, 20], [188, 20]
+	],
+	"dragon_coins": [
+		[99, 13],
+		[61, 16],
+		[164, 18],
+		[35, 21],
+		[192, 15]
+	],
+	"enemies": [
+		{"type": "lakitu", "tx": 24, "ty": 12, "variant": ""},
+		{"type": "bullet_bill", "tx": 56, "ty": 24, "variant": "horizontal"},
+		{"type": "lakitu", "tx": 90, "ty": 10, "variant": ""},
+		{"type": "koopa", "tx": 104, "ty": 30, "variant": "paratroopa"},
+		{"type": "bullet_bill", "tx": 132, "ty": 26, "variant": "horizontal"},
+		{"type": "lakitu", "tx": 158, "ty": 12, "variant": ""},
+		{"type": "chargin_chuck", "tx": 176, "ty": 30, "variant": "green"}
+	],
+	"midpoint": [100, 30],
+	"goal_post": [194, 30],
+	"secret_exit": {
+		"key_tx": 61,
+		"key_ty": 18,
+		"keyhole_tx": 191,
+		"keyhole_ty": 29,
+		"target_area": "w5_castle_5"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Aerial harassment reads: Lakitu drop clouds and Spinies force canopy players to keep moving along one-way branches while Bullet Bill lanes punish standing still — the forest's last loop before the castle reveal.",
+		"beat_sheet": [
+			"Beat 1 — Branch warm-up: low canopy one-ways with a single Lakitu teaching that his cloud is a shield — jump on it to ride above the Spiny drops.",
+			"Beat 2 — Bill lanes: horizontal Bullet Bills sweep two mid-gaps; players cross on the beat between salvoes while Paratroopas bounce back shells at canopy height.",
+			"Beat 3 — The double Lakitu nest: two Lakitus alternate drops over a Turn Block puzzle ledge; teams split roles — one diverts camera gaze, the other flips blocks to reach the key branch.",
+			"Beat 4 — The treetop gate: the vine-crowned goal sits above a Chargin' Chuck wall; a hidden key near the start lets the key-holder warp straight into Roy Castle's throne approach."
+		],
+		"signature_set_piece": "The Lakitu cloud-surf: hopping onto a hovering Lakitu's cloud and riding it across a Bullet Bill lane turns the harasser into the transport — the team's first enemy-vehicle trick.",
+		"callback": "Lakitu cloud-riding becomes the only route in later sky fortresses, and the castle keyhole seeded here lets fast teams skip the Forest Secret Area entirely."
+	}
+}

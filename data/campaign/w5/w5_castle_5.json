@@ -1,0 +1,60 @@
+{
+	"id": "w5_castle_5",
+	"display_name": "Roy Castle",
+	"world": 5,
+	"biome": "castle",
+	"size_tiles": [112, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 32, 24, 4],
+		[32, 32, 18, 4],
+		[56, 30, 14, 6],
+		[76, 32, 36, 4],
+		[64, 26, 8, 2],
+		[84, 28, 12, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[26, 29, 4],
+		[50, 27, 4],
+		[72, 25, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 13, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 52, "ty": 29, "meta": {}},
+		{"type": "dotted", "tx": 54, "ty": 30, "meta": {}},
+		{"type": "brick", "tx": 86, "ty": 26, "meta": {}}
+	],
+	"coins": [
+		[12, 27], [14, 27],
+		[53, 28], [55, 29],
+		[87, 25]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 10, "ty": 16, "variant": "thwomp"},
+		{"type": "castle", "tx": 20, "ty": 31, "variant": "dry_bones"},
+		{"type": "castle", "tx": 36, "ty": 31, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 48, "ty": 17, "variant": "thwomp"},
+		{"type": "castle", "tx": 62, "ty": 29, "variant": "dry_bones"},
+		{"type": "castle", "tx": 78, "ty": 31, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 96, "ty": 18, "variant": "thwomp"}
+	],
+	"midpoint": [54, 29],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "koopaling_a", "tx": 88, "ty": 26, "archetype": "climber"},
+	"intent_brief": {
+		"mechanic_to_teach": "Vertical boss duel: Roy's Castle is a climb — stacked ledges, ceiling slams, and Roy the climber who scales the throne wall between floor and ceiling, forcing teams to control WHICH altitude they fight at.",
+		"beat_sheet": [
+			"Beat 1 — Slam gallery overture: Thwomp ceiling slams gate the entry corridor on a slam-and-wait cadence; Dry Bones shuffle the floor to punish camping.",
+			"Beat 2 — The Bony stair climb: stacked ledges with Bony Beetles and one hidden ON/OFF trick step over the moat; teams carry shells upward instead of throwing them flat.",
+			"Beat 3 — The throne-wall chase: Roy climbs the castle wall in figure-eights, dropping from ledge to ledge; players seize the high ledges to cut off his descent path before the door.",
+			"Beat 4 — Roy's corner: trapped on his climb ledge, Roy flips between wall-climb and jump-dives; the winning stomp lands while he is mid-descent, shell already placed."
+		],
+		"signature_set_piece": "The altitude pincer: two players take opposite ledges of the throne wall so Roy's figure-eight climb walks him into a pre-kicked shell — the first Koopaling beaten by architecture instead of speed.",
+		"callback": "Roy's wall-climb pattern returns as the tutorial ghost in the World 6 tower siege, and the ON/OFF moat step reappears, blue-unlocked, in Bowser's keep."
+	}
+}

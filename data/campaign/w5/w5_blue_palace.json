@@ -1,0 +1,56 @@
+{
+	"id": "w5_blue_palace",
+	"display_name": "Blue Switch Palace",
+	"world": 5,
+	"biome": "meadow",
+	"size_tiles": [80, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 80, 4],
+		[16, 26, 8, 4],
+		[36, 22, 10, 8],
+		[58, 16, 12, 3]
+	],
+	"slopes": [],
+	"one_ways": [
+		[12, 25, 5],
+		[30, 21, 6],
+		[50, 18, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 10, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 11, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 32, "ty": 20, "meta": {}},
+		{"type": "brick", "tx": 46, "ty": 17, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 47, "ty": 17, "meta": {"reward_type": "oneup"}},
+		{"type": "switch_palace", "tx": 62, "ty": 13, "meta": {"palace_color": "blue", "is_giant_switch": true}}
+	],
+	"coins": [
+		[9, 24], [10, 24], [11, 24],
+		[31, 19], [32, 19], [33, 19],
+		[45, 16], [46, 16],
+		[58, 13], [59, 13], [66, 13]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "galoomba", "tx": 20, "ty": 25, "variant": ""},
+		{"type": "koopa", "tx": 40, "ty": 21, "variant": "blue"},
+		{"type": "galoomba", "tx": 54, "ty": 17, "variant": ""}
+	],
+	"midpoint": [8, 29],
+	"goal_post": [74, 29],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The bonus-rush payoff: a coin-dense vertical sprint to stomp the Giant Blue Switch, unlocking blue dotted-line platforms across Worlds 5-6 that replace the lake's cruelest detours.",
+		"beat_sheet": [
+			"Beat 1 — The flooded-door entry: warping in from Forest Lake lands teams in a bright coin corridor; every surface is loot, teaching speed-over-caution in three seconds flat.",
+			"Beat 2 — Bounce stairway: stacked one-ways and coin bricks form a rising bounce chain past a Blue Koopa who retaliates shells — careless hops cost the rush its tempo.",
+			"Beat 3 — The Giant Switch chamber: the colossal blue button crowns the far tower under a final coin arc; the room's silhouette is one staircase to it.",
+			"Beat 4 — Stomp and celebrate: stomping the giant switch fires the unlock shower, and the goal door opens for the victory lap back toward the loop."
+		],
+		"signature_set_piece": "The Giant Blue Switch stomp: one hero lands the stomp as the team lapses into coin chaos — the blue dotted blocks that bloom across later stages reframe every lake shortcut as an intended route.",
+		"callback": "Unlocked blue dotted platforms become bridges in Roy Castle's moat crossings and the Skyway, mirroring Yellow Palace's role in World 1."
+	}
+}

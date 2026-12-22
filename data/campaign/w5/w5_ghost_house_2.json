@@ -1,0 +1,68 @@
+{
+	"id": "w5_ghost_house_2",
+	"display_name": "Forest Ghost House",
+	"world": 5,
+	"biome": "ghost",
+	"size_tiles": [112, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 112, 4],
+		[20, 26, 8, 4],
+		[44, 22, 8, 8],
+		[72, 26, 8, 4],
+		[92, 22, 16, 3]
+	],
+	"slopes": [],
+	"one_ways": [
+		[14, 25, 6],
+		[34, 21, 6],
+		[58, 19, 6],
+		[84, 24, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 26, "meta": {}},
+		{"type": "invisible", "tx": 30, "ty": 24, "meta": {}},
+		{"type": "brick", "tx": 48, "ty": 19, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 60, "ty": 17, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 88, "ty": 22, "meta": {}},
+		{"type": "vine", "tx": 98, "ty": 18, "meta": {}}
+	],
+	"coins": [
+		[15, 23], [16, 23],
+		[35, 19], [36, 19],
+		[59, 17], [60, 17],
+		[89, 20], [90, 20],
+		[98, 16]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "ghost", "tx": 18, "ty": 16, "variant": "boo_ring"},
+		{"type": "ghost", "tx": 30, "ty": 14, "variant": "boo"},
+		{"type": "muncher", "tx": 40, "ty": 20, "variant": ""},
+		{"type": "ghost", "tx": 56, "ty": 13, "variant": "boo_ring"},
+		{"type": "ghost", "tx": 74, "ty": 18, "variant": "eerie"},
+		{"type": "ghost", "tx": 90, "ty": 15, "variant": "boo"}
+	],
+	"midpoint": [56, 23],
+	"goal_post": [104, 21],
+	"secret_exit": {
+		"key_tx": 60,
+		"key_ty": 16,
+		"keyhole_tx": 98,
+		"keyhole_ty": 28,
+		"target_area": "w5_4_forest_canopy"
+	},
+	"boss": {"type": "big_boo_boss", "tx": 84, "ty": 22, "archetype": "ghost"},
+	"intent_brief": {
+		"mechanic_to_teach": "Gaze-ring relay: Boo rings orbit players and force constant re-facing while Big Boo stalks the far hall — LAN teams solve it by trading 'who is being watched' roles instead of brute-forcing the dark.",
+		"beat_sheet": [
+			"Beat 1 — The whisper entry: two shy Boos freeze on sight; the first co-op lesson is that facing AWAY together is slower than taking turns — establish the relay before the rings appear.",
+			"Beat 2 — Boo ring gauntlet: orbiting Boo rings encircle two corridor chasms; the ringed player must be 'cleared' by a partner's steady stare while others slip past unseen.",
+			"Beat 3 — Eerie swoop shaft: an Eerie ignores gaze entirely and dives the one-way stack; players bait its swoop over the muncher pit, crossing on the updraft of its return arc.",
+			"Beat 4 — Big Boo's throne hall: Big Boo blocks the goal alcove until two players hold opposing stares; breaking his gaze opens the exit AND the hidden keyhole beneath warps the team out into Canopy Run."
+		],
+		"signature_set_piece": "The double-stare lock: two players flank Big Boo in a pincer of gazes while a third, ignored by both Boo and boss, slips the key from the high brick — the only three-role solve in the ghost house.",
+		"callback": "Boo rings graduate into the Shadow Castle siege where rings chase moving platforms, and Big Boo's pincer-stare becomes the standard boss check for every later dark hall."
+	}
+}

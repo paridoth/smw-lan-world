@@ -80,8 +80,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M60 — World 2: Donut Highlands
 - [x] M61 — World 3: Vanilla Caverns
 - [x] M62 — World 4: Twin Bridges & Skyways
-- [~] M63 — World 5: Forest of Illusion
-- [ ] M64 — World 6: Chocolate Crags
+- [x] M63 — World 5: Forest of Illusion
+- [~] M64 — World 6: Chocolate Crags
 - [ ] M65 — World 7: Valley of Bowser
 - [ ] M66 — Star Road (5 Secret Stages)
 - [ ] M67 — Special World (8 Expert Stages + Autumn Reward)
