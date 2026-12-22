@@ -1,0 +1,87 @@
+{
+	"id": "w3_1_vanilla_dome",
+	"display_name": "Vanilla Dome 1",
+	"world": 3,
+	"biome": "cavern",
+	"size_tiles": [240, 34],
+	"spawns": {"default": [6, 29]},
+	"solids": [
+		[0, 30, 38, 4],
+		[52, 30, 28, 4],
+		[88, 27, 14, 7],
+		[106, 25, 16, 9],
+		[130, 27, 14, 7],
+		[156, 30, 24, 4],
+		[194, 28, 10, 6],
+		[212, 30, 28, 4]
+	],
+	"slopes": [
+		[38, 52, 30, 28, 34],
+		[180, 194, 30, 28, 34],
+		[204, 212, 28, 30, 34]
+	],
+	"one_ways": [
+		[18, 24, 6],
+		[60, 23, 8],
+		[140, 21, 8],
+		[216, 25, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 12, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "dotted", "tx": 40, "ty": 26, "meta": {}},
+		{"type": "dotted", "tx": 42, "ty": 26, "meta": {}},
+		{"type": "on_off", "tx": 44, "ty": 24, "meta": {}},
+		{"type": "brick", "tx": 64, "ty": 19, "meta": {}},
+		{"type": "question", "tx": 65, "ty": 19, "meta": {"reward_type": "coin"}},
+		{"type": "dotted", "tx": 100, "ty": 24, "meta": {}},
+		{"type": "dotted", "tx": 126, "ty": 24, "meta": {}},
+		{"type": "on_off", "tx": 128, "ty": 22, "meta": {}},
+		{"type": "brick", "tx": 143, "ty": 17, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 200, "ty": 23, "meta": {"reward_type": "coin"}}
+	],
+	"coins": [
+		[41, 25], [43, 25],
+		[61, 22], [62, 22], [63, 22],
+		[101, 23],
+		[141, 20], [142, 20], [143, 20],
+		[217, 24], [218, 24]
+	],
+	"dragon_coins": [
+		[114, 21],
+		[66, 17],
+		[158, 28],
+		[196, 25],
+		[228, 28]
+	],
+	"enemies": [
+		{"type": "swooper", "tx": 30, "ty": 9, "variant": ""},
+		{"type": "galoomba", "tx": 16, "ty": 29, "variant": ""},
+		{"type": "koopa", "tx": 58, "ty": 27, "variant": "red"},
+		{"type": "swooper", "tx": 94, "ty": 12, "variant": ""},
+		{"type": "koopa", "tx": 136, "ty": 25, "variant": "red"},
+		{"type": "galoomba", "tx": 164, "ty": 29, "variant": ""},
+		{"type": "swooper", "tx": 202, "ty": 10, "variant": ""}
+	],
+	"midpoint": [112, 23],
+	"goal_post": [234, 29],
+	"secret_exit": {
+		"key_tx": 145,
+		"key_ty": 15,
+		"keyhole_tx": 226,
+		"keyhole_ty": 24,
+		"target_area": "w3_red_palace"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Vanilla Dome's subterranean grammar: sleeping swoopers on cave ceilings, red Koopa shell retaliation on dome slopes, and ON/OFF dotted-block bridges over the cavern floor gaps.",
+		"beat_sheet": [
+			"Beat 1 — Dome silhouette opener: rolling vanilla-cream mounds rise out of the cavern floor while a ceiling Swooper drops exactly one jump-beat early, teaching players to read ceiling sleepers before crossing open ground.",
+			"Beat 2 — The first dotted bridge: a floor gap is spanned by ON/OFF dotted blocks flickered by a nearby toggle — stepping on the switch mid-jump teaches rhythm-timed bridge crossings while a Red Koopa paces the far mound.",
+			"Beat 3 — Dome crest gauntlet: two taller domes frame a bridge-to-bridge chain over a deep pit; Dragon Coins #1 and #2 perch on the crests, rewarding full-height jumps between flickering bridge windows.",
+			"Beat 4 — Secret shelf finale: past the goal approach, a key hidden under the mid-stage coin brick unlocks the high shelf keyhole at stage end — sub-basement players warp straight into the Red Switch Palace."
+		],
+		"signature_set_piece": "The flickering dotted bridge chain: three ON/OFF windows strobe in sequence over the pit, and the team must time each crossing to the blink cadence while ceiling Swoopers force them off safe pauses.",
+		"callback": "ON/OFF bridge timing returns hardened in Magma Crossing's lava gaps, and the Red Palace warp taught here pays back on every later World 3 shortcut hunt."
+	}
+}

@@ -1,0 +1,63 @@
+{
+	"id": "w3_fortress_1",
+	"display_name": "Vanilla Fortress",
+	"world": 3,
+	"biome": "castle",
+	"size_tiles": [110, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 26, 4],
+		[34, 30, 20, 4],
+		[60, 30, 16, 4],
+		[82, 30, 28, 4],
+		[74, 25, 10, 2],
+		[84, 22, 12, 2],
+		[20, 14, 8, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[28, 27, 4],
+		[56, 26, 4],
+		[78, 20, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 14, "ty": 26, "meta": {}},
+		{"type": "on_off", "tx": 30, "ty": 28, "meta": {}},
+		{"type": "dotted", "tx": 32, "ty": 29, "meta": {}},
+		{"type": "question", "tx": 46, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 58, "ty": 27, "meta": {}}
+	],
+	"coins": [
+		[15, 25],
+		[31, 27], [33, 28],
+		[47, 25],
+		[59, 26]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 12, "ty": 13, "variant": "thwomp"},
+		{"type": "castle", "tx": 24, "ty": 29, "variant": "dry_bones"},
+		{"type": "castle", "tx": 38, "ty": 29, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 50, "ty": 14, "variant": "thwomp"},
+		{"type": "castle", "tx": 64, "ty": 29, "variant": "dry_bones"},
+		{"type": "castle", "tx": 76, "ty": 28, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 90, "ty": 29, "variant": "thwomp"},
+		{"type": "castle", "tx": 96, "ty": 29, "variant": "dry_bones"}
+	],
+	"midpoint": [58, 29],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "reznor", "tx": 86, "ty": 22, "archetype": "wheel"},
+	"intent_brief": {
+		"mechanic_to_teach": "Fortress corridor discipline: Thwomp slams over ON/OFF bridge spans, Dry Bones/Bony Beetle rubble pressure, and the Reznor four-dragon wheel fight fought across a spiked-pit arena.",
+		"beat_sheet": [
+			"Beat 1 — Slam gateway: two ceiling Thwomps sandwich the entry corridor; players sync slams to sprint bursts because pausing on the bridge is the dangerous option.",
+			"Beat 2 — Rubble bridge run: Dry Bones rise behind ON/OFF bridge spans over spike pits — the dotted-line flicker doubles the timing load as shells ricochet back across narrow stone.",
+			"Beat 3 — Bony Beetle kill corridor: a long hall pressures players with Bony Beetles and one Thwomp drop; teams learn to keep forward momentum since stalled positions get flanked.",
+			"Beat 4 — Reznor wheel arena: the throne hall opens onto a pit-ringed arena where four Reznor dragons circle their torch lanes; players wheel-strafe to hammer and fire flower pockets while dodging flame sweeps."
+		],
+		"signature_set_piece": "The Reznor wheel duel: four dragons tethered in rotating lanes around a central island — the team orbits opposite the spin, baiting each dragon's flame before its lane swings past.",
+		"callback": "Reznor's wheel archetype returns with fire-bar rotations in Castle 3's basement, and Thwomp-over-bridge framing seeds every World 3 fortress."
+	}
+}

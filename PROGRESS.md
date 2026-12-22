@@ -78,8 +78,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 ## Phase 8: Full Handcrafted Campaign Worlds
 - [x] M59 — World 1: Yoshi's Meadow
 - [x] M60 — World 2: Donut Highlands
-- [~] M61 — World 3: Vanilla Caverns
-- [ ] M62 — World 4: Twin Bridges & Skyways
+- [x] M61 — World 3: Vanilla Caverns
+- [~] M62 — World 4: Twin Bridges & Skyways
 - [ ] M63 — World 5: Forest of Illusion
 - [ ] M64 — World 6: Chocolate Crags
 - [ ] M65 — World 7: Valley of Bowser

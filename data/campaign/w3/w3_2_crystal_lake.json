@@ -1,0 +1,83 @@
+{
+	"id": "w3_2_crystal_lake",
+	"display_name": "Crystal Lake",
+	"world": 3,
+	"biome": "water",
+	"size_tiles": [220, 34],
+	"spawns": {"default": [6, 27]},
+	"solids": [
+		[0, 29, 46, 5],
+		[60, 29, 40, 5],
+		[114, 30, 30, 4],
+		[158, 29, 34, 5],
+		[204, 30, 16, 4],
+		[0, 8, 4, 26],
+		[216, 8, 4, 26],
+		[46, 32, 14, 2],
+		[100, 32, 14, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[20, 24, 8],
+		[76, 22, 8],
+		[124, 20, 8],
+		[170, 24, 8],
+		[190, 18, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 14, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 82, "ty": 20, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 130, "ty": 22, "meta": {}},
+		{"type": "dotted", "tx": 146, "ty": 22, "meta": {}},
+		{"type": "on_off", "tx": 148, "ty": 20, "meta": {}},
+		{"type": "brick", "tx": 192, "ty": 16, "meta": {"reward_type": "coin"}}
+	],
+	"coins": [
+		[21, 23], [22, 23], [23, 23],
+		[77, 21], [78, 21],
+		[125, 19], [126, 19], [127, 19],
+		[171, 23], [172, 23],
+		[60, 27], [61, 27], [62, 27]
+	],
+	"dragon_coins": [
+		[53, 31],
+		[107, 31],
+		[98, 19],
+		[191, 15],
+		[210, 28]
+	],
+	"enemies": [
+		{"type": "water", "tx": 16, "ty": 24, "variant": "cheep"},
+		{"type": "water", "tx": 36, "ty": 20, "variant": "cheep"},
+		{"type": "water", "tx": 52, "ty": 28, "variant": "rip_van_fish"},
+		{"type": "water", "tx": 72, "ty": 18, "variant": "blooper"},
+		{"type": "water", "tx": 90, "ty": 26, "variant": "urchin"},
+		{"type": "water", "tx": 105, "ty": 27, "variant": "torpedo_ted"},
+		{"type": "water", "tx": 134, "ty": 24, "variant": "blooper"},
+		{"type": "water", "tx": 160, "ty": 25, "variant": "urchin"},
+		{"type": "water", "tx": 180, "ty": 22, "variant": "cheep"},
+		{"type": "water", "tx": 198, "ty": 26, "variant": "rip_van_fish"}
+	],
+	"midpoint": [116, 29],
+	"goal_post": [212, 29],
+	"secret_exit": {
+		"key_tx": 83,
+		"key_ty": 19,
+		"keyhole_tx": 208,
+		"keyhole_ty": 26,
+		"target_area": "w3_red_palace"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Full-swim navigation under pressure: Cheep-Cheep shoal timing, Blooper ink-dart avoidance, Urchin wall hugging, and the awake/sleep cadence of Rip Van Fish guarding pit gates.",
+		"beat_sheet": [
+			"Beat 1 — Shallow lagoon warm-up: red Cheep-Cheeps patrol in staggered waves across the first shallows; players learn to swim on the off-beat of each wave before the floor drops away.",
+			"Beat 2 — The rip current gate: a Rip Van Fish sleeps directly over the first submerged pit, waking whenever a player swims its radius — Dragon Coin #1 hides just beyond its den, forcing slow, patient approach lanes.",
+			"Beat 3 — Ink and spike corridor: a Blooper darts in the mid-water column while Urchins line the lakebed rock wall; the only safe lane hugs the bottom (Urchin spikes) then darts high (Blooper ink) in one committed swim.",
+			"Beat 4 — Torpedo finale and secret drain: Torpedo Teds rocket through the final gauntlet while a key from the mid-lake question block opens the lakebed keyhole near the goal, draining swimmers into the Red Switch Palace."
+		],
+		"signature_set_piece": "The Rip Van Fish gate: the whole team freezes mid-swim as the fish's eyes snap open over the pit, then surges through the exact beat it drifts back asleep — panic-timed swimming at its purest.",
+		"callback": "Rip Van Fish den tactics return in later water fortresses, and the lakebed keyhole shortcut re-frames Crystal Lake as the team's fastest route to Red Palace loot."
+	}
+}

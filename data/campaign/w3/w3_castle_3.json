@@ -1,0 +1,59 @@
+{
+	"id": "w3_castle_3",
+	"display_name": "Lemmy Castle",
+	"world": 3,
+	"biome": "castle",
+	"size_tiles": [108, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 24, 4],
+		[32, 30, 18, 4],
+		[56, 28, 14, 6],
+		[76, 30, 32, 4],
+		[64, 24, 8, 2],
+		[82, 26, 14, 2],
+		[16, 16, 8, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[26, 27, 4],
+		[50, 26, 4],
+		[72, 24, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 26, "meta": {}},
+		{"type": "question", "tx": 13, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 52, "ty": 27, "meta": {}},
+		{"type": "dotted", "tx": 54, "ty": 28, "meta": {}}
+	],
+	"coins": [
+		[13, 25],
+		[53, 26], [55, 27],
+		[66, 23], [67, 23]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 10, "ty": 14, "variant": "thwomp"},
+		{"type": "castle", "tx": 20, "ty": 29, "variant": "dry_bones"},
+		{"type": "castle", "tx": 36, "ty": 29, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 48, "ty": 15, "variant": "thwomp"},
+		{"type": "castle", "tx": 60, "ty": 27, "variant": "dry_bones"},
+		{"type": "castle", "tx": 80, "ty": 25, "variant": "bony_beetle"}
+	],
+	"midpoint": [54, 27],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "koopaling_b", "tx": 88, "ty": 26, "archetype": "pipe_decoy"},
+	"intent_brief": {
+		"mechanic_to_teach": "Castle deception warfare: pipe decoys that swallow throws and hide the real Ludwig fight, Thwomp slams over bridge spans, and rubble pressure that punishes campers before the throne.",
+		"beat_sheet": [
+			"Beat 1 — Pipe whisper intro: the corridor bristles with identical pipes; one exhales — players learn to read pipe tells (wind puffs, peeking shells) before Ludwig's hall.",
+			"Beat 2 — Slam bridge span: a Thwomp hovers over an ON/OFF dotted bridge above a lava-light pit; flicker windows force slam-timed sprints instead of safe camping.",
+			"Beat 3 — Decoy hunt gauntlet: Dry Bones and Bony Beetles patrol a pipe cluster where two pipes are decoys hiding Whomps/Bloopers — teams must flush the real route before crossing.",
+			"Beat 4 — Ludwig's decoy throne: the throne hall mirrors Beat 1's pipes at boss scale; Ludwig hops between pipe decoys, and players bait the true pipe by forcing early jumps."
+		],
+		"signature_set_piece": "The pipe decoy flush: baiting Ludwig into surfacing from a fake pipe by standing on its 'tell' seam, then stomping window while the real throne pipe exhales — deception turned into the team's weapon.",
+		"callback": "Pipe-decoy grammar debuts here and returns in World 4's fortress maze, where identical pipes hide both power-ups and bosses."
+	}
+}

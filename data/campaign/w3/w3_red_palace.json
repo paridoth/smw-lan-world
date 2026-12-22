@@ -1,0 +1,55 @@
+{
+	"id": "w3_red_palace",
+	"display_name": "Red Switch Palace",
+	"world": 3,
+	"biome": "cavern",
+	"size_tiles": [84, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 84, 4],
+		[14, 26, 8, 4],
+		[34, 23, 10, 7],
+		[56, 19, 12, 4]
+	],
+	"slopes": [],
+	"one_ways": [
+		[10, 26, 5],
+		[26, 23, 6],
+		[48, 20, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 8, "ty": 27, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 28, "ty": 20, "meta": {}},
+		{"type": "question", "tx": 29, "ty": 20, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 50, "ty": 17, "meta": {"reward_type": "coin"}},
+		{"type": "switch_palace", "tx": 64, "ty": 16, "meta": {"palace_color": "red", "is_giant_switch": true}}
+	],
+	"coins": [
+		[9, 24], [10, 24],
+		[27, 19], [28, 19], [29, 19],
+		[49, 16], [50, 16],
+		[58, 15], [59, 15], [68, 15]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "galoomba", "tx": 18, "ty": 25, "variant": ""},
+		{"type": "koopa", "tx": 38, "ty": 22, "variant": "red"},
+		{"type": "spiny", "tx": 54, "ty": 17, "variant": "spiny"}
+	],
+	"midpoint": [6, 29],
+	"goal_post": [78, 29],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The bonus-rush payoff: race a coin-saturated crimson palace whose entire silhouette staircases toward the Giant Red Switch at its summit.",
+		"beat_sheet": [
+			"Beat 1 — Crimson runway: a brick-and-coin corridor declares the loot rules — everything shiny here is bait AND fuel; speed sets the tone.",
+			"Beat 2 — Bounce ascent: stacked one-ways and coin bricks form a rising bounce chain past a Red Koopa whose shell retaliation punishes sloppy hops mid-chain.",
+			"Beat 3 — Switch chamber reveal: the far tower's silhouette IS the staircase to the Giant Red Switch, framed by a final coin arc — the room's architecture points straight up.",
+			"Beat 4 — Stomp and celebrate: stomping the giant switch fires the unlock shower while the goal door opens for the victory lap through Vanilla Dome."
+		],
+		"signature_set_piece": "The Giant Red Switch stomp: one hero lands the stomp as coin-grab chaos erupts — the red dotted-line blocks unlocked here instantly re-route every later World 3 shortcut.",
+		"callback": "Unlocked red blocks appear as bridges in Magma Crossing and sky routes in Vanilla Highroad, mirroring Yellow and Green Palace payoffs."
+	}
+}

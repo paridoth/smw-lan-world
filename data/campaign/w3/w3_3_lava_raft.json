@@ -1,0 +1,82 @@
+{
+	"id": "w3_3_lava_raft",
+	"display_name": "Magma Crossing",
+	"world": 3,
+	"biome": "cavern",
+	"size_tiles": [230, 34],
+	"spawns": {"default": [6, 29]},
+	"solids": [
+		[0, 30, 36, 4],
+		[54, 30, 26, 4],
+		[98, 30, 22, 4],
+		[140, 30, 30, 4],
+		[188, 30, 42, 4],
+		[18, 24, 10, 2],
+		[70, 22, 10, 2],
+		[152, 22, 10, 2]
+	],
+	"slopes": [
+		[36, 54, 32, 30, 34],
+		[80, 98, 30, 32, 34],
+		[120, 140, 32, 30, 34]
+	],
+	"one_ways": [
+		[38, 26, 6],
+		[84, 25, 6],
+		[124, 25, 6],
+		[172, 24, 6],
+		[200, 24, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 12, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "dotted", "tx": 40, "ty": 28, "meta": {}},
+		{"type": "dotted", "tx": 42, "ty": 28, "meta": {}},
+		{"type": "on_off", "tx": 44, "ty": 26, "meta": {}},
+		{"type": "brick", "tx": 72, "ty": 19, "meta": {"reward_type": "coin"}},
+		{"type": "dotted", "tx": 86, "ty": 28, "meta": {}},
+		{"type": "on_off", "tx": 88, "ty": 26, "meta": {}},
+		{"type": "question", "tx": 156, "ty": 19, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 204, "ty": 20, "meta": {}}
+	],
+	"coins": [
+		[41, 27], [43, 27],
+		[85, 24], [87, 24],
+		[125, 24], [126, 24],
+		[173, 23], [174, 23],
+		[19, 23], [20, 23]
+	],
+	"dragon_coins": [
+		[24, 22],
+		[74, 18],
+		[156, 21],
+		[120, 28],
+		[214, 27]
+	],
+	"enemies": [
+		{"type": "spiny", "tx": 26, "ty": 29, "variant": "buzzy"},
+		{"type": "galoomba", "tx": 30, "ty": 29, "variant": ""},
+		{"type": "spiny", "tx": 60, "ty": 29, "variant": "spiny"},
+		{"type": "koopa", "tx": 66, "ty": 27, "variant": "red"},
+		{"type": "spiny", "tx": 104, "ty": 29, "variant": "buzzy"},
+		{"type": "swooper", "tx": 118, "ty": 12, "variant": ""},
+		{"type": "spiny", "tx": 146, "ty": 29, "variant": "spiny"},
+		{"type": "galoomba", "tx": 170, "ty": 29, "variant": ""},
+		{"type": "chargin_chuck", "tx": 196, "ty": 28, "variant": "red"}
+	],
+	"midpoint": [110, 29],
+	"goal_post": [224, 29],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Shell discipline over lava: fireproof Buzzy Beetles can't be stomped cleanly so shells become the tool, Spiny spin-jumps punish greedy landings, and elevated stone ledges route teams above the magma-line gaps.",
+		"beat_sheet": [
+			"Beat 1 — Buzzy intro shelf: a fireproof Buzzy Beetle patrols a stone island ringed by lava gaps; stomping it flips nothing, so players learn to boot its shell across the gap like a bowling lane.",
+			"Beat 2 — Spin-jump ridge: spiked Spiny Beetles wall the mid-stage ridge — landing on them hurts, so players practice the spin-jump over their backs and use ON/OFF bridges where the ridge crumbles into lava.",
+			"Beat 3 — Stone ledge ascent: three elevated stone shelves stair-step above a long magma gap; one-way ledges let teams hop ledge-to-ledge while a Swooper from the ceiling forces them off camping spots, with Dragon Coins #2-#4 baiting risky high lines.",
+			"Beat 4 — Chargin' Chuck lava run-out: the final causeway is guarded by a red Chargin' Chuck tackling from behind a dotted bridge; teams clear the gauntlet and reach the goal banner on solid rock."
+		],
+		"signature_set_piece": "The Buzzy shell ferry: one player boots a shell across a narrow ON/OFF window while a teammate rides its stunned drift as a raft — lava gaps crossed with pure shell physics.",
+		"callback": "Spin-jump discipline taught here returns against Volcano Lotus lines in World 4, and the Buzzy ferry technique reappears in fortress shell puzzles."
+	}
+}

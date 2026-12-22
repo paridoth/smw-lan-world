@@ -128,11 +128,80 @@ const WORLD_2_STAGES: Array[Dictionary] = [
 	},
 ]
 
+const WORLD_3_STAGES: Array[Dictionary] = [
+	{
+		"stage_id": "w3_1_vanilla_dome",
+		"display_name": "Vanilla Dome 1",
+		"biome": "cavern",
+		"file": "res://data/campaign/w3/w3_1_vanilla_dome.json",
+		"overworld_node": "ow_w3_1",
+		"edges": ["ow_w3_2"],
+	},
+	{
+		"stage_id": "w3_2_crystal_lake",
+		"display_name": "Crystal Lake",
+		"biome": "water",
+		"file": "res://data/campaign/w3/w3_2_crystal_lake.json",
+		"overworld_node": "ow_w3_2",
+		"edges": ["ow_w3_3"],
+	},
+	{
+		"stage_id": "w3_3_lava_raft",
+		"display_name": "Magma Crossing",
+		"biome": "cavern",
+		"file": "res://data/campaign/w3/w3_3_lava_raft.json",
+		"overworld_node": "ow_w3_3",
+		"edges": ["ow_w3_4"],
+	},
+	{
+		"stage_id": "w3_4_sky_bridge",
+		"display_name": "Vanilla Highroad",
+		"biome": "sky",
+		"file": "res://data/campaign/w3/w3_4_sky_bridge.json",
+		"overworld_node": "ow_w3_4",
+		"edges": ["ow_w3_5"],
+	},
+	{
+		"stage_id": "w3_5_secret_cavern",
+		"display_name": "Vanilla Secret",
+		"biome": "cavern",
+		"file": "res://data/campaign/w3/w3_5_secret_cavern.json",
+		"overworld_node": "ow_w3_5",
+		"edges": ["ow_w3_fortress"],
+	},
+	{
+		"stage_id": "w3_fortress_1",
+		"display_name": "Vanilla Fortress",
+		"biome": "castle",
+		"file": "res://data/campaign/w3/w3_fortress_1.json",
+		"overworld_node": "ow_w3_fortress",
+		"edges": ["ow_w3_castle"],
+	},
+	{
+		"stage_id": "w3_red_palace",
+		"display_name": "Red Switch Palace",
+		"biome": "cavern",
+		"file": "res://data/campaign/w3/w3_red_palace.json",
+		"overworld_node": "ow_w3_palace",
+		"edges": ["ow_w3_fortress"],
+		"is_secret": true,
+	},
+	{
+		"stage_id": "w3_castle_3",
+		"display_name": "Lemmy Castle",
+		"biome": "castle",
+		"file": "res://data/campaign/w3/w3_castle_3.json",
+		"overworld_node": "ow_w3_castle",
+		"edges": ["ow_w4_1"],
+	},
+]
+
 ## Registry keyed by world number. M61-M68 append new worlds here without
 ## touching the accessor API below.
 const WORLD_REGISTRY: Dictionary = {
 	1: WORLD_1_STAGES,
 	2: WORLD_2_STAGES,
+	3: WORLD_3_STAGES,
 }
 
 ## Returns deep-copied manifest records for `world_num` in play order.
