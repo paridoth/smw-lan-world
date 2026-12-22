@@ -90,7 +90,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 ## Phase 9: 16-bit SNES Art, Parallax & Retro Audio
 - [x] M69 — 16x16 SNES Tilesets & Auto-Tiling
 - [x] M70 — Multi-Layer Parallax Backgrounds
-- [ ] M71 — Animated 16-bit Player Sprites & 16-Color Palette Swap
+- [x] M71 — Animated 16-bit Player Sprites & 16-Color Palette Swap
 - [ ] M72 — Animated Enemy, Block, Particle & Iris-Out Transitions
 - [ ] M73 — Retro SFX Synthesizer & Area-Filtered `AudioManager`
 - [ ] M74 — Adaptive Area Music & Special Themes
