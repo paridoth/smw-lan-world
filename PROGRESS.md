@@ -113,7 +113,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M87 — Tier 3: Spine-Anchored Realization Layer (`StageRealizer`)
 - [x] M88 — Physics Reachability & Intentionality Validator + Curation Loop
 - [x] M89 — Live AI Frontier ("Endless Star Road" Streaming Generated Areas)
-- [ ] M90 — Collaborative LAN Level Editor, Custom Packs & Mod Loader
+- [x] M90 — Collaborative LAN Level Editor, Custom Packs & Mod Loader
 - [ ] M91 — Always-On Dedicated Server Admin CLI & Dashboard
 
 ## Phase 12: Hardening, Performance & Release Packaging
