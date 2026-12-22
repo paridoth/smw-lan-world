@@ -33,6 +33,14 @@ const SLIDE_FRICTION: float = 240.0
 const UPHILL_SPEED_MULT: float = 0.85
 const SLOPE_MIN_ANGLE_RAD: float = deg_to_rad(10.0)
 
+# --- M13: water / swim physics constants (SMW swimming feel) ---
+const SWIM_GRAVITY: float = 180.0        # gentle sinking acceleration
+const SWIM_MAX_FALL: float = 90.0        # terminal sink speed underwater
+const SWIM_STROKE_VEL: float = -135.0    # jump/spin kick while submerged
+const SWIM_MAX_SPEED_X: float = 65.0     # horizontal swim cap (free)
+const SWIM_CARRY_SPEED_X: float = 110.0  # horizontal cap while carrying a peer overhead
+const WATER_SURFACE_JUMP_VEL: float = -245.0  # leap out of the water (up + jump at surface)
+
 # --- M09: fast respawn, no game over ---
 const RESPAWN_DELAY: float = 1.5
 const RESPAWN_INVULN: float = 1.5
@@ -57,7 +65,12 @@ var is_spinning: bool = false
 var is_skidding: bool = false
 var is_crouching: bool = false
 var is_sliding: bool = false
-var anim_state: String = "idle"         # idle, walk, run, skid, jump, fall, spin, crouch, slide
+var anim_state: String = "idle"         # idle, walk, run, skid, jump, fall, spin, crouch, slide, swim
+
+# --- M13: water state (driven by WaterVolume body signals) ---
+var is_in_water: bool = false
+var _water_surface_y: float = 0.0
+var _water_count: int = 0
 
 # --- M07: multiplayer sync + party-rule state ---
 const SYNC_INTERVAL: float = 1.0 / 30.0
@@ -120,6 +133,7 @@ func _physics_process(delta: float) -> void:
 		"jump_pressed": Input.is_action_just_pressed("jump"),
 		"jump_held": Input.is_action_pressed("jump"),
 		"spin_pressed": Input.is_action_just_pressed("spin_jump"),
+		"up": Input.is_action_pressed("move_up"),
 		"down": Input.is_action_pressed("move_down"),
 		"interact_pressed": Input.is_action_just_pressed("interact")
 	}
@@ -162,11 +176,29 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 	is_spinning = false
 	is_skidding = false
 	is_sliding = false
+	_water_count = 0
+	is_in_water = false
 	global_position = world_pos
 	apply_area_camera_limits(area_bounds)
 
+## Reference-counted water membership: entering sets swim state (and stashes the
+## surface height for surface-escape jumps); leaving after the last volume clears.
+func set_in_water(in_water: bool, surface_y: float = 0.0) -> void:
+	if in_water:
+		_water_count += 1
+		if not is_in_water:
+			_water_surface_y = surface_y
+		is_in_water = true
+		is_spinning = false
+		is_sliding = false
+	else:
+		_water_count = maxi(0, _water_count - 1)
+		if _water_count == 0:
+			is_in_water = false
+			_water_surface_y = 0.0
+
 ## Deterministic fixed-step simulation. `input` keys: move_x, run, jump_pressed,
-## jump_held, spin_pressed, down, interact_pressed. Used by _physics_process,
+## jump_held, spin_pressed, up, down, interact_pressed. Used by _physics_process,
 ## tests, and (in M07) remote-peer replay.
 func simulate_step(delta: float, input: Dictionary) -> void:
 	step_respawn(delta)
@@ -201,6 +233,26 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 
 	if move_x != 0.0:
 		facing = 1 if move_x > 0.0 else -1
+
+	# --- M13: underwater physics (swim strokes + gentle sink), skips land pass ---
+	if is_in_water:
+		var max_swim_x := SWIM_CARRY_SPEED_X if carried_peer_id != 0 else SWIM_MAX_SPEED_X
+		if move_x != 0.0:
+			velocity.x = move_toward(velocity.x, move_x * max_swim_x, ACCEL_AIR * delta)
+		else:
+			velocity.x = move_toward(velocity.x, 0.0, ACCEL_AIR * 0.5 * delta)
+		velocity.y = minf(velocity.y + SWIM_GRAVITY * delta, SWIM_MAX_FALL)
+		if jump_pressed or spin_pressed:
+			if bool(input.get("up", false)) and global_position.y <= _water_surface_y + 24.0:
+				velocity.y = WATER_SURFACE_JUMP_VEL
+			else:
+				velocity.y = SWIM_STROKE_VEL
+		move_and_slide()
+		anim_state = "swim"
+		_refresh_visual_state(delta)
+		if _area_bounds.size.y > 0.0 and global_position.y > _area_bounds.end.y + 48.0:
+			trigger_defeat()
+		return
 
 	# --- P-Meter: charges while running fast, decays otherwise ---
 	var running_fast := run_held and absf(move_x) > 0.1 and absf(velocity.x) >= RUN_MAX_SPEED * 0.85
@@ -297,6 +349,8 @@ func trigger_defeat() -> bool:
 	velocity = Vector2(0.0, -180.0)
 	is_spinning = false
 	is_sliding = false
+	_water_count = 0
+	is_in_water = false
 	anim_state = "dead"
 	player_defeated.emit(peer_id)
 	return true
