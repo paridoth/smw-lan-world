@@ -166,6 +166,9 @@ signal cape_dive_quake(peer_id: int, land_pos: Vector2)
 # --- M23: Yoshi mount hook ---
 var mounted_yoshi: Node = null # YoshiMount node currently being ridden (null = on foot)
 
+# --- M26: power-up & mount network sync ---
+var remote_yoshi_color: String = "" # Yoshi tint mirrored from this peer's mount (remote peers)
+
 # --- Internal timers / visual handles ---
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -713,6 +716,28 @@ func step_respawn(delta: float) -> void:
 			is_spinning = false
 			anim_state = "idle"
 			player_respawned.emit(peer_id, respawn_pos)
+
+## M26: snapshots the local power/mount state for network replication.
+func get_sync_loadout() -> Dictionary:
+	return {
+		"power_state": power_state,
+		"is_starman": is_starman,
+		"is_cape_flying": is_cape_flying,
+		"yoshi_color": str(mounted_yoshi.get("yoshi_color")) if mounted_yoshi != null else ""
+	}
+
+## M26: applies a remote player's replicated loadout (power form, starman,
+## cape flight, Yoshi tint) and refreshes visuals & hitbox.
+@rpc("any_peer", "call_remote", "reliable")
+func _rpc_sync_loadout(p_power: String, p_starman: bool, p_cape_flying: bool, p_yoshi_color: String) -> void:
+	if p_power != POWER_SMALL and p_power != POWER_SUPER \
+			and p_power != POWER_FIRE and p_power != POWER_CAPE:
+		p_power = POWER_SMALL
+	set_power_state(p_power)
+	is_starman = p_starman
+	is_cape_flying = p_cape_flying
+	remote_yoshi_color = p_yoshi_color
+	_refresh_visuals()
 
 # ------------------------------------------------------------ network sync (M07)
 

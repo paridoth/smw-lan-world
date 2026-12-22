@@ -35,6 +35,7 @@ signal player_unregistered(peer_id: int)
 signal player_area_changed(peer_id: int, area_id: String, spawn_pos: Vector2)
 signal party_rules_changed(rules: Dictionary)
 signal player_coins_changed(peer_id: int, coins: int)
+signal player_power_changed(peer_id: int, power_state: String, yoshi_color: String)
 signal connection_succeeded()
 signal connection_failed()
 signal server_disconnected()
@@ -162,7 +163,8 @@ func _register_player_local(peer_id: int, player_name: String) -> void:
 		"color": get_player_color(peer_id),
 		"area_id": STARTING_AREA,
 		"coins": 0,
-		"power_state": "small"
+		"power_state": "small",
+		"yoshi_color": ""
 	}
 	player_registered.emit(peer_id, players[peer_id])
 	player_list_changed.emit()
@@ -321,8 +323,63 @@ func _rpc_sync_full_state(state: Dictionary) -> void:
 		info["area_id"] = str(info.get("area_id", STARTING_AREA))
 		info["coins"] = int(info.get("coins", 0))
 		info["power_state"] = str(info.get("power_state", "small"))
+		info["yoshi_color"] = str(info.get("yoshi_color", ""))
 		players[int(peer_id)] = info
 	player_list_changed.emit()
+
+# ------------------------------------------------------------------ power-up & mount sync (M26)
+
+## Requests a power-state / Yoshi-color loadout update. Clients relay to the
+## server; the host (or an offline single player) is handled directly.
+func update_player_loadout(new_power_state: String, new_yoshi_color: String = "") -> void:
+	if _has_peer() and not multiplayer.is_server():
+		_rpc_request_loadout_update.rpc_id(1, new_power_state, new_yoshi_color)
+		return
+	var sender_id: int = 0
+	if _has_peer():
+		sender_id = multiplayer.get_remote_sender_id()
+	if sender_id == 0 or not players.has(sender_id):
+		sender_id = multiplayer.get_unique_id() if _has_peer() else 1
+	_handle_loadout_update(sender_id, new_power_state, new_yoshi_color)
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_request_loadout_update(power_state: String, yoshi_color: String) -> void:
+	var sender_id: int = multiplayer.get_remote_sender_id()
+	if sender_id == 0 and _has_peer():
+		sender_id = multiplayer.get_unique_id()
+	if sender_id == 0 or not players.has(sender_id):
+		return
+	_handle_loadout_update(sender_id, power_state, yoshi_color)
+
+## Server-side authority: validates the requested loadout, stores it on the
+## sender's entry, and broadcasts the authoritative result to all peers.
+func _handle_loadout_update(peer_id: int, power_state: String, yoshi_color: String) -> void:
+	if not multiplayer.is_server():
+		return
+	var valid_power_states: Array[String] = ["small", "super", "fire", "cape"]
+	var valid_yoshi_colors: Array[String] = ["", "green", "red", "blue", "yellow"]
+	if not valid_power_states.has(power_state):
+		return
+	if not valid_yoshi_colors.has(yoshi_color):
+		return
+	if not players.has(peer_id):
+		return
+	players[peer_id]["power_state"] = power_state
+	players[peer_id]["yoshi_color"] = yoshi_color
+	if _has_peer():
+		_rpc_apply_loadout.rpc(peer_id, power_state, yoshi_color)
+	else:
+		_apply_loadout(peer_id, power_state, yoshi_color)
+
+@rpc("authority", "call_local", "reliable")
+func _rpc_apply_loadout(peer_id: int, power_state: String, yoshi_color: String) -> void:
+	_apply_loadout(peer_id, power_state, yoshi_color)
+
+func _apply_loadout(peer_id: int, power_state: String, yoshi_color: String) -> void:
+	if players.has(peer_id):
+		players[peer_id]["power_state"] = power_state
+		players[peer_id]["yoshi_color"] = yoshi_color
+	player_power_changed.emit(peer_id, power_state, yoshi_color)
 
 @rpc("authority", "call_local", "reliable")
 func _rpc_player_left(peer_id: int) -> void:

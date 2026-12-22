@@ -32,10 +32,10 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M23 — Yoshi Mount Core (Ride, Tongue, Swallow & Flutter)
 - [x] M24 — 4 Yoshi Shell Powers & Color Variants
 - [x] M25 — Baby Yoshi, Berries & Yoshi Wings Coin Heaven
-- [~] M26 — Power-Up & Mount Network Sync Audit
+- [x] M26 — Power-Up & Mount Network Sync Audit
 
 ## Phase 4: Interactive Blocks, Switches, Secrets & Persistence
-- [ ] M27 — Rotating Turn Blocks, Multi-Coin, Invisible & Vine Blocks
+- [~] M27 — Rotating Turn Blocks, Multi-Coin, Invisible & Vine Blocks
 - [ ] M28 — Blue & Silver P-Switches
 - [ ] M29 — ON/OFF Switches & Dotted Track/Block Toggles
 - [ ] M30 — Color Switch Palaces (Live Global World Unlock)
