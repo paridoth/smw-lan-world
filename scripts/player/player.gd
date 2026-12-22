@@ -1,7 +1,8 @@
 extends CharacterBody2D
 class_name Player
 
-## M06 — Faithful SMW core player physics & area-clamped camera.
+## M06/M07 — Faithful SMW core player physics, area-clamped camera,
+## 30Hz multiplayer state sync with smooth interpolation, and party-rule interactions.
 ## Node origin sits at the player's FEET (collision shape offset by half height),
 ## which keeps warp spawns, ground snapping, and camera math in tile coordinates.
 
@@ -38,6 +39,18 @@ var is_skidding: bool = false
 var is_crouching: bool = false
 var anim_state: String = "idle"         # idle, walk, run, skid, jump, fall, spin, crouch
 
+# --- M07: multiplayer sync + party-rule state ---
+const SYNC_INTERVAL: float = 1.0 / 30.0
+var _sync_accum: float = 0.0
+var _remote_target_pos: Vector2 = Vector2.ZERO
+var _has_remote_target: bool = false
+var carried_peer_id: int = 0            # peer currently held overhead (0 = none)
+var carried_by_peer_id: int = 0         # peer holding this player overhead (0 = free)
+
+signal head_bounced(target_peer_id: int)
+signal grabbed_player(target_peer_id: int)
+signal threw_player(target_peer_id: int, throw_velocity: Vector2)
+
 # --- Internal timers / visual handles ---
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -67,7 +80,17 @@ func _ready() -> void:
 	_refresh_visual_state(1.0 / 60.0)
 
 func _physics_process(delta: float) -> void:
-	if not is_local_player:
+	if is_local_player:
+		_sync_accum += delta
+		var peer := multiplayer.multiplayer_peer
+		if peer != null and peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED:
+			if _sync_accum >= SYNC_INTERVAL:
+				_sync_accum = 0.0
+				_rpc_sync_state.rpc(global_position, velocity, facing, anim_state, is_spinning, current_area_id, p_meter)
+	else:
+		if _has_remote_target:
+			global_position = global_position.lerp(_remote_target_pos, clampf(delta * 18.0, 0.0, 1.0))
+			_refresh_visual_state(delta)
 		return
 	var input := {
 		"move_x": Input.get_axis("move_left", "move_right"),
@@ -199,6 +222,77 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 
 	_update_anim_state()
 	_refresh_visual_state(delta)
+
+# ------------------------------------------------------------ network sync (M07)
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func _rpc_sync_state(pos: Vector2, vel: Vector2, p_facing: int, p_anim: String, p_spinning: bool, p_area_id: String, p_p_meter: float) -> void:
+	velocity = vel
+	facing = p_facing
+	anim_state = p_anim
+	is_spinning = p_spinning
+	current_area_id = p_area_id
+	p_meter = p_p_meter
+	if not _has_remote_target or global_position.distance_to(pos) > 256.0:
+		global_position = pos  # warp / first snapshot: snap cleanly to the new area offset
+	_remote_target_pos = pos
+	_has_remote_target = true
+	_refresh_visual_state(1.0 / 60.0)
+
+# ---------------------------------------------------------- party-rule interactions (M07)
+
+## Applies this player's share of the party ruleset (called from NetworkManager).
+func apply_party_rules(rules: Dictionary) -> void:
+	collision_mask = (1 | 2 | 4) if bool(rules.get("player_solid_collision", false)) else (1 | 2)
+
+## Checks whether this player's falling body lands on another player's head.
+## Returns the bounced-on peer id, or 0 when no bounce occurred.
+func check_head_bounce(other_players: Array, rules: Dictionary) -> int:
+	if not bool(rules.get("player_head_bounce", true)):
+		return 0
+	if velocity.y <= 0.0:
+		return 0
+	for other in other_players:
+		var o := other as Player
+		if o == null or o == self or o.current_area_id != current_area_id or o.peer_id == carried_peer_id:
+			continue
+		if absf(global_position.x - o.global_position.x) <= 14.0 \
+				and global_position.y >= o.global_position.y - 26.0 \
+				and global_position.y <= o.global_position.y - 10.0:
+			velocity.y = -320.0 if is_spinning else -280.0
+			head_bounced.emit(o.peer_id)
+			return o.peer_id
+	return 0
+
+## Attempts to pick up a nearby same-area player. Returns true on success.
+func try_grab_player(other: Node, rules: Dictionary) -> bool:
+	if not bool(rules.get("player_grab_throw", true)):
+		return false
+	var o := other as Player
+	if o == null or o == self or o.current_area_id != current_area_id:
+		return false
+	if carried_peer_id != 0 or carried_by_peer_id != 0 or o.carried_by_peer_id != 0:
+		return false
+	if global_position.distance_to(o.global_position) > 26.0:
+		return false
+	carried_peer_id = o.peer_id
+	o.carried_by_peer_id = peer_id
+	o.global_position = global_position + Vector2(0.0, -24.0)
+	grabbed_player.emit(o.peer_id)
+	return true
+
+## Drops the carried player; optionally throws them upward (default: forward toss).
+func release_carried_player(other: Node, throw_up: bool = false) -> void:
+	if other == null:
+		return
+	var o := other as Player
+	if o == null or carried_peer_id != o.peer_id:
+		return
+	carried_peer_id = 0
+	o.carried_by_peer_id = 0
+	var throw_vel := Vector2(float(facing) * 40.0, -280.0) if throw_up else Vector2(float(facing) * 180.0, -160.0)
+	o.velocity = throw_vel
+	threw_player.emit(o.peer_id, throw_vel)
 
 # ------------------------------------------------------------------ warps
 

@@ -9,8 +9,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M04 — Procedural 16x16 Generic Area Builder
 - [x] M05 — Bidirectional Warp Portals (Pipes & Doors)
 - [x] M06 — Faithful SMW Core Player Physics & Area-Clamped Camera
-- [~] M07 — Smooth Multiplayer Player Sync & Configurable Interactions
-- [ ] M08 — Synced Interactive World Objects
+- [x] M07 — Smooth Multiplayer Player Sync & Configurable Interactions
+- [~] M08 — Synced Interactive World Objects
 - [ ] M09 — Stompable Test Enemy & Fast Respawn
 - [ ] M10 — Lobby UI, Live HUD, `main.gd` & 2-Instance LAN Smoke Test
 
