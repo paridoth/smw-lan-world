@@ -8,6 +8,7 @@ extends Node2D
 signal node_selected(node_id: String, stage_id: String)
 signal player_moved_to_node(peer_id: int, node_id: String)
 signal stage_entry_requested(peer_id: int, stage_id: String)
+signal friend_warp_requested(from_peer_id: int, target_peer_id: int, target_stage_id: String)
 
 ## Identifier for this map graph.
 var map_id: String = "main_overworld"
@@ -18,6 +19,9 @@ var nodes: Dictionary = {}
 var edges: Array[Dictionary] = []
 ## peer_id -> current node_id.
 var player_nodes: Dictionary = {}
+## peer_id -> {name: String, color: Color, node_id: String, stage_id: String,
+##             in_stage: bool, pos: Vector2}
+var friend_pins: Dictionary = {}
 
 
 # ------------------------------------------------------------- graph building
@@ -147,6 +151,75 @@ func request_enter_current_stage(peer_id: int) -> String:
 	return stage_id
 
 
+# ------------------------------------------------------------- friend pins
+
+## Returns the node_id whose 'stage_id' matches `stage_id`, or '' if none.
+func find_node_for_stage(stage_id: String) -> String:
+	for key in nodes:
+		var data: Dictionary = nodes[key]
+		if String(data["stage_id"]) == stage_id:
+			return String(data["id"])
+	return ""
+
+## Rebuilds friend_pins from a NetworkManager.players style dict
+## ({peer_id -> {name, color, area_id, ...}}). Peers physically on the map
+## pin at their node (in_stage = false); peers inside a stage pin pulsing on
+## that stage's map node (in_stage = true).
+func sync_friend_pins(players_dict: Dictionary) -> void:
+	friend_pins.clear()
+	for key in players_dict:
+		var peer_id := int(key)
+		var info: Dictionary = players_dict[key]
+		var node_id := ""
+		var in_stage := false
+		if player_nodes.has(peer_id):
+			node_id = String(player_nodes[peer_id])
+		else:
+			var area_id := String(info.get("area_id", ""))
+			if area_id != "":
+				node_id = find_node_for_stage(area_id)
+				if node_id == "" and nodes.has(area_id):
+					node_id = String(nodes[area_id]["id"])
+			if node_id != "":
+				in_stage = true
+		if node_id == "":
+			continue
+		var node_data: Dictionary = nodes[node_id]
+		friend_pins[peer_id] = {
+			"name": String(info.get("name", "Player")),
+			"color": info.get("color", Color.WHITE) as Color,
+			"node_id": node_id,
+			"stage_id": String(node_data["stage_id"]),
+			"in_stage": in_stage,
+			"pos": Vector2(node_data["pos"]),
+		}
+	queue_redraw()
+
+func get_friend_pin(peer_id: int) -> Dictionary:
+	return friend_pins.get(peer_id, {})
+
+## Warps the local peer's map node onto the target friend's node. Emits
+## friend_warp_requested and asks `network_manager` for a real area warp when
+## possible. Returns false when party rules forbid it or the pin is unknown.
+func request_warp_to_friend_on_map(local_peer_id: int, target_peer_id: int,
+		party_rules: Dictionary, network_manager: Node = null) -> bool:
+	if not bool(party_rules.get("allow_warp_to_friend", true)):
+		return false
+	if target_peer_id == local_peer_id or not friend_pins.has(target_peer_id):
+		return false
+	var pin: Dictionary = friend_pins[target_peer_id]
+	var target_node := String(pin["node_id"])
+	var target_stage_id := String(pin["stage_id"])
+	if not place_player(local_peer_id, target_node):
+		return false
+	if network_manager != null and network_manager.has_method("request_area_warp") \
+			and target_stage_id != "":
+		network_manager.call("request_area_warp", target_stage_id, "default")
+	emit_signal("friend_warp_requested", local_peer_id, target_peer_id, target_stage_id)
+	queue_redraw()
+	return true
+
+
 # -------------------------------------------------------------------- render
 
 func _draw() -> void:
@@ -174,6 +247,33 @@ func _draw() -> void:
 			color = Color(0.3, 0.45, 0.9) # blue: switch palace / star warp
 		draw_circle(pos, 8.0, color)
 		draw_circle(pos, 8.0, Color.BLACK, false, 1.5)
+	_draw_friend_pins()
+
+func _draw_friend_pins() -> void:
+	# Group pins per node so multiple friends sharing a node get radial offsets.
+	var per_node: Dictionary = {}
+	for key in friend_pins:
+		var pin: Dictionary = friend_pins[key]
+		var node_id := String(pin["node_id"])
+		if not per_node.has(node_id):
+			per_node[node_id] = []
+		(per_node[node_id] as Array).append(pin)
+	for key in per_node:
+		var pins: Array = per_node[key]
+		var count := pins.size()
+		for i in range(count):
+			var pin: Dictionary = pins[i]
+			var pos: Vector2 = pin["pos"]
+			if count > 1:
+				var angle := TAU * float(i) / float(count)
+				pos = pos + Vector2.RIGHT.rotated(angle) * 6.0
+			if bool(pin["in_stage"]):
+				var pulse := 0.5 + 0.5 * sin(float(Engine.get_frames_drawn()) * 0.15)
+				var pin_color: Color = pin["color"] as Color
+				pin_color.a = 0.35
+				draw_circle(pos, 12.0 + pulse * 3.0, pin_color, false, 2.0)
+			draw_circle(pos, 4.0, pin["color"])
+			draw_circle(pos, 4.0, Color.BLACK, false, 1.0)
 
 func _draw_dashed_line(from: Vector2, to: Vector2, color: Color, width: float, dash_len: float, gap_len: float) -> void:
 	var delta := to - from
