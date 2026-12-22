@@ -41,6 +41,9 @@ const SWIM_MAX_SPEED_X: float = 65.0     # horizontal swim cap (free)
 const SWIM_CARRY_SPEED_X: float = 110.0  # horizontal cap while carrying a peer overhead
 const WATER_SURFACE_JUMP_VEL: float = -245.0  # leap out of the water (up + jump at surface)
 
+# --- M14: climbable vine / wire-fence constants ---
+const CLIMB_SPEED: float = 72.0
+
 # --- M09: fast respawn, no game over ---
 const RESPAWN_DELAY: float = 1.5
 const RESPAWN_INVULN: float = 1.5
@@ -71,6 +74,12 @@ var anim_state: String = "idle"         # idle, walk, run, skid, jump, fall, spi
 var is_in_water: bool = false
 var _water_surface_y: float = 0.0
 var _water_count: int = 0
+
+# --- M14: climbable state (driven by ClimbableZone body signals) ---
+var is_climbing: bool = false
+var climb_zone_type: String = ""
+var fence_side: int = 1
+var _climb_overlap_count: int = 0
 
 # --- M07: multiplayer sync + party-rule state ---
 const SYNC_INTERVAL: float = 1.0 / 30.0
@@ -178,11 +187,26 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 	is_sliding = false
 	_water_count = 0
 	is_in_water = false
+	_climb_overlap_count = 0
+	is_climbing = false
+	fence_side = 1
 	global_position = world_pos
 	apply_area_camera_limits(area_bounds)
 
 ## Reference-counted water membership: entering sets swim state (and stashes the
 ## surface height for surface-escape jumps); leaving after the last volume clears.
+## Reference-counted climbable membership (vines / fences). Entering arms the
+## climb state; leaving after the last zone clears it.
+func set_climbable_overlap(overlapping: bool, zone_type: String = "vine") -> void:
+	if overlapping:
+		_climb_overlap_count += 1
+		climb_zone_type = zone_type
+	else:
+		_climb_overlap_count = maxi(0, _climb_overlap_count - 1)
+		if _climb_overlap_count == 0:
+			is_climbing = false
+			climb_zone_type = ""
+
 func set_in_water(in_water: bool, surface_y: float = 0.0) -> void:
 	if in_water:
 		_water_count += 1
@@ -233,6 +257,31 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 
 	if move_x != 0.0:
 		facing = 1 if move_x > 0.0 else -1
+
+	# --- M14: climbable vine / wire-fence traversal (skips the land pass) ---
+	if _climb_overlap_count > 0 and not is_climbing and bool(input.get("up", false)):
+		is_climbing = true
+		velocity = Vector2.ZERO
+		is_spinning = false
+		is_sliding = false
+	if is_climbing:
+		if jump_pressed or spin_pressed:
+			# Hop off the vine/fence with a jump or spin jump.
+			is_climbing = false
+			velocity.y = SPIN_JUMP_VEL_BASE if spin_pressed else JUMP_VEL_BASE
+			is_spinning = spin_pressed
+			move_and_slide()
+			anim_state = "spin" if is_spinning else "jump"
+			_refresh_visual_state(delta)
+			return
+		var up_held := bool(input.get("up", false))
+		var climb_vy: float = (1.0 if down_held else 0.0) - (1.0 if up_held else 0.0)
+		var climb_vx: float = move_x if climb_zone_type == "fence" else 0.0
+		velocity = Vector2(climb_vx * CLIMB_SPEED, climb_vy * CLIMB_SPEED)
+		move_and_slide()
+		anim_state = "climb"
+		_refresh_visual_state(delta)
+		return
 
 	# --- M13: underwater physics (swim strokes + gentle sink), skips land pass ---
 	if is_in_water:
@@ -351,6 +400,9 @@ func trigger_defeat() -> bool:
 	is_sliding = false
 	_water_count = 0
 	is_in_water = false
+	_climb_overlap_count = 0
+	is_climbing = false
+	fence_side = 1
 	anim_state = "dead"
 	player_defeated.emit(peer_id)
 	return true
