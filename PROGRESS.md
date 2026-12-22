@@ -62,8 +62,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M46 — Reznor (Fortress Rotating Wheel Boss)
 - [x] M47 — Koopaling Archetypes A
 - [x] M48 — Koopaling Archetypes B
-- [~] M49 — Big Boo Boss
-- [ ] M50 — Final Boss: Clown Car Showdown & LAN Credits
+- [x] M49 — Big Boo Boss
+- [~] M50 — Final Boss: Clown Car Showdown & LAN Credits
 
 ## Phase 7: Playable Overworld Map & Area Streaming
 - [ ] M51 — On-Demand `AreaManager` Streaming
