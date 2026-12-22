@@ -55,10 +55,10 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [~] M41 — Underwater Enemies
 - [x] M42 — Ghost House Enemies (Multi-Player Gaze Boo)
 - [x] M43 — Castle & Fortress Hazards
-- [~] M44 — Bullet Bills, Banzai Bills & Wiggler
+- [x] M44 — Bullet Bills, Banzai Bills & Wiggler
 
 ## Phase 6: Boss Encounters & Co-op Scaling
-- [ ] M45 — Boss Arena Controller & Co-op HP Scaling
+- [~] M45 — Boss Arena Controller & Co-op HP Scaling
 - [ ] M46 — Reznor (Fortress Rotating Wheel Boss)
 - [ ] M47 — Koopaling Archetypes A
 - [ ] M48 — Koopaling Archetypes B
