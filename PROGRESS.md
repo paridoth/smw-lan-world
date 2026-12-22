@@ -110,7 +110,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 ## Phase 11: Intentional 3-Tier AI World Generation & Live Level Editor
 - [x] M85 — Tier 1: Intent Layer Brief Schema & Pluggable `IntentProvider`
 - [x] M86 — Tier 2: Deterministic Spine Compiler (`SpineCompiler`)
-- [ ] M87 — Tier 3: Spine-Anchored Realization Layer (`StageRealizer`)
+- [x] M87 — Tier 3: Spine-Anchored Realization Layer (`StageRealizer`)
 - [ ] M88 — Physics Reachability & Intentionality Validator + Curation Loop
 - [ ] M89 — Live AI Frontier ("Endless Star Road" Streaming Generated Areas)
 - [ ] M90 — Collaborative LAN Level Editor, Custom Packs & Mod Loader
