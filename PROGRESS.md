@@ -25,7 +25,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M18 — Co-op Bubble Respawn & Partner Assist
 
 ## Phase 3: Power-Ups, Reserve Box & Yoshi Mounts
-- [ ] M19 — Power-Up State Machine & Hitbox Scaling
+- [~] M19 — Power-Up State Machine & Hitbox Scaling
 - [ ] M20 — Reserve Item Box & Drop Mechanic
 - [ ] M21 — Super Mushroom, Fire Flower & Starman
 - [ ] M22 — Cape Feather (Spin Attack, Takeoff, Glide & Dive-Bomb)

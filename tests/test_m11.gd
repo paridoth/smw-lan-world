@@ -19,7 +19,7 @@ func _initialize() -> void:
 	pass
 
 # Frame-2 runner: let the tree settle one frame before building/verifying.
-func _process(_delta: float) -> bool:
+func _physics_process(_delta: float) -> bool:
 	if _ran:
 		return true
 	if _frame_count < 2:
@@ -100,6 +100,10 @@ func _run_tests() -> void:
 	var min_y: float = start_y
 	var stayed_on_floor: bool = true
 	for i in range(240):
+		# Stop once we've climbed >= 48px up the 64px slope so the player never
+		# launches airborne off the top crest.
+		if start_y - min_y >= 48.0:
+			break
 		var input := _neutral_input()
 		input["move_x"] = -1.0
 		input["run"] = true

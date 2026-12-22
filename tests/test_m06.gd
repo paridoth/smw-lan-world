@@ -19,7 +19,7 @@ func _initialize() -> void:
 	pass
 
 # Frame-2 runner: let the tree settle one frame before building/verifying.
-func _process(_delta: float) -> bool:
+func _physics_process(_delta: float) -> bool:
 	if _ran:
 		return true
 	if _frame_count < 2:
