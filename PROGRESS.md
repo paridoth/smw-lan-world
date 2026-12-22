@@ -50,8 +50,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M37 — Koopas, Beach Koopas & Paratroopas
 - [x] M38 — Piranha Plants, Jumping Piranhas & Munchers
 - [x] M39 — Spiny, Buzzy Beetle, Lakitu & Swooper
-- [~] M40 — Chargin' Chuck & Monty Mole
-- [ ] M41 — Underwater Enemies
+- [x] M40 — Chargin' Chuck & Monty Mole
+- [~] M41 — Underwater Enemies
 - [ ] M42 — Ghost House Enemies (Multi-Player Gaze Boo)
 - [ ] M43 — Castle & Fortress Hazards
 - [ ] M44 — Bullet Bills, Banzai Bills & Wiggler
