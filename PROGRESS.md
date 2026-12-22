@@ -12,10 +12,10 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M07 — Smooth Multiplayer Player Sync & Configurable Interactions
 - [x] M08 — Synced Interactive World Objects
 - [x] M09 — Stompable Test Enemy & Fast Respawn
-- [~] M10 — Lobby UI, Live HUD, `main.gd` & 2-Instance LAN Smoke Test
+- [x] M10 — Lobby UI, Live HUD, `main.gd` & 2-Instance LAN Smoke Test
 
 ## Phase 2: Full SMW Movement, Physics & Terrain Mastery
-- [ ] M11 — Slopes & Crouch-Sliding
+- [~] M11 — Slopes & Crouch-Sliding
 - [ ] M12 — One-Way Clouds, Moving Platforms & Falling Bridges
 - [ ] M13 — Water Volumes & SMW Swimming Physics
 - [ ] M14 — Climbable Vines, Wire Fences & Flip Panels
