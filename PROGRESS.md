@@ -88,7 +88,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M68 — Automated Campaign Exit & Graph-Reachability Audit
 
 ## Phase 9: 16-bit SNES Art, Parallax & Retro Audio
-- [ ] M69 — 16x16 SNES Tilesets & Auto-Tiling
+- [x] M69 — 16x16 SNES Tilesets & Auto-Tiling
 - [ ] M70 — Multi-Layer Parallax Backgrounds
 - [ ] M71 — Animated 16-bit Player Sprites & 16-Color Palette Swap
 - [ ] M72 — Animated Enemy, Block, Particle & Iris-Out Transitions

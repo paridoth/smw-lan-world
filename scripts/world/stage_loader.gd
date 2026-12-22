@@ -21,6 +21,9 @@ class_name StageLoader
 
 const TILE: int = 16
 
+## M69 tileset generator (loaded by path — avoids global-class cache staleness).
+const TILESET_GEN_SCRIPT := "res://scripts/art/tileset_generator.gd"
+
 const VALID_BIOMES: Array[String] = [
 	"meadow", "plains", "cavern", "sky", "water", "ghost", "castle", "star", "special"
 ]
@@ -354,6 +357,13 @@ static func instantiate_stage(data: Dictionary, world_offset: Vector2 = Vector2.
 				float(_as_int(e.get("ty", 0)) + 1) * TILE)
 			enemies.add_child(enemy_node)
 
+	# M69 — optional clean-room tileset art overlay (opt-in per StageData via
+	# "tile_visuals": true + "autumn"). Off by default so M56-M68 behavior is
+	# untouched; when enabled, auto-tiled ground art draws above the flat
+	# ColorRect terrain.
+	if bool(data.get("tile_visuals", false)):
+		_add_tile_art_overlay(root, data, biome)
+
 	root.set_meta("stage_data", data.duplicate(true))
 	root.set_meta("spawn_counts", {
 		"solids": int(data.get("solids", []).size()),
@@ -410,6 +420,25 @@ static func _make_enemy(enemy_type: String, variant: String) -> CharacterBody2D:
 	return node
 
 # ------------------------------------------------------------------ helpers
+
+## Maps campaign StageData biome names onto TilesetGenerator palette keys.
+static func tileset_biome_for(biome: String) -> String:
+	match biome:
+		"plains":
+			return "forest"
+		"cavern":
+			return "cave"
+	return biome
+
+## Builds a TileMapLayer visual overlay auto-tiled from the stage's solids.
+static func _add_tile_art_overlay(root: Node2D, data: Dictionary, biome: String) -> void:
+	var layer := TileMapLayer.new()
+	layer.name = "TileVisuals"
+	var gen: GDScript = load(TILESET_GEN_SCRIPT) as GDScript
+	layer.tile_set = gen.build_tileset(tileset_biome_for(biome), bool(data.get("autumn", false)))
+	layer.z_index = 5
+	root.add_child(layer)
+	gen.apply_autotiled_rects(layer, data.get("solids", []), tileset_biome_for(biome), bool(data.get("autumn", false)))
 
 static func _tile_center(tx: int, ty: int) -> Vector2:
 	return Vector2(float(tx) * TILE + 8.0, float(ty) * TILE + 8.0)
