@@ -92,6 +92,9 @@ var carried_by_peer_id: int = 0         # peer holding this player overhead (0 =
 # --- M15: unified carry system for portable items ---
 var carried_item: Node = null           # Carryable node currently held (null = hands empty)
 
+# --- M17: surface modifier zones (ice / conveyor / wind) ---
+var _modifier_zones: Array = []
+
 signal head_bounced(target_peer_id: int)
 signal grabbed_player(target_peer_id: int)
 signal threw_player(target_peer_id: int, throw_velocity: Vector2)
@@ -193,12 +196,52 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 	_climb_overlap_count = 0
 	is_climbing = false
 	fence_side = 1
+	_modifier_zones.clear()
 	release_carried_item(true) # gentle drop before warping
 	global_position = world_pos
 	apply_area_camera_limits(area_bounds)
 
 ## Reference-counted water membership: entering sets swim state (and stashes the
 ## surface height for surface-escape jumps); leaving after the last volume clears.
+# ------------------------------------------- M17 surface modifier zones
+
+## Registers an active SurfaceModifierZone-like node (idempotent).
+func add_modifier_zone(zone: Node) -> void:
+	if zone != null and not _modifier_zones.has(zone):
+		_modifier_zones.append(zone)
+
+## Unregisters a surface modifier zone (idempotent).
+func remove_modifier_zone(zone: Node) -> void:
+	_modifier_zones.erase(zone)
+
+## Multiplier applied to ground accel / decel / skid while overlapping 'ice'
+## zones (returns the smallest friction_scale, or 1.0 off-ice).
+func get_surface_friction_scale() -> float:
+	var best := 1.0
+	for zone in _modifier_zones:
+		if zone.get("modifier_type") == "ice":
+			best = minf(best, float(zone.get("friction_scale")))
+	return best
+
+## Conveyor belt carry speed (px/s) while grounded; sums all active 'conveyor'
+## zones. Returns 0.0 when airborne or off-belt.
+func get_conveyor_velocity_x() -> float:
+	if not is_on_floor():
+		return 0.0
+	var total := 0.0
+	for zone in _modifier_zones:
+		if zone.get("modifier_type") == "conveyor":
+			total += float(zone.get("force_x"))
+	return total
+
+## Summed horizontal wind acceleration (px/s^2) from active 'wind' zones.
+func get_wind_accel_x() -> float:
+	var total := 0.0
+	for zone in _modifier_zones:
+		if zone.get("modifier_type") == "wind" and bool(zone.get("wind_active")):
+			total += float(zone.get("force_x"))
+	return total
+
 ## Reference-counted climbable membership (vines / fences). Entering arms the
 ## climb state; leaving after the last zone clears it.
 func set_climbable_overlap(overlapping: bool, zone_type: String = "vine") -> void:
@@ -342,18 +385,24 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 	is_skidding = is_on_floor() and move_x != 0.0 and velocity.x != 0.0 \
 		and signi(velocity.x) != signi(move_x) and absf(velocity.x) > 15.0
 
+	# M17: ice lowers effective ground traction (accel / skid / decel).
+	var surf_scale := get_surface_friction_scale() if is_on_floor() else 1.0
+	var wind_ax := get_wind_accel_x()
+
 	if is_sliding:
 		pass  # slide acceleration already applied above
 	elif move_x != 0.0:
 		var target := move_x * max_speed
-		var h_accel := ACCEL_GROUND if is_on_floor() else ACCEL_AIR
+		var h_accel := ACCEL_GROUND * surf_scale if is_on_floor() else ACCEL_AIR
 		if is_skidding:
-			velocity.x = move_toward(velocity.x, target, SKID_DECEL * delta)
+			velocity.x = move_toward(velocity.x, target, SKID_DECEL * surf_scale * delta)
 		else:
 			velocity.x = move_toward(velocity.x, target, h_accel * delta)
 	else:
-		var friction := DECEL_GROUND if is_on_floor() else ACCEL_AIR * 0.5
-		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+		# Idle friction never fights an active wind push (so gusts accumulate).
+		if wind_ax == 0.0 or velocity.x * wind_ax < 0.0:
+			var friction := (DECEL_GROUND * surf_scale) if is_on_floor() else ACCEL_AIR * 0.5
+			velocity.x = move_toward(velocity.x, 0.0, friction * delta)
 
 	# --- Jump & spin jump (variable height, speed/P-Meter boosted) ---
 	if _jump_buffer_timer > 0.0 and (is_on_floor() or _coyote_timer > 0.0):
@@ -373,6 +422,15 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 	velocity.y += gravity * delta
 	if velocity.y > MAX_FALL_SPEED:
 		velocity.y = MAX_FALL_SPEED
+
+	# --- M17: wind zones accelerate horizontally (soft-capped) ---
+	if wind_ax != 0.0:
+		velocity.x = clampf(velocity.x + wind_ax * delta, -320.0, 320.0)
+
+	# --- M17: conveyor belts carry a grounded player before the move pass ---
+	var conveyor_vx := get_conveyor_velocity_x()
+	if conveyor_vx != 0.0 and is_on_floor():
+		global_position.x += conveyor_vx * delta
 
 	move_and_slide()
 
@@ -408,6 +466,7 @@ func trigger_defeat() -> bool:
 	_climb_overlap_count = 0
 	is_climbing = false
 	fence_side = 1
+	_modifier_zones.clear()
 	anim_state = "dead"
 	player_defeated.emit(peer_id)
 	return true
