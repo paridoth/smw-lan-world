@@ -38,8 +38,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M27 — Rotating Turn Blocks, Multi-Coin, Invisible & Vine Blocks
 - [x] M28 — Blue & Silver P-Switches
 - [x] M29 — ON/OFF Switches & Dotted Track/Block Toggles
-- [~] M30 — Color Switch Palaces (Live Global World Unlock)
-- [ ] M31 — Midpoint Tape Gates, Goal Posts & Bonus Star Roulette
+- [x] M30 — Color Switch Palaces (Live Global World Unlock)
+- [~] M31 — Midpoint Tape Gates, Goal Posts & Bonus Star Roulette
 - [ ] M32 — Key & Keyhole Secret Exits
 - [ ] M33 — Dragon Coins & Exit Progress Trackers
 - [ ] M34 — `WorldState` JSON Save / Load & Backup System
