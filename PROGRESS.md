@@ -19,8 +19,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M12 — One-Way Clouds, Moving Platforms & Falling Bridges
 - [x] M13 — Water Volumes & SMW Swimming Physics
 - [x] M14 — Climbable Vines, Wire Fences & Flip Panels
-- [~] M15 — Unified Carry, Drop, Kick & Upward-Throw System
-- [ ] M16 — Portable Springboards & Triangular Wall-Run Blocks
+- [x] M15 — Unified Carry, Drop, Kick & Upward-Throw System
+- [~] M16 — Portable Springboards & Triangular Wall-Run Blocks
 - [ ] M17 — Conveyor Belts, Ice Physics & Wind Zones
 - [ ] M18 — Co-op Bubble Respawn & Partner Assist
 

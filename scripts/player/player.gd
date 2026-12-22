@@ -89,6 +89,9 @@ var _has_remote_target: bool = false
 var carried_peer_id: int = 0            # peer currently held overhead (0 = none)
 var carried_by_peer_id: int = 0         # peer holding this player overhead (0 = free)
 
+# --- M15: unified carry system for portable items ---
+var carried_item: Node = null           # Carryable node currently held (null = hands empty)
+
 signal head_bounced(target_peer_id: int)
 signal grabbed_player(target_peer_id: int)
 signal threw_player(target_peer_id: int, throw_velocity: Vector2)
@@ -190,6 +193,7 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 	_climb_overlap_count = 0
 	is_climbing = false
 	fence_side = 1
+	release_carried_item(true) # gentle drop before warping
 	global_position = world_pos
 	apply_area_camera_limits(area_bounds)
 
@@ -285,7 +289,7 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 
 	# --- M13: underwater physics (swim strokes + gentle sink), skips land pass ---
 	if is_in_water:
-		var max_swim_x := SWIM_CARRY_SPEED_X if carried_peer_id != 0 else SWIM_MAX_SPEED_X
+		var max_swim_x := SWIM_CARRY_SPEED_X if (carried_peer_id != 0 or carried_item != null) else SWIM_MAX_SPEED_X
 		if move_x != 0.0:
 			velocity.x = move_toward(velocity.x, move_x * max_swim_x, ACCEL_AIR * delta)
 		else:
@@ -393,6 +397,7 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 func trigger_defeat() -> bool:
 	if is_dead or invuln_timer > 0.0:
 		return false
+	release_carried_item(true) # gently drop any held item on defeat
 	is_dead = true
 	respawn_timer = RESPAWN_DELAY
 	velocity = Vector2(0.0, -180.0)
@@ -437,6 +442,27 @@ func _rpc_sync_state(pos: Vector2, vel: Vector2, p_facing: int, p_anim: String, 
 	_remote_target_pos = pos
 	_has_remote_target = true
 	_refresh_visual_state(1.0 / 60.0)
+
+# ------------------------------------------------------------ M15 carry system
+
+## Attempts to pick up a nearby portable Carryable item. Returns true on success.
+func try_pickup_item(item: Node) -> bool:
+	if carried_item != null or carried_peer_id != 0 or item == null:
+		return false
+	if item.has_method("pick_up") and bool(item.call("pick_up", self, peer_id)):
+		carried_item = item
+		return true
+	return false
+
+## Releases the held carryable item. hold_down => gentle 'drop',
+## hold_up => upward 'throw_up', otherwise a forward 'kick'. Returns the mode.
+func release_carried_item(hold_down: bool = false, hold_up: bool = false) -> String:
+	if carried_item == null:
+		return ""
+	var mode: String = "drop" if hold_down else ("throw_up" if hold_up else "kick")
+	carried_item.call("release", mode, facing, velocity)
+	carried_item = null
+	return mode
 
 # ---------------------------------------------------------- party-rule interactions (M07)
 
