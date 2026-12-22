@@ -120,5 +120,5 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M92 — 16-Player Headless Bot Stress Test & Delta Compression
 - [x] M93 — Desync & Edge-Case Hardening Suite
 - [x] M94 — Unified Automated Regression Suite (`scripts/run_tests.sh`)
-- [ ] M95 — Cross-Platform Export Presets (Linux & Windows)
+- [x] M95 — Cross-Platform Export Presets (Linux & Windows)
 - [ ] M96 — LAN Party Quick-Start `README.md` & `v1.0.0` Release Tag
