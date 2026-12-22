@@ -28,8 +28,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M19 — Power-Up State Machine & Hitbox Scaling
 - [x] M20 — Reserve Item Box & Drop Mechanic
 - [x] M21 — Super Mushroom, Fire Flower & Starman
-- [~] M22 — Cape Feather (Spin Attack, Takeoff, Glide & Dive-Bomb)
-- [ ] M23 — Yoshi Mount Core (Ride, Tongue, Swallow & Flutter)
+- [x] M22 — Cape Feather (Spin Attack, Takeoff, Glide & Dive-Bomb)
+- [~] M23 — Yoshi Mount Core (Ride, Tongue, Swallow & Flutter)
 - [ ] M24 — 4 Yoshi Shell Powers & Color Variants
 - [ ] M25 — Baby Yoshi, Berries & Yoshi Wings Coin Heaven
 - [ ] M26 — Power-Up & Mount Network Sync Audit

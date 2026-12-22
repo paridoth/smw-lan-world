@@ -140,6 +140,29 @@ var _active_fireballs: Array = []
 
 signal starman_changed(peer_id: int, active: bool)
 
+# --- M22: Cape Feather spin attack & flight physics ---
+const CAPE_SPIN_DURATION: float = 0.22
+const CAPE_SPIN_COOLDOWN: float = 0.28
+const CAPE_SPIN_RANGE_X: float = 28.0
+const CAPE_FLOAT_MAX_FALL: float = 85.0
+const CAPE_ASCEND_DURATION: float = 0.70
+const CAPE_ASCEND_VEL_Y: float = -210.0
+const CAPE_GLIDE_SPEED_X: float = 165.0
+const CAPE_DIVE_GRAVITY: float = 780.0
+const CAPE_GLIDE_GRAVITY: float = 260.0
+const CAPE_PULLUP_VEL_Y: float = -215.0
+const CAPE_QUAKE_LAND_SPEED: float = 200.0
+
+var is_cape_flying: bool = false
+var cape_phase: String = "none"       # 'none', 'ascend', 'glide', 'dive'
+var cape_ascend_timer: float = 0.0
+var cape_dive_energy: float = 0.0      # 0.0 .. 1.0 built during dive, spent on pull-up
+var cape_spin_timer: float = 0.0
+var _cape_spin_cooldown: float = 0.0
+
+signal cape_spin_used(peer_id: int)
+signal cape_dive_quake(peer_id: int, land_pos: Vector2)
+
 # --- Internal timers / visual handles ---
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -244,6 +267,9 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 	fence_side = 1
 	_modifier_zones.clear()
 	is_in_bubble = false
+	is_cape_flying = false # M22: warps cancel any in-progress cape flight
+	cape_phase = "none"
+	cape_dive_energy = 0.0
 	# NOTE: power_state intentionally survives warps (only defeat-respawn resets it).
 	if _bubble_visual != null:
 		_bubble_visual.visible = false
@@ -338,6 +364,48 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 	var jump_held := bool(input.get("jump_held", false))
 	var spin_pressed := bool(input.get("spin_pressed", false))
 	var down_held := bool(input.get("down", false))
+
+	# --- M22: cape spin attack timers ---
+	cape_spin_timer = maxf(0.0, cape_spin_timer - delta)
+	_cape_spin_cooldown = maxf(0.0, _cape_spin_cooldown - delta)
+
+	# --- M22: cape flight pass (airborne; bypasses land physics entirely) ---
+	if is_cape_flying and not is_on_floor():
+		velocity.x = float(facing) * CAPE_GLIDE_SPEED_X
+		if cape_phase == "ascend":
+			if jump_held and cape_ascend_timer > 0.0:
+				velocity.y = CAPE_ASCEND_VEL_Y
+				cape_ascend_timer -= delta
+			else:
+				cape_phase = "glide"
+		elif cape_phase == "dive" or cape_phase == "glide":
+			if move_x != 0.0 and signf(move_x) == float(facing):
+				# Forward input pitches into a dive-bomb, banking pull-up energy.
+				cape_phase = "dive"
+				velocity.y = minf(velocity.y + CAPE_DIVE_GRAVITY * delta, MAX_FALL_SPEED)
+				cape_dive_energy = minf(1.0, cape_dive_energy + delta * 1.4)
+			elif move_x != 0.0 and signf(move_x) == -float(facing) and cape_dive_energy >= 0.25:
+				# Backward input spends dive energy in an upward pull-up arc.
+				cape_phase = "glide"
+				velocity.y = CAPE_PULLUP_VEL_Y * clampf(cape_dive_energy, 0.5, 1.0)
+				cape_dive_energy = 0.0
+			else:
+				# Neutral glide: soft gravity + slow-fall cap.
+				cape_phase = "glide"
+				velocity.y = minf(velocity.y + CAPE_GLIDE_GRAVITY * delta, CAPE_FLOAT_MAX_FALL)
+		var pre_land_vy := velocity.y
+		move_and_slide()
+		if is_on_floor():
+			if pre_land_vy >= CAPE_QUAKE_LAND_SPEED:
+				cape_dive_quake.emit(peer_id, global_position)
+			is_cape_flying = false
+			cape_phase = "none"
+			cape_dive_energy = 0.0
+		anim_state = "cape_fly" if is_cape_flying else "idle"
+		_refresh_visual_state(delta)
+		if _area_bounds.size.y > 0.0 and global_position.y > _area_bounds.end.y + 48.0:
+			trigger_defeat()
+		return
 
 	is_crouching = false
 	var on_floor := is_on_floor()
@@ -471,6 +539,12 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 			velocity.y = lerpf(SPIN_JUMP_VEL_BASE, SPIN_JUMP_VEL_PSPEED, power)
 		else:
 			velocity.y = lerpf(JUMP_VEL_BASE, JUMP_VEL_PSPEED, power)
+		if power_state == POWER_CAPE and p_meter >= 1.0:
+			# M22: full P-Meter cape takeoff enters the flight state machine.
+			is_cape_flying = true
+			cape_phase = "ascend"
+			cape_ascend_timer = CAPE_ASCEND_DURATION
+			cape_dive_energy = 0.0
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
 	elif not jump_held and velocity.y < 0.0:
@@ -481,6 +555,11 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 	velocity.y += gravity * delta
 	if velocity.y > MAX_FALL_SPEED:
 		velocity.y = MAX_FALL_SPEED
+
+	# --- M22: cape slow-float flutter (hold jump while falling) ---
+	if not is_cape_flying and not is_on_floor() and velocity.y > 0.0 \
+			and power_state == POWER_CAPE and jump_held:
+		velocity.y = minf(velocity.y, CAPE_FLOAT_MAX_FALL)
 
 	# --- M17: wind zones accelerate horizontally (soft-capped) ---
 	if wind_ax != 0.0:
@@ -527,6 +606,9 @@ func trigger_defeat() -> bool:
 	is_climbing = false
 	fence_side = 1
 	_modifier_zones.clear()
+	is_cape_flying = false # M22: defeat cancels cape flight
+	cape_phase = "none"
+	cape_dive_energy = 0.0
 	anim_state = "dead"
 	player_defeated.emit(peer_id)
 	return true
@@ -668,6 +750,31 @@ func release_carried_item(hold_down: bool = false, hold_up: bool = false) -> Str
 func apply_party_rules(rules: Dictionary) -> void:
 	collision_mask = (1 | 2 | 4) if bool(rules.get("player_solid_collision", false)) else (1 | 2)
 
+# ------------------------------------------------------------------ M22 cape spin attack
+
+## Classic SMW cape spin: defeats nearby enemies in a short arc around this
+## player. Returns the number of enemies hit (0 when refused or on cooldown).
+func try_cape_spin(enemies: Array = []) -> int:
+	if power_state != POWER_CAPE or is_dead or _cape_spin_cooldown > 0.0:
+		return 0
+	cape_spin_timer = CAPE_SPIN_DURATION
+	_cape_spin_cooldown = CAPE_SPIN_COOLDOWN
+	cape_spin_used.emit(peer_id)
+	var hits := 0
+	for e in enemies:
+		var enemy := e as CharacterBody2D
+		if enemy == null or bool(enemy.get("is_defeated")):
+			continue
+		var epos: Vector2 = enemy.global_position
+		if absf(epos.x - global_position.x) <= CAPE_SPIN_RANGE_X \
+				and absf(epos.y - global_position.y) <= 24.0:
+			enemy.set("is_defeated", true)
+			enemy.visible = false
+			if enemy.has_signal("defeated"):
+				enemy.defeated.emit(peer_id, false)
+			hits += 1
+	return hits
+
 # ------------------------------------------------------------------ M19 power-up state machine
 
 ## Switches the active power-up form ('small' | 'super' | 'fire' | 'cape'),
@@ -766,6 +873,10 @@ func set_power_state(new_state: String) -> void:
 		return
 	var old_state := power_state
 	power_state = new_state
+	if old_state == POWER_CAPE and new_state != POWER_CAPE:
+		is_cape_flying = false # M22: losing the cape cancels flight mid-air
+		cape_phase = "none"
+		cape_dive_energy = 0.0
 	_refresh_hitbox()
 	_refresh_visuals()
 	power_state_changed.emit(peer_id, old_state, new_state)
