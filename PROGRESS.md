@@ -102,7 +102,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M78 — Radial Quick-Emotes, Map Pings & LAN Chat
 - [x] M79 — Live World Events (Golden Coin Rush & Star Meteor)
 - [x] M80 — Party Mode: Coin Rush & Speedrun Relay
-- [ ] M81 — Party Mode: Free-Roam Tag / Super Crown Keep-Away
+- [x] M81 — Party Mode: Free-Roam Tag / Super Crown Keep-Away
 - [ ] M82 — Co-op Boss Rush Arena
 - [ ] M83 — Live Friend Spectator Camera
 - [ ] M84 — End-of-Session LAN Party Awards Screen
