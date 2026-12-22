@@ -66,8 +66,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M50 — Final Boss: Clown Car Showdown & LAN Credits
 
 ## Phase 7: Playable Overworld Map & Area Streaming
-- [~] M51 — On-Demand `AreaManager` Streaming
-- [ ] M52 — Interactive Overworld Map Engine
+- [x] M51 — On-Demand `AreaManager` Streaming
+- [~] M52 — Interactive Overworld Map Engine
 - [ ] M53 — Live Friend Pins & Warp-to-Friend
 - [ ] M54 — Animated Path, Bridge & Boulder Unlocks
 - [ ] M55 — Sub-Maps & Star Road / Special World Transitions
