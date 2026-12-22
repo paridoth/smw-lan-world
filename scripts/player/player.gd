@@ -111,11 +111,27 @@ var _bubble_visual: ColorRect = null
 signal entered_bubble(peer_id: int)
 signal popped_bubble(peer_id: int, popped_by_peer_id: int)
 
+# --- M19: power-up state machine & hitbox scaling ---
+const POWER_SMALL: String = "small"
+const POWER_SUPER: String = "super"
+const POWER_FIRE: String = "fire"
+const POWER_CAPE: String = "cape"
+const HITBOX_SMALL: Vector2 = Vector2(12.0, 14.0)
+const HITBOX_TALL: Vector2 = Vector2(12.0, 26.0)
+const HITBOX_CROUCH: Vector2 = Vector2(12.0, 14.0)
+const DAMAGE_INVULN: float = 1.6
+
+var power_state: String = POWER_SMALL
+signal power_state_changed(peer_id: int, old_state: String, new_state: String)
+
 # --- Internal timers / visual handles ---
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 var _visual_root: Node2D = null
 var _body_visual: ColorRect = null
+var _cap_visual: ColorRect = null
+var _fire_trim: ColorRect = null
+var _cape_strip: ColorRect = null
 var _eye_visual: ColorRect = null
 var _nameplate: Label = null
 
@@ -131,13 +147,12 @@ func _ready() -> void:
 
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(12.0, 22.0)
-	shape.shape = rect
-	shape.position = Vector2(0.0, -11.0)  # origin at the feet
+	shape.shape = RectangleShape2D.new()
 	add_child(shape)
+	_refresh_hitbox()  # origin at the feet: sized & offset per active power state
 
 	_build_visuals()
+	_refresh_visuals()
 	_build_camera()
 	_refresh_visual_state(1.0 / 60.0)
 
@@ -210,6 +225,7 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 	fence_side = 1
 	_modifier_zones.clear()
 	is_in_bubble = false
+	# NOTE: power_state intentionally survives warps (only defeat-respawn resets it).
 	if _bubble_visual != null:
 		_bubble_visual.visible = false
 	release_carried_item(true) # gentle drop before warping
@@ -306,6 +322,7 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 		is_sliding = true
 	else:
 		is_crouching = down_held and on_floor
+	_refresh_hitbox()  # M19: crouch/slide stance changes the active hitbox
 
 	# --- Timers: coyote grace + jump buffering ---
 	if is_on_floor():
@@ -460,6 +477,7 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 	if down_held or bool(input.get("interact_pressed", false)):
 		_try_warp(bool(down_held), bool(input.get("interact_pressed", false)))
 
+	_refresh_hitbox()  # M19: slide exits / mid-frame stance changes re-scale safely
 	_update_anim_state()
 	_refresh_visual_state(delta)
 
@@ -572,6 +590,8 @@ func step_respawn(delta: float) -> void:
 		if respawn_timer <= 0.0:
 			is_dead = false
 			invuln_timer = RESPAWN_INVULN
+			if power_state != POWER_SMALL:
+				set_power_state(POWER_SMALL) # M19: defeat-respawn shrinks back to small
 			global_position = respawn_pos
 			velocity = Vector2.ZERO
 			is_spinning = false
@@ -620,6 +640,65 @@ func release_carried_item(hold_down: bool = false, hold_up: bool = false) -> Str
 ## Applies this player's share of the party ruleset (called from NetworkManager).
 func apply_party_rules(rules: Dictionary) -> void:
 	collision_mask = (1 | 2 | 4) if bool(rules.get("player_solid_collision", false)) else (1 | 2)
+
+# ------------------------------------------------------------------ M19 power-up state machine
+
+## Switches the active power-up form ('small' | 'super' | 'fire' | 'cape'),
+## rescaling the hitbox, updating visuals, and notifying peers. Invalid states
+## are ignored.
+func set_power_state(new_state: String) -> void:
+	if new_state != POWER_SMALL and new_state != POWER_SUPER \
+			and new_state != POWER_FIRE and new_state != POWER_CAPE:
+		return
+	var old_state := power_state
+	power_state = new_state
+	_refresh_hitbox()
+	_refresh_visuals()
+	power_state_changed.emit(peer_id, old_state, new_state)
+	var nm := get_node_or_null("/root/NetworkManager")
+	if nm != null and nm.players.has(peer_id):
+		nm.players[peer_id]["power_state"] = new_state
+
+## Current collision-box dimensions for the active stance (crouch/slide/small
+## share the compact box; tall forms use HITBOX_TALL).
+func get_active_hitbox_size() -> Vector2:
+	if is_crouching or is_sliding or power_state == POWER_SMALL:
+		return HITBOX_CROUCH
+	return HITBOX_TALL
+
+## Super+ forms can smash brick blocks; small Mario cannot.
+func can_break_bricks() -> bool:
+	return power_state != POWER_SMALL
+
+## Enemy-contact damage entry point. Returns "ignored", "downgraded", or
+## "defeated".
+func take_damage() -> String:
+	if is_dead or invuln_timer > 0.0 or is_in_bubble:
+		return "ignored"
+	if power_state == POWER_FIRE or power_state == POWER_CAPE:
+		set_power_state(POWER_SUPER)
+		invuln_timer = DAMAGE_INVULN
+		return "downgraded"
+	if power_state == POWER_SUPER:
+		set_power_state(POWER_SMALL)
+		invuln_timer = DAMAGE_INVULN
+		return "downgraded"
+	trigger_defeat()
+	return "defeated"
+
+## Re-applies the active hitbox size/offset to the CollisionShape2D (no-op when
+## already matching).
+func _refresh_hitbox() -> void:
+	var shape := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if shape == null:
+		return
+	var rect := shape.shape as RectangleShape2D
+	if rect == null:
+		return
+	var new_size := get_active_hitbox_size()
+	if rect.size != new_size:
+		rect.size = new_size
+		shape.position = Vector2(0.0, -new_size.y * 0.5)
 
 ## Checks whether this player's falling body lands on another player's head.
 ## Returns the bounced-on peer id, or 0 when no bounce occurred.
@@ -715,12 +794,30 @@ func _build_visuals() -> void:
 	_body_visual.pivot_offset = Vector2(5.0, 9.5)
 	_visual_root.add_child(_body_visual)
 
-	var cap := ColorRect.new()
-	cap.name = "Cap"
-	cap.position = Vector2(-6.0, -22.0)
-	cap.size = Vector2(12.0, 4.0)
-	cap.color = player_color.darkened(0.35)
-	_visual_root.add_child(cap)
+	_cap_visual = ColorRect.new()
+	_cap_visual.name = "Cap"
+	_cap_visual.position = Vector2(-6.0, -22.0)
+	_cap_visual.size = Vector2(12.0, 4.0)
+	_cap_visual.color = player_color.darkened(0.35)
+	_visual_root.add_child(_cap_visual)
+
+	# M19: Fire accent (red trim band under the white cap) — hidden off-Fire.
+	_fire_trim = ColorRect.new()
+	_fire_trim.name = "FireTrim"
+	_fire_trim.position = Vector2(-6.0, -18.0)
+	_fire_trim.size = Vector2(12.0, 2.0)
+	_fire_trim.color = Color("#e73b2f")
+	_fire_trim.visible = false
+	_visual_root.add_child(_fire_trim)
+
+	# M19: Cape accent (yellow strip behind the torso) — hidden off-Cape.
+	_cape_strip = ColorRect.new()
+	_cape_strip.name = "CapeStrip"
+	_cape_strip.position = Vector2(-8.0, -20.0)
+	_cape_strip.size = Vector2(3.0, 16.0)
+	_cape_strip.color = Color("#f7d51d")
+	_cape_strip.visible = false
+	_visual_root.add_child(_cape_strip)
 
 	_eye_visual = ColorRect.new()
 	_eye_visual.name = "Eye"
@@ -773,6 +870,29 @@ func _update_anim_state() -> void:
 		anim_state = "walk"
 	else:
 		anim_state = "idle"
+
+## M19: restyles body height + Fire/Cape accents for the current power state.
+func _refresh_visuals() -> void:
+	if _body_visual == null:
+		return
+	var tall := power_state != POWER_SMALL
+	if tall:
+		_body_visual.position = Vector2(-5.0, -26.0)
+		_body_visual.size = Vector2(10.0, 26.0)
+		_body_visual.pivot_offset = Vector2(5.0, 13.0)
+	else:
+		_body_visual.position = Vector2(-5.0, -14.0)
+		_body_visual.size = Vector2(10.0, 14.0)
+		_body_visual.pivot_offset = Vector2(5.0, 7.0)
+	_cap_visual.position.y = -30.0 if tall else -18.0
+	if _fire_trim != null:
+		_fire_trim.visible = power_state == POWER_FIRE
+	if _cape_strip != null:
+		_cape_strip.visible = power_state == POWER_CAPE
+		_cape_strip.position.y = -24.0 if tall else -13.0
+	if _cap_visual != null:
+		_cap_visual.color = Color("#f8f8f8") if power_state == POWER_FIRE \
+			else player_color.darkened(0.35)
 
 func _refresh_visual_state(delta: float) -> void:
 	if _body_visual == null:

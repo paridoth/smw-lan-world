@@ -102,7 +102,11 @@ func resolve_player_contact(player: Node) -> String:
 		defeated.emit(int(player.get("peer_id")), spin)
 		return "stomped"
 
-	if player.has_method("trigger_defeat"):
+	# M19: prefer the power-up damage flow (downgrade); fall back to instant
+	# defeat for nodes without take_damage() (small Mario still gets defeated).
+	if player.has_method("take_damage"):
+		player.take_damage()
+	elif player.has_method("trigger_defeat"):
 		player.trigger_defeat()
 	hurt_player.emit(player)
 	return "hurt"
