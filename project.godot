@@ -12,6 +12,7 @@ InputConfig="*res://autoload/input_config.gd"
 AreaRegistry="*res://autoload/area_registry.gd"
 NetworkManager="*res://autoload/network_manager.gd"
 WorldState="*res://autoload/world_state.gd"
+AudioManager="*res://autoload/audio_manager.gd"
 
 [display]
 

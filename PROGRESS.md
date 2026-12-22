@@ -92,7 +92,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M70 — Multi-Layer Parallax Backgrounds
 - [x] M71 — Animated 16-bit Player Sprites & 16-Color Palette Swap
 - [x] M72 — Animated Enemy, Block, Particle & Iris-Out Transitions
-- [ ] M73 — Retro SFX Synthesizer & Area-Filtered `AudioManager`
+- [x] M73 — Retro SFX Synthesizer & Area-Filtered `AudioManager`
 - [ ] M74 — Adaptive Area Music & Special Themes
 - [ ] M75 — Full Gamepad Support & Remappable Controls
 - [ ] M76 — Integer Pixel Scaling & Optional CRT Filter
