@@ -69,7 +69,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 # ------------------------------------------------------------------ public API
 
-## Resolves a player contact against this enemy. Returns "none", "stomped", or "hurt".
+## Resolves a player contact against this enemy. Returns "none", "stomped",
+## "slide_defeated", or "hurt".
 func resolve_player_contact(player: Node) -> String:
 	if is_defeated or player == null:
 		return "none"
@@ -78,6 +79,16 @@ func resolve_player_contact(player: Node) -> String:
 		return "none"
 	if bool(player.get("is_dead")) or float(player.get("invuln_timer")) > 0.0:
 		return "none"
+
+	# M11: slide-tackling the enemy defeats it harmlessly (no player hurt).
+	if bool(player.get("is_sliding")):
+		is_defeated = true
+		visible = false
+		set_deferred("collision_layer", 0)
+		if _contact_area != null:
+			_contact_area.set_deferred("monitoring", false)
+		defeated.emit(int(player.get("peer_id")), false)
+		return "slide_defeated"
 
 	var p_vel: Vector2 = player.get("velocity")
 	if p_vel.y > 0.0 and body.global_position.y <= global_position.y - 4.0:

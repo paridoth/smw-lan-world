@@ -74,6 +74,47 @@ static func _add_solid(parent: Node2D, rect: Rect2, theme: Dictionary) -> void:
 		parent.add_child(grass)
 
 
+static func _add_slope(parent: Node2D, left_x: float, right_x: float, left_y: float, right_y: float, base_y: float, theme: Dictionary) -> StaticBody2D:
+	# M11 — 45°/26.5° walkable slope: solid wedge from the surface down to base_y.
+	var body := StaticBody2D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	parent.add_child(body)
+
+	var points := PackedVector2Array([
+		Vector2(left_x, left_y),
+		Vector2(right_x, right_y),
+		Vector2(right_x, base_y),
+		Vector2(left_x, base_y)
+	])
+	var poly := CollisionPolygon2D.new()
+	poly.polygon = points
+	body.add_child(poly)
+
+	# Matching dirt fill under the slope surface.
+	var dirt := Polygon2D.new()
+	dirt.color = theme["dirt"]
+	dirt.polygon = PackedVector2Array([
+		Vector2(left_x, left_y),
+		Vector2(right_x, right_y),
+		Vector2(right_x, base_y),
+		Vector2(left_x, base_y)
+	])
+	parent.add_child(dirt)
+
+	# Grass strip along the top slope surface.
+	var grass := Polygon2D.new()
+	grass.color = theme["ground"]
+	grass.polygon = PackedVector2Array([
+		Vector2(left_x, left_y),
+		Vector2(right_x, right_y),
+		Vector2(right_x, right_y + 4.0),
+		Vector2(left_x, left_y + 4.0)
+	])
+	parent.add_child(grass)
+	return body
+
+
 static func _add_oneway(parent: Node2D, rect: Rect2, theme: Dictionary) -> void:
 	var body := StaticBody2D.new()
 	body.collision_layer = 2
@@ -191,6 +232,13 @@ static func _build_sunlit_plains(parent: Node2D, bounds: Rect2, theme: Dictionar
 	# Stepped hills for running/P-Meter launches.
 	_add_solid(parent, Rect2(352, 432, 64, 48), theme)
 	_add_solid(parent, Rect2(416, 400, 64, 80), theme)
+	# M11 slopes: a gentle 26.5° ramp (rise 32 over run 64) onto a plateau,
+	# plus a steep 45° slope (rise 48 over run 48). Both sit clear of every
+	# spawn point (x=128, x=1760), warp portals (x=240, x=1864), and the pit.
+	_add_slope(parent, 592.0, 656.0, 480.0, 448.0, bounds.end.y, theme)
+	_add_solid(parent, Rect2(656.0, 448.0, 128.0, bounds.size.y - 448.0), theme)
+	_add_slope(parent, 1472.0, 1520.0, 480.0, 432.0, bounds.end.y, theme)
+	_add_solid(parent, Rect2(1520.0, 432.0, 96.0, bounds.size.y - 432.0), theme)
 	# One-way floating ledges over the runway.
 	_add_oneway(parent, Rect2(592, 368, 96, 16), theme)
 	_add_oneway(parent, Rect2(1184, 384, 96, 16), theme)

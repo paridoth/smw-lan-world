@@ -26,6 +26,13 @@ const SPIN_JUMP_VEL_PSPEED: float = -290.0
 const COYOTE_TIME: float = 0.10
 const JUMP_BUFFER_TIME: float = 0.12
 
+# --- M11: slope slide & uphill movement constants ---
+const SLIDE_ACCEL: float = 420.0
+const SLIDE_MAX_SPEED: float = 210.0
+const SLIDE_FRICTION: float = 240.0
+const UPHILL_SPEED_MULT: float = 0.85
+const SLOPE_MIN_ANGLE_RAD: float = deg_to_rad(10.0)
+
 # --- M09: fast respawn, no game over ---
 const RESPAWN_DELAY: float = 1.5
 const RESPAWN_INVULN: float = 1.5
@@ -49,7 +56,8 @@ var p_meter: float = 0.0                # 0.0 .. 1.0
 var is_spinning: bool = false
 var is_skidding: bool = false
 var is_crouching: bool = false
-var anim_state: String = "idle"         # idle, walk, run, skid, jump, fall, spin, crouch
+var is_sliding: bool = false
+var anim_state: String = "idle"         # idle, walk, run, skid, jump, fall, spin, crouch, slide
 
 # --- M07: multiplayer sync + party-rule state ---
 const SYNC_INTERVAL: float = 1.0 / 30.0
@@ -78,6 +86,8 @@ func _ready() -> void:
 
 	collision_layer = 4   # Layer 3 (bit 2^2): Player
 	collision_mask = 1 | 2  # World + OneWay
+	floor_max_angle = deg_to_rad(50.0)  # walk up 45° slopes without sliding off
+	floor_snap_length = 8.0             # hug downhill slope surfaces smoothly
 
 	var shape := CollisionShape2D.new()
 	shape.name = "CollisionShape2D"
@@ -151,6 +161,7 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 	velocity = Vector2.ZERO
 	is_spinning = false
 	is_skidding = false
+	is_sliding = false
 	global_position = world_pos
 	apply_area_camera_limits(area_bounds)
 
@@ -169,7 +180,14 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 	var spin_pressed := bool(input.get("spin_pressed", false))
 	var down_held := bool(input.get("down", false))
 
-	is_crouching = down_held and is_on_floor()
+	is_crouching = false
+	var on_floor := is_on_floor()
+	var floor_normal := get_floor_normal() if on_floor else Vector2.UP
+	var slope_angle := absf(floor_normal.angle_to(Vector2.UP)) if on_floor else 0.0
+	if on_floor and down_held and slope_angle >= SLOPE_MIN_ANGLE_RAD:
+		is_sliding = true
+	else:
+		is_crouching = down_held and on_floor
 
 	# --- Timers: coyote grace + jump buffering ---
 	if is_on_floor():
@@ -192,14 +210,36 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 		p_meter = maxf(0.0, p_meter - PMETER_DECAY_RATE * delta)
 
 	# --- Horizontal movement (accel / skid / decel) ---
+	# --- M11: slope slide state machine (down + sloped floor) ---
+	if is_sliding and on_floor:
+		if jump_pressed or spin_pressed:
+			is_sliding = false  # jump/spin out of the slide
+		elif slope_angle >= SLOPE_MIN_ANGLE_RAD:
+			var slide_dir := signf(floor_normal.x)
+			velocity.x = move_toward(velocity.x, slide_dir * SLIDE_MAX_SPEED, SLIDE_ACCEL * delta)
+		else:
+			# Slid onto flat ground: friction bleed-out.
+			velocity.x = move_toward(velocity.x, 0.0, SLIDE_FRICTION * delta)
+			if absf(velocity.x) < 12.0 or (not down_held and move_x != 0.0):
+				is_sliding = false
+	elif is_sliding:
+		# Walked off the slope edge mid-slide: keep momentum, drop the slide.
+		is_sliding = false
+
 	var max_speed := WALK_MAX_SPEED
 	if run_held and absf(move_x) > 0.1:
 		max_speed = RUN_MAX_SPEED + p_meter * (PSPEED_MAX_SPEED - RUN_MAX_SPEED)
+		# Running uphill: cap effective speed by UPHILL_SPEED_MULT.
+		if not is_sliding and slope_angle >= SLOPE_MIN_ANGLE_RAD \
+				and move_x != 0.0 and signf(move_x) == -signf(floor_normal.x):
+			max_speed *= UPHILL_SPEED_MULT
 
 	is_skidding = is_on_floor() and move_x != 0.0 and velocity.x != 0.0 \
 		and signi(velocity.x) != signi(move_x) and absf(velocity.x) > 15.0
 
-	if move_x != 0.0:
+	if is_sliding:
+		pass  # slide acceleration already applied above
+	elif move_x != 0.0:
 		var target := move_x * max_speed
 		var h_accel := ACCEL_GROUND if is_on_floor() else ACCEL_AIR
 		if is_skidding:
@@ -256,6 +296,7 @@ func trigger_defeat() -> bool:
 	respawn_timer = RESPAWN_DELAY
 	velocity = Vector2(0.0, -180.0)
 	is_spinning = false
+	is_sliding = false
 	anim_state = "dead"
 	player_defeated.emit(peer_id)
 	return true
@@ -425,6 +466,9 @@ func _build_camera() -> void:
 	add_child(camera)
 
 func _update_anim_state() -> void:
+	if is_sliding:
+		anim_state = "slide"
+		return
 	if not is_on_floor():
 		anim_state = "jump" if velocity.y < 0.0 else "fall"
 	elif is_crouching:
@@ -446,6 +490,9 @@ func _refresh_visual_state(delta: float) -> void:
 	if is_spinning and not is_on_floor():
 		_visual_root.rotation += 10.0 * delta * float(facing)
 		_body_visual.scale = Vector2(1.15, 0.85)
+	elif is_sliding:
+		_visual_root.rotation = 0.0
+		_body_visual.scale = Vector2(1.25, 0.65)  # squash while sliding
 	else:
 		_visual_root.rotation = 0.0
 		_body_visual.scale = Vector2.ONE
