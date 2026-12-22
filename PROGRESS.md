@@ -53,8 +53,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M40 — Chargin' Chuck & Monty Mole
 - [x] M41 — Underwater Enemies (Cheep-Cheep, Blooper, Urchin, Rip Van Fish, Torpedo Ted)
 - [~] M41 — Underwater Enemies
-- [ ] M42 — Ghost House Enemies (Multi-Player Gaze Boo)
-- [ ] M43 — Castle & Fortress Hazards
+- [x] M42 — Ghost House Enemies (Multi-Player Gaze Boo)
+- [~] M43 — Castle & Fortress Hazards
 - [ ] M44 — Bullet Bills, Banzai Bills & Wiggler
 
 ## Phase 6: Boss Encounters & Co-op Scaling
