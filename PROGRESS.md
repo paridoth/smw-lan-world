@@ -31,8 +31,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M22 — Cape Feather (Spin Attack, Takeoff, Glide & Dive-Bomb)
 - [x] M23 — Yoshi Mount Core (Ride, Tongue, Swallow & Flutter)
 - [x] M24 — 4 Yoshi Shell Powers & Color Variants
-- [~] M25 — Baby Yoshi, Berries & Yoshi Wings Coin Heaven
-- [ ] M26 — Power-Up & Mount Network Sync Audit
+- [x] M25 — Baby Yoshi, Berries & Yoshi Wings Coin Heaven
+- [~] M26 — Power-Up & Mount Network Sync Audit
 
 ## Phase 4: Interactive Blocks, Switches, Secrets & Persistence
 - [ ] M27 — Rotating Turn Blocks, Multi-Coin, Invisible & Vine Blocks
