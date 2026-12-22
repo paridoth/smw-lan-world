@@ -95,7 +95,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M73 — Retro SFX Synthesizer & Area-Filtered `AudioManager`
 - [x] M74 — Adaptive Area Music & Special Themes
 - [x] M75 — Full Gamepad Support & Remappable Controls
-- [ ] M76 — Integer Pixel Scaling & Optional CRT Filter
+- [x] M76 — Integer Pixel Scaling & Optional CRT Filter
 
 ## Phase 10: Beyond SMW — Co-op Synergies & LAN Party Modes
 - [ ] M77 — Co-op Synergies (Totem Stack, Partner Boost, Dual-Stomp)
