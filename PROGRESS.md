@@ -3,8 +3,8 @@
 Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 
 ## Phase 1: Core Engine, Networking & Generic Free-Roam Prototype
-- [ ] M01 — Project Skeleton & Area Registry
-- [ ] M02 — ENet Network Manager & Party Rules
+- [x] M01 — Project Skeleton & Area Registry
+- [~] M02 — ENet Network Manager & Party Rules
 - [ ] M03 — UDP LAN Auto-Discovery & Dedicated `--server` Flag
 - [ ] M04 — Procedural 16x16 Generic Area Builder
 - [ ] M05 — Bidirectional Warp Portals (Pipes & Doors)

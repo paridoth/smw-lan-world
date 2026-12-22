@@ -31,3 +31,12 @@ A Super Mario World–complete (and beyond) 2D platformer in Godot 4.8 designed 
 - `ENetMultiplayerPeer` (UDP `42420`) + UDP LAN discovery (`42421`) + `MultiplayerSpawner` / `MultiplayerSynchronizer`, host-authoritative.
 - Each local player's `Camera2D` clamps strictly to their current area's `bounds + world_offset`.
 - Warping moves only the warping player to the destination area's `world_offset + spawn_point` and updates their `area_id` in `NetworkManager`.
+
+## GDScript 2.0 Idioms (Avoid These Common Mistakes)
+- **Key enums**: Use global `KEY_A`, `KEY_LEFT`, `KEY_SPACE`, `KEY_SHIFT`, `KEY_TAB`, `KEY_ESCAPE` (NEVER `Input.KEY_A`).
+- **Dictionary loops**: Use `for key in dict:` and `var val = dict[key]` (NEVER `for k, v in dict:`).
+- **Range loops**: Use `for i in range(n):` or `for i in range(1, arr.size()):` (NEVER `0..3` or `arr[1:]`).
+- **InputMap**: `InputMap.add_action(name)` then `var ev := InputEventKey.new(); ev.physical_keycode = code; InputMap.action_add_event(name, ev)`.
+- **Typed Arrays**: `var ids: Array[String] = []` then append each item (don't return untyped `dict.keys()` directly for `Array[String]`).
+- **SceneTree headless tests (`--script`)**: Extend `SceneTree`, implement `func _initialize() -> void:`, load scripts via `load("res://...").new()` (not autoload names), free created nodes, and exit with `quit(0)` or `quit(1)` (NEVER `exit()`).
+- **Always verify**: Run `/home/josh/.local/bin/godot --headless --path /home/josh/projects/smw-lan-world --quit-after 2` and the milestone's `--script res://tests/test_mXX.gd` via bash before finishing.
