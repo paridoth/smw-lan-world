@@ -7,7 +7,13 @@ extends Node
 signal switch_palace_unlocked(color_name: String, unlocked_by_peer: int)
 signal exit_unlocked(stage_id: String, exit_type: String, unlocked_by_peer: int)
 signal dragon_coin_collected(stage_id: String, coin_index: int)
+signal stage_all_dragon_coins_collected(stage_id: String)
 signal world_state_synced()
+
+## Every stage hides exactly this many Dragon Coins (SMW convention).
+const DRAGON_COINS_PER_STAGE: int = 5
+## Full campaign exit target (normal + secret exits across all stages).
+const CAMPAIGN_TARGET_EXITS: int = 96
 
 ## color_name -> bool (true once that Switch Palace has been activated).
 var switch_palaces: Dictionary = {"yellow": false, "green": false, "red": false, "blue": false}
@@ -70,6 +76,63 @@ func _rpc_apply_switch_palace(color_name: String, peer_id: int) -> void:
 		return
 	switch_palaces[color_name] = true
 	emit_signal("switch_palace_unlocked", color_name, peer_id)
+
+# ---------------------------------------------------- dragon coin API (M33)
+
+## Collects dragon coin `coin_index` (0..4) for `stage_id`. Returns false when
+## arguments are invalid or the coin was already collected, true on success.
+func collect_dragon_coin(stage_id: String, coin_index: int) -> bool:
+	if stage_id == "":
+		return false
+	if coin_index < 0 or coin_index >= DRAGON_COINS_PER_STAGE:
+		return false
+	if not dragon_coins.has(stage_id):
+		dragon_coins[stage_id] = []
+	var indices: Array = dragon_coins[stage_id]
+	if indices.has(coin_index):
+		return false
+	indices.append(coin_index)
+	indices.sort()
+	dragon_coins[stage_id] = indices
+	emit_signal("dragon_coin_collected", stage_id, coin_index)
+	if indices.size() >= DRAGON_COINS_PER_STAGE:
+		emit_signal("stage_all_dragon_coins_collected", stage_id)
+	return true
+
+## Number of Dragon Coins collected so far in `stage_id`.
+func get_stage_dragon_coin_count(stage_id: String) -> int:
+	if not dragon_coins.has(stage_id):
+		return 0
+	return (dragon_coins[stage_id] as Array).size()
+
+## True once all DRAGON_COINS_PER_STAGE coins are collected in `stage_id`.
+func is_stage_dragon_coins_complete(stage_id: String) -> bool:
+	return get_stage_dragon_coin_count(stage_id) >= DRAGON_COINS_PER_STAGE
+
+## Total Dragon Coins collected across every stage (campaign tracker).
+func get_total_dragon_coins() -> int:
+	var total: int = 0
+	for key in dragon_coins:
+		total += (dragon_coins[key] as Array).size()
+	return total
+
+## Aggregated exit/coin progress for the pause-menu tracker.
+func get_progress_summary() -> Dictionary:
+	var switches_unlocked: int = 0
+	for key in switch_palaces:
+		if bool(switch_palaces[key]):
+			switches_unlocked += 1
+	var perfect_stages: int = 0
+	for key in dragon_coins:
+		if (dragon_coins[key] as Array).size() >= DRAGON_COINS_PER_STAGE:
+			perfect_stages += 1
+	return {
+		"exits": total_exits_count,
+		"target_exits": CAMPAIGN_TARGET_EXITS,
+		"switches_unlocked": switches_unlocked,
+		"dragon_coins": get_total_dragon_coins(),
+		"perfect_stages": perfect_stages,
+	}
 
 # ------------------------------------------------------------------ exit unlock API (M31)
 
