@@ -99,6 +99,18 @@ signal head_bounced(target_peer_id: int)
 signal grabbed_player(target_peer_id: int)
 signal threw_player(target_peer_id: int, throw_velocity: Vector2)
 
+# --- M18: co-op bubble respawn & partner assist ---
+const BUBBLE_FLOAT_SPEED: float = 110.0
+const BUBBLE_POP_RADIUS: float = 24.0
+const BUBBLE_MAX_DURATION: float = 8.0   # auto-pops if partner is too far / times out
+
+var is_in_bubble: bool = false
+var _bubble_timer: float = 0.0
+var _bubble_visual: ColorRect = null
+
+signal entered_bubble(peer_id: int)
+signal popped_bubble(peer_id: int, popped_by_peer_id: int)
+
 # --- Internal timers / visual handles ---
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -197,6 +209,9 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 	is_climbing = false
 	fence_side = 1
 	_modifier_zones.clear()
+	is_in_bubble = false
+	if _bubble_visual != null:
+		_bubble_visual.visible = false
 	release_carried_item(true) # gentle drop before warping
 	global_position = world_pos
 	apply_area_camera_limits(area_bounds)
@@ -471,6 +486,83 @@ func trigger_defeat() -> bool:
 	player_defeated.emit(peer_id)
 	return true
 
+# ------------------------------------------------------------------ M18 co-op bubble respawn
+
+## Defeat handler with partner assist. Returns "none" (defeat refused), "bubble"
+## (a nearby living teammate is rescuing via co-op bubble), or "respawn"
+## (normal timed checkpoint/entrance respawn).
+func trigger_defeat_with_coop(other_players: Array, rules: Dictionary) -> String:
+	if not trigger_defeat():
+		return "none"
+	if bool(rules.get("coop_assist_respawn", true)):
+		for other in other_players:
+			var o := other as Player
+			if o == null or o == self or o.current_area_id != current_area_id \
+					or o.is_dead or o.is_in_bubble:
+				continue
+			enter_bubble(respawn_pos)
+			return "bubble"
+	return "respawn"
+
+## Wraps the rescued player in a co-op bubble at start_pos: revives them and
+## holds them aloft until a teammate pops the bubble (or the timer expires).
+func enter_bubble(start_pos: Vector2) -> void:
+	is_dead = false
+	respawn_timer = 0.0
+	is_in_bubble = true
+	_bubble_timer = BUBBLE_MAX_DURATION
+	global_position = start_pos
+	velocity = Vector2.ZERO
+	anim_state = "bubble"
+	if _bubble_visual != null:
+		_bubble_visual.visible = true
+	entered_bubble.emit(peer_id)
+
+## Per-frame bubble logic: floats toward the nearest living, non-bubbled
+## teammate in the same area. Returns the rescuer's peer id on rescue-pop,
+## -1 on self-pop (timeout / no teammates), or 0 while still floating.
+func step_bubble(delta: float, teammates: Array) -> int:
+	if not is_in_bubble:
+		return 0
+	_bubble_timer -= delta
+	var nearest: Player = null
+	var best_dist := INF
+	for other in teammates:
+		var o := other as Player
+		if o == null or o == self or o.current_area_id != current_area_id \
+				or o.is_dead or o.is_in_bubble:
+			continue
+		var dist := global_position.distance_to(o.global_position)
+		if dist < best_dist:
+			best_dist = dist
+			nearest = o
+	if nearest != null:
+		var rescue_point := nearest.global_position + Vector2(0.0, -16.0)
+		global_position = global_position.move_toward(rescue_point, BUBBLE_FLOAT_SPEED * delta)
+		if global_position.distance_to(nearest.global_position) <= BUBBLE_POP_RADIUS:
+			var rescuer := nearest.peer_id
+			pop_bubble(rescuer)
+			return rescuer
+	else:
+		pop_bubble(0)
+		return -1
+	if _bubble_timer <= 0.0:
+		pop_bubble(0)
+		return -1
+	return 0
+
+## Bursts the bubble: revives with an upward pop-hop and respawn invulnerability.
+func pop_bubble(popped_by_peer_id: int = 0) -> void:
+	if not is_in_bubble:
+		return
+	is_in_bubble = false
+	invuln_timer = RESPAWN_INVULN
+	velocity = Vector2(0.0, -140.0)
+	anim_state = "jump"
+	if _bubble_visual != null:
+		_bubble_visual.visible = false
+	popped_bubble.emit(peer_id, popped_by_peer_id)
+
 ## Advances defeat/invulnerability timers and performs the fast respawn.
 func step_respawn(delta: float) -> void:
 	if invuln_timer > 0.0:
@@ -647,6 +739,15 @@ func _build_visuals() -> void:
 	_nameplate.add_theme_color_override("font_outline_color", Color.BLACK)
 	_nameplate.add_theme_constant_override("outline_size", 4)
 	_visual_root.add_child(_nameplate)
+
+	# M18: translucent cyan/white co-op bubble ring (hidden until bubbled).
+	_bubble_visual = ColorRect.new()
+	_bubble_visual.name = "BubbleVisual"
+	_bubble_visual.position = Vector2(-13.0, -34.0)
+	_bubble_visual.size = Vector2(26.0, 38.0)
+	_bubble_visual.color = Color(0.75, 0.95, 1.0, 0.35)
+	_bubble_visual.visible = false
+	add_child(_bubble_visual)
 
 func _build_camera() -> void:
 	var camera := Camera2D.new()

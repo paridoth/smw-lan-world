@@ -159,11 +159,14 @@ func _refresh_roster() -> void:
 
 # ------------------------------------------------------------------ per-frame
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var local_player := _get_local_player()
 	if local_player == null or _net == null:
 		return
 	local_player.call("check_head_bounce", _get_all_player_nodes(), _net.party_rules)
+	# M18: co-op bubble rescue floats the bubbled player toward a teammate.
+	if bool(local_player.get("is_in_bubble")):
+		local_player.call("step_bubble", delta, _get_all_player_nodes())
 	_update_hud_for_local(local_player)
 
 func _update_hud_for_local(player_node: Node2D) -> void:

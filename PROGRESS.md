@@ -22,7 +22,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M15 — Unified Carry, Drop, Kick & Upward-Throw System
 - [x] M16 — Portable Springboards & Triangular Wall-Run Blocks
 - [x] M17 — Conveyor Belts, Ice Physics & Wind Zones
-- [~] M18 — Co-op Bubble Respawn & Partner Assist
+- [x] M18 — Co-op Bubble Respawn & Partner Assist
 
 ## Phase 3: Power-Ups, Reserve Box & Yoshi Mounts
 - [ ] M19 — Power-Up State Machine & Hitbox Scaling
