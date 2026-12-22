@@ -1,0 +1,78 @@
+{
+	"id": "w4_3_cookie_mountain",
+	"display_name": "Cookie Mountain",
+	"world": 4,
+	"biome": "plains",
+	"size_tiles": [250, 34],
+	"spawns": {"default": [6, 28]},
+	"solids": [
+		[0, 29, 40, 5],
+		[64, 28, 26, 6],
+		[118, 30, 22, 4],
+		[166, 27, 24, 7],
+		[216, 29, 34, 5]
+	],
+	"slopes": [
+		[40, 64, 29, 28, 34],
+		[90, 118, 28, 30, 34],
+		[140, 166, 30, 27, 34],
+		[190, 216, 27, 29, 34]
+	],
+	"one_ways": [
+		[52, 24, 8],
+		[96, 22, 8],
+		[144, 20, 10],
+		[196, 23, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 20, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 21, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 74, "ty": 22, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 75, "ty": 22, "meta": {}},
+		{"type": "on_off", "tx": 126, "ty": 26, "meta": {}},
+		{"type": "dotted", "tx": 128, "ty": 27, "meta": {}},
+		{"type": "question", "tx": 176, "ty": 21, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 230, "ty": 25, "meta": {}}
+	],
+	"coins": [
+		[20, 24],
+		[74, 21], [76, 21],
+		[127, 25], [129, 26],
+		[177, 20],
+		[231, 24]
+	],
+	"dragon_coins": [
+		[146, 16],
+		[54, 20],
+		[97, 18],
+		[198, 19],
+		[104, 25]
+	],
+	"enemies": [
+		{"type": "monty_mole", "tx": 30, "ty": 28, "variant": ""},
+		{"type": "koopa", "tx": 56, "ty": 26, "variant": "green"},
+		{"type": "monty_mole", "tx": 80, "ty": 27, "variant": ""},
+		{"type": "galoomba", "tx": 100, "ty": 24, "variant": ""},
+		{"type": "monty_mole", "tx": 130, "ty": 29, "variant": ""},
+		{"type": "koopa", "tx": 160, "ty": 27, "variant": "red"},
+		{"type": "monty_mole", "tx": 184, "ty": 26, "variant": ""},
+		{"type": "spiny", "tx": 224, "ty": 27, "variant": ""},
+		{"type": "monty_mole", "tx": 240, "ty": 28, "variant": ""}
+	],
+	"midpoint": [122, 29],
+	"goal_post": [244, 26],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Subterranean slope warfare: rolling cookie-dough hills patrolled by Monty Moles, where kicked shells bowl down the slopes and teams must read dirt-spout tells to survive.",
+		"beat_sheet": [
+			"Beat 1 — Mole tell lesson: gentle rolling slopes hide Monty Mole spouts; players learn the dirt-fountain tell and hop rhythm on the first hill before any enemy punishes standing still.",
+			"Beat 2 — Shell bowling lanes: Koopa shells wait at slope crests; kicking one sends it careening downhill through mole burrows, teaching friendly-fire routing across the mid-route valley.",
+			"Beat 3 — The chasm bridges: ON/OFF plank spans over mole-riddled pits force timing under pressure while Galoombas drop from ledges above; the midpoint sits safely behind the second bridge.",
+			"Beat 4 — Spiny ridge finale: a Spiny and twin Moles guard the goal ridge's steep final climb; teams either carpet-shell the slope or ladder the cliff one-ways to the banner."
+		],
+		"signature_set_piece": "The long downhill bowl: three teammates line a Koopa shell at the Cookie Mountain crest and time a run-and-stomp chain so the bowling shell clears two mole burrows before the goal ridge — downhill chaos, coordinated.",
+		"callback": "Monty Moles return in the Sky Fortress basement rows, and shell-bowling slopes reappear as Ludwig Castle's entrance ramp gimmick."
+	}
+}

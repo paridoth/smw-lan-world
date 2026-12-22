@@ -1,0 +1,77 @@
+{
+	"id": "w4_4_butter_bridge_2",
+	"display_name": "Skyway Gauntlet",
+	"world": 4,
+	"biome": "sky",
+	"size_tiles": [256, 36],
+	"spawns": {"default": [6, 30]},
+	"solids": [
+		[0, 31, 28, 5],
+		[70, 32, 16, 4],
+		[136, 31, 18, 5],
+		[200, 32, 14, 4],
+		[236, 31, 20, 5]
+	],
+	"slopes": [],
+	"one_ways": [
+		[20, 26, 12],
+		[40, 22, 12],
+		[62, 18, 10],
+		[88, 25, 14],
+		[112, 21, 10],
+		[130, 16, 12],
+		[156, 24, 12],
+		[180, 19, 10],
+		[204, 25, 12],
+		[228, 21, 10]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 14, "ty": 27, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 48, "ty": 15, "meta": {}},
+		{"type": "dotted", "tx": 96, "ty": 20, "meta": {}},
+		{"type": "on_off", "tx": 98, "ty": 18, "meta": {}},
+		{"type": "brick", "tx": 136, "ty": 12, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 184, "ty": 15, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 240, "ty": 27, "meta": {}}
+	],
+	"coins": [
+		[22, 25], [23, 25], [24, 25],
+		[89, 24], [90, 24],
+		[131, 15], [132, 15],
+		[157, 23], [158, 23],
+		[205, 24], [206, 24]
+	],
+	"dragon_coins": [
+		[134, 11],
+		[63, 14],
+		[97, 16],
+		[181, 15],
+		[42, 18]
+	],
+	"enemies": [
+		{"type": "lakitu", "tx": 24, "ty": 12, "variant": ""},
+		{"type": "koopa", "tx": 50, "ty": 29, "variant": "paratroopa"},
+		{"type": "lakitu", "tx": 76, "ty": 10, "variant": ""},
+		{"type": "swooper", "tx": 108, "ty": 14, "variant": ""},
+		{"type": "koopa", "tx": 142, "ty": 29, "variant": "paratroopa"},
+		{"type": "lakitu", "tx": 166, "ty": 8, "variant": ""},
+		{"type": "galoomba", "tx": 204, "ty": 30, "variant": "paragoomba"},
+		{"type": "swooper", "tx": 232, "ty": 16, "variant": ""}
+	],
+	"midpoint": [140, 30],
+	"goal_post": [250, 28],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Vertical skyway pressure: stacked one-way bridge tiers where Lakitu clouds steal safe footing — teams must climb fast, deny Lakitu shots, and never trust the platform under them twice.",
+		"beat_sheet": [
+			"Beat 1 — Stacked bridge intro: two low plank bridges overlap over a bottomless sky; players learn that one-ways are transient real estate as a Lakitu drifts in overhead.",
+			"Beat 2 — The cloud steal: Lakitu hovers mid-route dropping Spiny-ish pressure; standing under it forces a dodge-roll while Paratroopas dive the gaps, teaching simultaneous vertical denial.",
+			"Beat 3 — The ON/OFF spire: a flickering dotted spire is the only climb past a wide gap; teams time ascent while a swooper flushes them off the top tier — high risk, Dragon Coin #2 rides its shadow.",
+			"Beat 4 — Lakitu nest sprint: three Lakitu cluster above the final bridge run; sprinting the stack before retargeted shots land beats camping every time, ending at the fortress approach banner."
+		],
+		"signature_set_piece": "The tier flip: baiting a Lakitu shot onto the tier below, then drop-through-jumping the collapsing plank to bank an aerial kick stomp off its rebound — turning the cloud's own pressure into vertical gain.",
+		"callback": "Stacked one-ways become the Sky Fortress's approach towers in M63, and Lakitu harassment returns guarding the Ludwig skyway."
+	}
+}

@@ -1,0 +1,89 @@
+{
+	"id": "w4_2_cheese_bridge",
+	"display_name": "Cheese Bridge",
+	"world": 4,
+	"biome": "sky",
+	"size_tiles": [270, 34],
+	"spawns": {"default": [6, 28]},
+	"solids": [
+		[0, 29, 26, 5],
+		[48, 30, 14, 4],
+		[110, 29, 12, 5],
+		[170, 30, 16, 4],
+		[236, 29, 34, 5]
+	],
+	"slopes": [
+		[26, 48, 29, 30, 34],
+		[62, 110, 30, 29, 34],
+		[122, 170, 29, 30, 34],
+		[186, 236, 30, 29, 34]
+	],
+	"one_ways": [
+		[30, 24, 8],
+		[56, 22, 6],
+		[78, 20, 10],
+		[102, 23, 6],
+		[126, 19, 8],
+		[148, 22, 10],
+		[176, 18, 8],
+		[198, 21, 8],
+		[220, 24, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 16, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 58, "ty": 18, "meta": {}},
+		{"type": "on_off", "tx": 92, "ty": 24, "meta": {}},
+		{"type": "dotted", "tx": 94, "ty": 26, "meta": {}},
+		{"type": "brick", "tx": 130, "ty": 15, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 180, "ty": 14, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 246, "ty": 25, "meta": {}},
+		{"type": "on_off", "tx": 258, "ty": 27, "meta": {}}
+	],
+	"coins": [
+		[31, 23], [32, 23],
+		[59, 17], [60, 17],
+		[103, 22], [104, 22],
+		[149, 21], [150, 21], [151, 21],
+		[199, 20], [200, 20],
+		[255, 26]
+	],
+	"dragon_coins": [
+		[132, 14],
+		[79, 16],
+		[177, 13],
+		[221, 20],
+		[96, 22]
+	],
+	"enemies": [
+		{"type": "bullet_bill", "tx": 34, "ty": 26, "variant": ""},
+		{"type": "koopa", "tx": 60, "ty": 28, "variant": "green"},
+		{"type": "bullet_bill", "tx": 88, "ty": 17, "variant": ""},
+		{"type": "swooper", "tx": 118, "ty": 14, "variant": ""},
+		{"type": "bullet_bill", "tx": 152, "ty": 20, "variant": ""},
+		{"type": "koopa", "tx": 186, "ty": 28, "variant": "paratroopa"},
+		{"type": "bullet_bill", "tx": 214, "ty": 18, "variant": ""},
+		{"type": "chargin_chuck", "tx": 244, "ty": 26, "variant": ""}
+	],
+	"midpoint": [112, 26],
+	"goal_post": [264, 26],
+	"secret_exit": {
+		"key_tx": 258,
+		"key_ty": 24,
+		"keyhole_tx": 262,
+		"keyhole_ty": 29,
+		"target_area": "w4_5_soda_lake"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Sky-island athletic precision under fire: hopping short floating platforms through Bullet Bill lanes, plus a key-and-keyhole secret route hidden behind the goal ridge.",
+		"beat_sheet": [
+			"Beat 1 — Island hop warm-up: three low sky-islands span the first chasm; players dial in short-hop control while a single Bill sails lazily beneath the gaps.",
+			"Beat 2 — The Bill gauntlet: staggered Bullet Bills criss-cross the mid-route cloud steps; teams thread sprint-jumps between shots, with the midpoint gate sheltering behind an ON/OFF bridge.",
+			"Beat 3 — Chuck's ledge duel: a Chargin' Chuck guards the far ridge throwing shells at island edges; players clear him or bait shells into the Bills to open the path.",
+			"Beat 4 — The sunken key secret: past the goal banner, a key glints on a flickering dotted bridge over the void; carrying it to the hidden keyhole behind the goal plateau drops the team into Soda Lake."
+		],
+		"signature_set_piece": "The behind-the-banner plunge: grabbing the secret key that only appears after touching the goal post chain, then diving the keyhole off the cliff's back edge — the team's first taste of bonus-route hunting.",
+		"callback": "Bill-lane threading returns in the Skyway Gauntlet, and the keyhole hunt foreshadows Ludwig Castle's hidden exit to World 5."
+	}
+}

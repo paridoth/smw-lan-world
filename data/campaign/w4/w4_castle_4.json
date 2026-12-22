@@ -1,0 +1,60 @@
+{
+	"id": "w4_castle_4",
+	"display_name": "Ludwig Castle",
+	"world": 4,
+	"biome": "castle",
+	"size_tiles": [112, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 32, 24, 4],
+		[32, 32, 18, 4],
+		[56, 30, 14, 6],
+		[76, 32, 36, 4],
+		[64, 26, 8, 2],
+		[84, 28, 12, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[26, 29, 4],
+		[50, 27, 4],
+		[72, 25, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 13, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 52, "ty": 29, "meta": {}},
+		{"type": "dotted", "tx": 54, "ty": 30, "meta": {}},
+		{"type": "brick", "tx": 88, "ty": 26, "meta": {}}
+	],
+	"coins": [
+		[12, 27], [14, 27],
+		[53, 28], [55, 29],
+		[89, 25]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 10, "ty": 16, "variant": "thwomp"},
+		{"type": "castle", "tx": 20, "ty": 31, "variant": "dry_bones"},
+		{"type": "castle", "tx": 36, "ty": 31, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 48, "ty": 17, "variant": "thwomp"},
+		{"type": "castle", "tx": 62, "ty": 29, "variant": "dry_bones"},
+		{"type": "castle", "tx": 80, "ty": 31, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 96, "ty": 18, "variant": "thwomp"}
+	],
+	"midpoint": [54, 29],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "koopaling_b", "tx": 88, "ty": 26, "archetype": "fire_spinner"},
+	"intent_brief": {
+		"mechanic_to_teach": "Boss-approach endurance: lava-lit castle hazards, firebar-swept halls, and Ludwig's fire_spinner duel where he orbits the throne spinning sheets of flame that players must reflect with shells.",
+		"beat_sheet": [
+			"Beat 1 — Lava-light overture: glowing moat corridors with Thwomp ceiling slams teach the castle's slam-and-wait cadence before anything chases.",
+			"Beat 2 — Firebar hall: rotating firebars gate three doorframes in sequence; players time runs on the bar's upswing while Dry Bones shuffle the approach ledge.",
+			"Beat 3 — Bony gauntlet stairs: stair-climb ledges stacked with Bony Beetles and one hidden ON/OFF trick step over the moat; momentum beats caution as the throne door looms.",
+			"Beat 4 — Ludwig's fire wheel: Ludwig circles the throne on a flame-spin arc, banking fire off the walls; teams kick shells to break his spin windows and land the final stomp."
+		],
+		"signature_set_piece": "The shell-back mirror: timing a jump-kick as Ludwig's spin-wave reaches peak so the reflected flame grazes him into a stunned slide — the team's first true Koopaling takedown mechanics test.",
+		"callback": "Ludwig's fire-spinner orbit seeds the World 5 airship chase, where flame arcs become moving-platform hazards."
+	}
+}

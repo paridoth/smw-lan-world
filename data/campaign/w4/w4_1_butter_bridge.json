@@ -1,0 +1,87 @@
+{
+	"id": "w4_1_butter_bridge",
+	"display_name": "Butter Bridge 1",
+	"world": 4,
+	"biome": "sky",
+	"size_tiles": [260, 34],
+	"spawns": {"default": [6, 27]},
+	"solids": [
+		[0, 28, 30, 6],
+		[52, 29, 18, 5],
+		[96, 28, 16, 6],
+		[140, 29, 20, 5],
+		[186, 28, 18, 6],
+		[228, 30, 32, 4]
+	],
+	"slopes": [
+		[30, 52, 28, 29, 34],
+		[70, 96, 29, 28, 34],
+		[112, 140, 28, 29, 34],
+		[160, 186, 29, 28, 34],
+		[204, 228, 28, 30, 34]
+	],
+	"one_ways": [
+		[22, 22, 10],
+		[44, 20, 8],
+		[64, 19, 10],
+		[88, 21, 8],
+		[108, 17, 8],
+		[130, 20, 12],
+		[156, 18, 8],
+		[178, 21, 10],
+		[200, 19, 8],
+		[222, 23, 10],
+		[242, 26, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 14, "ty": 24, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 46, "ty": 16, "meta": {}},
+		{"type": "dotted", "tx": 70, "ty": 22, "meta": {}},
+		{"type": "on_off", "tx": 72, "ty": 20, "meta": {}},
+		{"type": "question", "tx": 112, "ty": 13, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 160, "ty": 14, "meta": {"reward_type": "coin"}},
+		{"type": "dotted", "tx": 208, "ty": 24, "meta": {}},
+		{"type": "brick", "tx": 248, "ty": 28, "meta": {}}
+	],
+	"coins": [
+		[24, 21], [25, 21], [26, 21],
+		[45, 15], [47, 15],
+		[89, 20], [90, 20],
+		[131, 19], [132, 19], [133, 19],
+		[179, 20], [180, 20],
+		[243, 25], [244, 25]
+	],
+	"dragon_coins": [
+		[112, 13],
+		[65, 15],
+		[158, 15],
+		[201, 15],
+		[47, 21]
+	],
+	"enemies": [
+		{"type": "koopa", "tx": 18, "ty": 26, "variant": "green"},
+		{"type": "koopa", "tx": 50, "ty": 16, "variant": "paratroopa"},
+		{"type": "koopa", "tx": 92, "ty": 26, "variant": "paratroopa"},
+		{"type": "swooper", "tx": 120, "ty": 12, "variant": ""},
+		{"type": "koopa", "tx": 150, "ty": 17, "variant": "paratroopa"},
+		{"type": "galoomba", "tx": 192, "ty": 26, "variant": ""},
+		{"type": "koopa", "tx": 214, "ty": 16, "variant": "paratroopa"},
+		{"type": "swooper", "tx": 238, "ty": 20, "variant": ""}
+	],
+	"midpoint": [98, 25],
+	"goal_post": [252, 27],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "High-altitude aerial traversal: bouncing up layered cloud one-ways through a Paratroopa patrol lattice while holding sprint-momentum over long open-sky gaps.",
+		"beat_sheet": [
+			"Beat 1 — Cloud ladder opener: staggered cloud one-ways rise above a grassy causeway; players learn the jump-through rhythm while a green Koopa strolls safely below, showing altitude as a reward lane.",
+			"Beat 2 — Paratroopa lattice: winged Koopas hover between cloud tiers, diving at sprinters; teams learn to stall-drop beneath them and use their shells as moving platforms across a wide sky gap.",
+			"Beat 3 — The ON/OFF skiff: a dotted-block relay flickers over a bottomless chasm mid-route; the midpoint gate sits on a solid cloud island just past it, rewarding a clean flicker-timed chain.",
+			"Beat 4 — Swooper ambush plateau: ceiling swoopers burst from the last cloud bank before the goal butte; players clear or carry shells upward through the ambush to plant the goal banner."
+		],
+		"signature_set_piece": "The Paratroopa lift: kicking a stunned Paratroopa's shell under a diving winged Koopa and riding its ricochet up three cloud tiers to snag Dragon Coin #3 mid-bounce.",
+		"callback": "Cloud one-way layering becomes the grammar of the Skyway Gauntlet next, and shell-as-platform play returns in the Cheese Bridge island finale."
+	}
+}

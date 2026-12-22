@@ -1,0 +1,64 @@
+{
+	"id": "w4_sky_fortress",
+	"display_name": "Sky Fortress",
+	"world": 4,
+	"biome": "castle",
+	"size_tiles": [120, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 32, 26, 4],
+		[34, 32, 18, 4],
+		[60, 32, 16, 4],
+		[84, 32, 36, 4],
+		[74, 26, 10, 2],
+		[92, 24, 12, 2],
+		[40, 26, 10, 2],
+		[18, 18, 8, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[28, 29, 4],
+		[54, 28, 4],
+		[78, 22, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 14, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 15, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 30, "ty": 30, "meta": {}},
+		{"type": "dotted", "tx": 32, "ty": 31, "meta": {}},
+		{"type": "brick", "tx": 66, "ty": 28, "meta": {}},
+		{"type": "on_off", "tx": 90, "ty": 30, "meta": {}}
+	],
+	"coins": [
+		[14, 27], [16, 27],
+		[31, 29],
+		[67, 27],
+		[95, 23]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 12, "ty": 16, "variant": "thwomp"},
+		{"type": "castle", "tx": 24, "ty": 31, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 38, "ty": 25, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 50, "ty": 17, "variant": "thwomp"},
+		{"type": "castle", "tx": 64, "ty": 31, "variant": "dry_bones"},
+		{"type": "castle", "tx": 80, "ty": 25, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 96, "ty": 23, "variant": "thwomp"}
+	],
+	"midpoint": [62, 31],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "reznor", "tx": 86, "ty": 22, "archetype": "wheel"},
+	"intent_brief": {
+		"mechanic_to_teach": "Elevated fortress traversal: cloud-anchored castle ledges stacked over a wind void, Thwomp slam corridors, and the four-dragon Reznor wheel fight above the sky.",
+		"beat_sheet": [
+			"Beat 1 — Wind-void gateway: the fortress floats on chained ledges; short hops between stone islands teach that the void below is instant loss, no bottom to catch falls.",
+			"Beat 2 — Slam corridor stacks: Thwomps bolted to overhang ledges slam in sequence; players sprint beneath each before it resets, with Bony Beetles rolling the ledge lips.",
+			"Beat 3 — The ON/OFF sky bridge: a flickering plank span crosses the fortress's widest void while a Thwomp hovers mid-span; the midpoint gate sits just past it in the turret hall.",
+			"Beat 4 — Reznor's windmill deck: the throne deck opens into four torch lanes above the clouds where the Reznors wheel their flame arcs; teams orbit and strike between rotations."
+		],
+		"signature_set_piece": "The slam-window sprint: counting two Thwomp slams as a rhythm, then burning the ON/OFF bridge window on the off-beat so the team crosses the void before the sky-bridge flickers out.",
+		"callback": "Chained floating ledges return in Ludwig Castle's approach, and the Reznor wheel fight echoes in World 5's tower defense."
+	}
+}

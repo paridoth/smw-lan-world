@@ -196,12 +196,72 @@ const WORLD_3_STAGES: Array[Dictionary] = [
 	},
 ]
 
+const WORLD_4_STAGES: Array[Dictionary] = [
+	{
+		"stage_id": "w4_1_butter_bridge",
+		"display_name": "Butter Bridge 1",
+		"biome": "sky",
+		"file": "res://data/campaign/w4/w4_1_butter_bridge.json",
+		"overworld_node": "ow_w4_1",
+		"edges": ["ow_w4_2"],
+	},
+	{
+		"stage_id": "w4_2_cheese_bridge",
+		"display_name": "Cheese Bridge",
+		"biome": "sky",
+		"file": "res://data/campaign/w4/w4_2_cheese_bridge.json",
+		"overworld_node": "ow_w4_2",
+		"edges": ["ow_w4_3", "ow_w4_5"],
+	},
+	{
+		"stage_id": "w4_3_cookie_mountain",
+		"display_name": "Cookie Mountain",
+		"biome": "plains",
+		"file": "res://data/campaign/w4/w4_3_cookie_mountain.json",
+		"overworld_node": "ow_w4_3",
+		"edges": ["ow_w4_4"],
+	},
+	{
+		"stage_id": "w4_4_butter_bridge_2",
+		"display_name": "Skyway Gauntlet",
+		"biome": "sky",
+		"file": "res://data/campaign/w4/w4_4_butter_bridge_2.json",
+		"overworld_node": "ow_w4_4",
+		"edges": ["ow_w4_fortress"],
+	},
+	{
+		"stage_id": "w4_5_soda_lake",
+		"display_name": "Soda Lake",
+		"biome": "water",
+		"file": "res://data/campaign/w4/w4_5_soda_lake.json",
+		"overworld_node": "ow_w4_5",
+		"edges": ["ow_w4_fortress"],
+	},
+	{
+		"stage_id": "w4_sky_fortress",
+		"display_name": "Sky Fortress",
+		"biome": "castle",
+		"file": "res://data/campaign/w4/w4_sky_fortress.json",
+		"overworld_node": "ow_w4_fortress",
+		"edges": ["ow_w4_castle"],
+	},
+	{
+		"stage_id": "w4_castle_4",
+		"display_name": "Ludwig Castle",
+		"biome": "castle",
+		"file": "res://data/campaign/w4/w4_castle_4.json",
+		"overworld_node": "ow_w4_castle",
+		"edges": ["ow_w5_1"],
+	},
+]
+
 ## Registry keyed by world number. M61-M68 append new worlds here without
 ## touching the accessor API below.
 const WORLD_REGISTRY: Dictionary = {
 	1: WORLD_1_STAGES,
 	2: WORLD_2_STAGES,
 	3: WORLD_3_STAGES,
+	4: WORLD_4_STAGES,
 }
 
 ## Returns deep-copied manifest records for `world_num` in play order.

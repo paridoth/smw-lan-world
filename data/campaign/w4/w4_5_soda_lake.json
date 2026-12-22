@@ -1,0 +1,76 @@
+{
+	"id": "w4_5_soda_lake",
+	"display_name": "Soda Lake",
+	"world": 4,
+	"biome": "water",
+	"size_tiles": [240, 36],
+	"spawns": {"default": [6, 30]},
+	"solids": [
+		[0, 31, 30, 5],
+		[56, 32, 20, 4],
+		[104, 31, 18, 5],
+		[150, 32, 16, 4],
+		[196, 31, 44, 5]
+	],
+	"slopes": [
+		[30, 56, 31, 32, 36],
+		[76, 104, 32, 31, 36],
+		[122, 150, 31, 32, 36],
+		[166, 196, 32, 31, 36]
+	],
+	"one_ways": [
+		[40, 24, 8],
+		[88, 22, 8],
+		[132, 25, 8],
+		[178, 21, 8],
+		[214, 26, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 16, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 90, "ty": 18, "meta": {}},
+		{"type": "on_off", "tx": 140, "ty": 27, "meta": {}},
+		{"type": "dotted", "tx": 142, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 186, "ty": 20, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 224, "ty": 27, "meta": {}}
+	],
+	"coins": [
+		[41, 23], [42, 23],
+		[91, 17], [92, 17],
+		[141, 26], [143, 27],
+		[187, 19],
+		[225, 26]
+	],
+	"dragon_coins": [
+		[190, 16],
+		[120, 20],
+		[72, 26],
+		[34, 18],
+		[206, 24]
+	],
+	"enemies": [
+		{"type": "water", "tx": 36, "ty": 27, "variant": "cheep"},
+		{"type": "water", "tx": 44, "ty": 20, "variant": "torpedo_ted"},
+		{"type": "water", "tx": 66, "ty": 28, "variant": "cheep"},
+		{"type": "water", "tx": 98, "ty": 19, "variant": "torpedo_ted"},
+		{"type": "water", "tx": 128, "ty": 27, "variant": "blooper"},
+		{"type": "water", "tx": 158, "ty": 24, "variant": "cheep"},
+		{"type": "water", "tx": 170, "ty": 18, "variant": "torpedo_ted"},
+		{"type": "water", "tx": 210, "ty": 26, "variant": "cheep"}
+	],
+	"midpoint": [108, 30],
+	"goal_post": [232, 29],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Full-swim current control: holding a swim rhythm through soda-fizz currents while torpedo fish lane-check and Cheep-Cheep shoals stampede the open water columns.",
+		"beat_sheet": [
+			"Beat 1 — Fizzy shallows warm-up: shallow first waters teach the double-tap swim stroke while lone red Cheeps bounce harmlessly through reeds.",
+			"Beat 2 — Torpedo lane crossfire: dark Torpedo Teds rocket horizontal lanes across three gaps; players time swims on the vertical ladders between torpedo passes.",
+			"Beat 3 — The shoal stampede: two Cheep-Cheep columns surge through a blooper-crowded trench; teams draft behind the shoal's lead fish, using their bodies as breakwaters.",
+			"Beat 4 — Sparkling summit: the goal rises in the final fizzing column guarded by a torpedo nest; players surface-tap the last current to bank the banner and Dragon Coin #5."
+		],
+		"signature_set_piece": "The shoal draft: lining up inside a stampeding Cheep-Cheep column so the torpedo lane bounces off the lead fish, then slipping past the trench wall while everyone is chasing tails.",
+		"callback": "Torpedo Teds return as fixed hazard turrets in the Sky Fortress moat, and the shoal-draft trick reappears on the World 5 coast."
+	}
+}
