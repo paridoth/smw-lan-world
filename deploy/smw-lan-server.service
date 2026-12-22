@@ -1,0 +1,24 @@
+[Unit]
+Description=SMW LAN World — Always-On Dedicated Server (headless)
+Documentation=file:///home/josh/projects/smw-lan-world/AGENTS.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/josh/projects/smw-lan-world
+ExecStart=/home/josh/.local/bin/godot --headless --path /home/josh/projects/smw-lan-world -- --server
+Restart=on-failure
+RestartSec=3
+Environment=GODOT_HEADLESS=1
+
+# Dashboard-friendly logging: stdout/stderr go to the journal (journalctl --user -u smw-lan-server.service)
+StandardOutput=journal
+StandardError=journal
+
+# Optional liveness hook — external dashboards can instead watch user://server_status.json
+# written by scripts/server/dedicated_admin_cli.gd.
+#ExecStartPost=/bin/sh -c 'sleep 5 && touch %h/.config/systemd/user/smw-lan-server.alive'
+
+[Install]
+WantedBy=default.target

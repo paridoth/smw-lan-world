@@ -114,7 +114,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M88 — Physics Reachability & Intentionality Validator + Curation Loop
 - [x] M89 — Live AI Frontier ("Endless Star Road" Streaming Generated Areas)
 - [x] M90 — Collaborative LAN Level Editor, Custom Packs & Mod Loader
-- [ ] M91 — Always-On Dedicated Server Admin CLI & Dashboard
+- [x] M91 — Always-On Dedicated Server Admin CLI & Dashboard
 
 ## Phase 12: Hardening, Performance & Release Packaging
 - [ ] M92 — 16-Player Headless Bot Stress Test & Delta Compression
