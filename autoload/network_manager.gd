@@ -1,9 +1,12 @@
 extends Node
 
-## ENet Network Manager & Party Rules (M02)
-## Host-authoritative lobby/area/coin state + configurable party rules.
+## ENet Network Manager & Party Rules (M02/M03)
+## Host-authoritative lobby/area/coin state + configurable party rules +
+## UDP LAN auto-discovery (--server dedicated flag support).
 
 const DEFAULT_PORT: int = 42420
+const DISCOVERY_PORT: int = 42421
+const BROADCAST_INTERVAL: float = 1.0
 const MAX_PLAYERS: int = 16
 const STARTING_AREA: String = "hub_meadow"
 
@@ -35,6 +38,8 @@ signal player_coins_changed(peer_id: int, coins: int)
 signal connection_succeeded()
 signal connection_failed()
 signal server_disconnected()
+signal server_discovered(server_info: Dictionary) # {address, port, room_name, player_count, max_players, dedicated, last_seen_ms}
+signal discovered_servers_changed(servers: Dictionary)
 
 var players: Dictionary = {} # peer_id (int) -> {name: String, color: Color, area_id: String, coins: int, power_state: String}
 var party_rules: Dictionary = {
@@ -52,6 +57,14 @@ var local_player_name: String = "Player"
 var room_name: String = "SMW LAN Party"
 var is_dedicated_server: bool = false
 var is_hosting: bool = false
+
+# --- LAN discovery state (M03) ---
+var discovered_servers: Dictionary = {}
+var _udp_broadcaster: PacketPeerUDP = null
+var _udp_listener: PacketPeerUDP = null
+var _broadcast_timer: float = 0.0
+var _host_port: int = DEFAULT_PORT
+var _broadcast_discovery_port: int = DISCOVERY_PORT
 
 # ------------------------------------------------------------------ helpers
 
@@ -82,6 +95,7 @@ func host_game(player_name: String, port: int = DEFAULT_PORT, p_room_name: Strin
 		return err
 	multiplayer.multiplayer_peer = peer
 	is_hosting = true
+	_host_port = port
 
 	_connect_signal(multiplayer.peer_connected, _on_peer_connected)
 	_connect_signal(multiplayer.peer_disconnected, _on_peer_disconnected)
@@ -107,7 +121,33 @@ func join_game(address: String, player_name: String, port: int = DEFAULT_PORT) -
 	_connect_signal(multiplayer.server_disconnected, _on_server_disconnected)
 	return OK
 
+func _process(delta: float) -> void:
+	if _udp_broadcaster != null and is_hosting:
+		_broadcast_timer += delta
+		if _broadcast_timer >= BROADCAST_INTERVAL:
+			_broadcast_timer = 0.0
+			_send_discovery_packet()
+	if _udp_listener != null:
+		while _udp_listener.get_available_packet_count() > 0:
+			var bytes: PackedByteArray = _udp_listener.get_packet()
+			var parsed: Variant = JSON.parse_string(bytes.get_string_from_utf8())
+			if typeof(parsed) != TYPE_DICTIONARY:
+				continue
+			var info: Dictionary = parsed
+			if str(info.get("magic", "")) != "SMW_LAN_V1":
+				continue
+			var addr: String = _udp_listener.get_packet_ip()
+			var src_port: int = _udp_listener.get_packet_port()
+			var key: String = "%s:%d" % [addr, src_port]
+			info["address"] = addr
+			info["last_seen_ms"] = Time.get_ticks_msec()
+			discovered_servers[key] = info
+			server_discovered.emit(info)
+			discovered_servers_changed.emit(discovered_servers)
+
 func disconnect_game() -> void:
+	stop_lan_broadcast()
+	stop_lan_discovery()
 	if multiplayer.multiplayer_peer != null:
 		multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = null
@@ -130,8 +170,14 @@ func _register_player_local(peer_id: int, player_name: String) -> void:
 func _on_peer_connected(_id: int) -> void:
 	pass
 
+func _exit_tree() -> void:
+	stop_lan_broadcast()
+	stop_lan_discovery()
+
 func _on_peer_disconnected(id: int) -> void:
-	if players.has(id):
+	if _has_peer() and multiplayer.is_server():
+		_rpc_player_left.rpc(id)
+	elif players.has(id):
 		players.erase(id)
 		player_unregistered.emit(id)
 		player_list_changed.emit()
@@ -167,7 +213,8 @@ func set_party_rule(key: String, value: bool) -> void:
 	party_rules[key] = value
 	if _has_peer() and multiplayer.is_server():
 		_rpc_sync_party_rules.rpc(party_rules.duplicate(true))
-	party_rules_changed.emit(party_rules)
+	elif not _has_peer():
+		party_rules_changed.emit(party_rules)
 
 func set_party_rules(new_rules: Dictionary) -> void:
 	for key in new_rules:
@@ -175,7 +222,8 @@ func set_party_rules(new_rules: Dictionary) -> void:
 			party_rules[key] = new_rules[key]
 	if _has_peer() and multiplayer.is_server():
 		_rpc_sync_party_rules.rpc(party_rules.duplicate(true))
-	party_rules_changed.emit(party_rules)
+	elif not _has_peer():
+		party_rules_changed.emit(party_rules)
 
 @rpc("authority", "call_local", "reliable")
 func _rpc_sync_party_rules(rules: Dictionary) -> void:
@@ -244,6 +292,8 @@ func _rpc_register_player(player_name: String) -> void:
 	if sender_id == 0 or players.has(sender_id):
 		return
 	_register_player_local(sender_id, player_name)
+	_rpc_sync_full_state.rpc(players.duplicate(true))
+	_rpc_sync_party_rules.rpc_id(sender_id, party_rules.duplicate(true))
 
 func add_coin_for_player(peer_id: int, amount: int = 1) -> void:
 	if not players.has(peer_id):
@@ -252,7 +302,8 @@ func add_coin_for_player(peer_id: int, amount: int = 1) -> void:
 	info["coins"] = int(info["coins"]) + amount
 	if _has_peer() and multiplayer.is_server():
 		_rpc_sync_coins.rpc(peer_id, int(info["coins"]))
-	player_coins_changed.emit(peer_id, int(info["coins"]))
+	elif not _has_peer():
+		player_coins_changed.emit(peer_id, int(info["coins"]))
 
 @rpc("authority", "call_local", "reliable")
 func _rpc_sync_coins(peer_id: int, coins: int) -> void:
@@ -279,3 +330,70 @@ func _rpc_player_left(peer_id: int) -> void:
 		players.erase(peer_id)
 		player_unregistered.emit(peer_id)
 		player_list_changed.emit()
+
+# ------------------------------------------------------------------ UDP LAN discovery (M03)
+
+func start_lan_broadcast(port: int = DEFAULT_PORT, discovery_port: int = DISCOVERY_PORT) -> void:
+	_host_port = port
+	_broadcast_discovery_port = discovery_port
+	_broadcast_timer = 0.0
+	if _udp_broadcaster == null:
+		_udp_broadcaster = PacketPeerUDP.new()
+		_udp_broadcaster.set_broadcast_enabled(true)
+	_send_discovery_packet()
+
+func stop_lan_broadcast() -> void:
+	if _udp_broadcaster != null:
+		_udp_broadcaster.close()
+		_udp_broadcaster = null
+
+func start_lan_discovery(discovery_port: int = DISCOVERY_PORT) -> Error:
+	stop_lan_discovery()
+	var listener := PacketPeerUDP.new()
+	var err: Error = listener.bind(discovery_port)
+	if err != OK:
+		listener.close()
+		return err
+	_udp_listener = listener
+	return OK
+
+func stop_lan_discovery() -> void:
+	if _udp_listener != null:
+		_udp_listener.close()
+		_udp_listener = null
+
+func parse_cli_server_args(args: PackedStringArray) -> Dictionary:
+	var result: Dictionary = {"is_server": false, "port": DEFAULT_PORT, "room_name": room_name}
+	for i in range(args.size()):
+		var arg: String = args[i]
+		if arg == "--server":
+			result["is_server"] = true
+		elif arg.begins_with("--port="):
+			var port_text: String = arg.trim_prefix("--port=")
+			if port_text.is_valid_int():
+				result["port"] = maxi(1, int(port_text))
+		elif arg == "--port" and i + 1 < args.size():
+			if args[i + 1].is_valid_int():
+				result["port"] = maxi(1, int(args[i + 1]))
+		elif arg.begins_with("--room="):
+			var name_part: String = arg.trim_prefix("--room=")
+			if not name_part.is_empty():
+				result["room_name"] = name_part
+	return result
+
+func _send_discovery_packet() -> void:
+	if _udp_broadcaster == null:
+		return
+	var payload: Dictionary = {
+		"magic": "SMW_LAN_V1",
+		"room_name": room_name,
+		"port": _host_port,
+		"player_count": players.size(),
+		"max_players": MAX_PLAYERS,
+		"dedicated": is_dedicated_server
+	}
+	var data: PackedByteArray = JSON.stringify(payload).to_utf8_buffer()
+	_udp_broadcaster.set_dest_address("255.255.255.255", _broadcast_discovery_port)
+	_udp_broadcaster.put_packet(data)
+	_udp_broadcaster.set_dest_address("127.0.0.1", _broadcast_discovery_port)
+	_udp_broadcaster.put_packet(data)
