@@ -124,6 +124,11 @@ const DAMAGE_INVULN: float = 1.6
 var power_state: String = POWER_SMALL
 signal power_state_changed(peer_id: int, old_state: String, new_state: String)
 
+# --- M20: reserve item box (classic SMW held-item inventory) ---
+var reserve_item: String = ""  # '', 'mushroom', 'fire_flower', 'cape_feather'
+signal reserve_item_changed(peer_id: int, item_id: String)
+signal reserve_item_dropped(peer_id: int, item_id: String, drop_pos: Vector2)
+
 # --- Internal timers / visual handles ---
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -179,6 +184,9 @@ func _physics_process(delta: float) -> void:
 		"down": Input.is_action_pressed("move_down"),
 		"interact_pressed": Input.is_action_just_pressed("interact")
 	}
+	# M20: manual reserve-item drop (classic SMW use-item key).
+	if Input.is_action_just_pressed("reserve_drop"):
+		drop_reserve_item()
 	simulate_step(delta, input)
 
 # ------------------------------------------------------------------ public API
@@ -646,6 +654,55 @@ func apply_party_rules(rules: Dictionary) -> void:
 ## Switches the active power-up form ('small' | 'super' | 'fire' | 'cape'),
 ## rescaling the hitbox, updating visuals, and notifying peers. Invalid states
 ## are ignored.
+# ------------------------------------------------------------------ M20 reserve item box
+
+## Classic SMW power-up pickup priority. Returns 'equipped', 'reserved',
+## 'bonus_points' (already Super+ with a full box), or 'unknown'.
+func collect_powerup(item_id: String) -> String:
+	match item_id:
+		"mushroom":
+			if power_state == POWER_SMALL:
+				set_power_state(POWER_SUPER)
+				return "equipped"
+			elif reserve_item == "":
+				set_reserve_item("mushroom")
+				return "reserved"
+			else:
+				return "bonus_points"  # already Super+ AND Reserve Box full
+		"fire_flower", "cape_feather":
+			var target_state: String = POWER_FIRE if item_id == "fire_flower" else POWER_CAPE
+			if power_state == target_state:
+				set_reserve_item(item_id)
+				return "reserved"
+			# Classic SMW downgrade bookkeeping when upgrading mid-form.
+			if power_state == POWER_FIRE:
+				set_reserve_item("fire_flower")
+			elif power_state == POWER_CAPE:
+				set_reserve_item("cape_feather")
+			elif power_state == POWER_SUPER and reserve_item == "":
+				set_reserve_item("mushroom")  # Super -> Fire/Cape banks a mushroom
+			set_power_state(target_state)
+			return "equipped"
+		_:
+			pass
+	return "unknown"
+
+## Stores the held reserve item and notifies peers.
+func set_reserve_item(item_id: String) -> void:
+	reserve_item = item_id
+	reserve_item_changed.emit(peer_id, item_id)
+
+## Drops the reserve item overhead (96px above the feet). Returns the dropped
+## item id, or '' when the box is empty or this player is dead.
+func drop_reserve_item() -> String:
+	if reserve_item == "" or is_dead:
+		return ""
+	var dropped: String = reserve_item
+	set_reserve_item("")
+	var drop_pos := global_position + Vector2(0.0, -96.0)
+	reserve_item_dropped.emit(peer_id, dropped, drop_pos)
+	return dropped
+
 func set_power_state(new_state: String) -> void:
 	if new_state != POWER_SMALL and new_state != POWER_SUPER \
 			and new_state != POWER_FIRE and new_state != POWER_CAPE:
@@ -678,10 +735,14 @@ func take_damage() -> String:
 	if power_state == POWER_FIRE or power_state == POWER_CAPE:
 		set_power_state(POWER_SUPER)
 		invuln_timer = DAMAGE_INVULN
+		if reserve_item != "":
+			drop_reserve_item()  # M20: classic SMW loses the reserve on downgrade
 		return "downgraded"
 	if power_state == POWER_SUPER:
 		set_power_state(POWER_SMALL)
 		invuln_timer = DAMAGE_INVULN
+		if reserve_item != "":
+			drop_reserve_item()  # M20: classic SMW loses the reserve on downgrade
 		return "downgraded"
 	trigger_defeat()
 	return "defeated"
@@ -922,7 +983,8 @@ func _ensure_input_actions() -> void:
 		"jump": [KEY_SPACE, KEY_Z, KEY_K],
 		"spin_jump": [KEY_E, KEY_X, KEY_L],
 		"run": [KEY_SHIFT, KEY_J],
-		"interact": [KEY_F, KEY_E]
+		"interact": [KEY_F, KEY_E],
+		"reserve_drop": [KEY_C]
 	}
 	for action_name in bindings:
 		if InputMap.has_action(str(action_name)):

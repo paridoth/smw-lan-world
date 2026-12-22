@@ -10,6 +10,9 @@ var _coins_label: Label
 var _p_meter_bar: ProgressBar
 var _roster_box: VBoxContainer
 var _hint_label: Label
+# M20: classic SMW Reserve Item Box (top-center).
+var _reserve_panel: ColorRect
+var _reserve_label: Label
 
 # ------------------------------------------------------------------ lifecycle
 
@@ -55,12 +58,27 @@ func _build_ui() -> void:
 	root.add_child(_roster_box)
 
 	# Bottom-left control hints.
+	# Top-center Reserve Item Box (classic SMW held-item readout).
+	_reserve_panel = ColorRect.new()
+	_reserve_panel.name = "ReserveBox"
+	_reserve_panel.color = Color(0.12, 0.10, 0.08, 0.85)
+	_reserve_panel.position = Vector2(300.0, 4.0)
+	_reserve_panel.size = Vector2(40.0, 18.0)
+	root.add_child(_reserve_panel)
+
+	_reserve_label = Label.new()
+	_reserve_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_reserve_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_reserve_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_reserve_label.text = "---"
+	_reserve_panel.add_child(_reserve_label)
+
 	_hint_label = Label.new()
 	_hint_label.position = Vector2(8.0, 344.0)
-	_hint_label.text = "A/D move · Space jump · Shift run · E spin · F/Down interact"
+	_hint_label.text = "A/D move · Space jump · Shift run · E spin · F/Down interact · C drop"
 	root.add_child(_hint_label)
 
-	for label in [_area_label, _coins_label, _hint_label]:
+	for label in [_area_label, _coins_label, _hint_label, _reserve_label]:
 		label.add_theme_font_size_override("font_size", 8)
 	_roster_box.add_theme_font_size_override("font_size", 8)
 
@@ -74,6 +92,21 @@ func update_local_stats(area_name: String, coins: int, p_meter: float) -> void:
 		_coins_label.text = "Coins: %d" % coins
 	if _p_meter_bar != null:
 		_p_meter_bar.value = clampf(p_meter, 0.0, 100.0)
+
+## M20: refreshes the top-center Reserve Item Box label ('MUSH' | 'FIRE' |
+## 'CAPE' | '---').
+func update_reserve_box(item_id: String) -> void:
+	if _reserve_label == null:
+		return
+	match item_id:
+		"mushroom":
+			_reserve_label.text = "MUSH"
+		"fire_flower":
+			_reserve_label.text = "FIRE"
+		"cape_feather":
+			_reserve_label.text = "CAPE"
+		_:
+			_reserve_label.text = "---"
 
 ## Rebuilds the friend roster. `players` maps peer_id -> {name, color, area_id, ...}.
 func update_roster(players: Dictionary, local_peer_id: int, allow_warp: bool, area_registry: Node) -> void:

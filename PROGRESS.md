@@ -26,8 +26,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 
 ## Phase 3: Power-Ups, Reserve Box & Yoshi Mounts
 - [x] M19 — Power-Up State Machine & Hitbox Scaling
-- [~] M20 — Reserve Item Box & Drop Mechanic
-- [ ] M21 — Super Mushroom, Fire Flower & Starman
+- [x] M20 — Reserve Item Box & Drop Mechanic
+- [~] M21 — Super Mushroom, Fire Flower & Starman
 - [ ] M22 — Cape Feather (Spin Attack, Takeoff, Glide & Dive-Bomb)
 - [ ] M23 — Yoshi Mount Core (Ride, Tongue, Swallow & Flutter)
 - [ ] M24 — 4 Yoshi Shell Powers & Color Variants
