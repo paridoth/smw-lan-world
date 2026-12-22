@@ -11,6 +11,9 @@ const STUN_DURATION: float = 4.5
 var has_parachute: bool = false
 var is_flipped: bool = false
 var stun_timer: float = 0.0
+# Delta-accumulated oscillation phase (NOT wall-clock Time.get_ticks_msec):
+# keeps Paragoomba drift deterministic for headless tests and netplay.
+var _osc_phase: float = 0.0
 
 func _ready() -> void:
 	enemy_type = "paragoomba" if has_parachute else "galoomba"
@@ -54,7 +57,8 @@ func step_galoomba(delta: float) -> void:
 		return
 	if has_parachute:
 		velocity.y = PARACHUTE_FALL_SPEED
-		velocity.x = sin(Time.get_ticks_msec() * 0.004) * 30.0
+		_osc_phase += delta * 4.0 # 4 rad/s ~= original 0.004 rad/ms wall-clock rate
+		velocity.x = sin(_osc_phase) * 30.0
 		move_and_slide()
 		if is_on_floor():
 			has_parachute = false
