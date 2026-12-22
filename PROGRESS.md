@@ -45,8 +45,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M34 — `WorldState` JSON Save / Load & Backup System
 
 ## Phase 5: Classic SMW Enemy Bestiary
-- [~] M35 — `EnemyBase` Architecture & Combo Score Matrix
-- [ ] M36 — Galoombas, Paragoombas & Rex
+- [x] M35 — `EnemyBase` Architecture & Combo Score Matrix
+- [~] M36 — Galoombas, Paragoombas & Rex
 - [ ] M37 — Koopas, Beach Koopas & Paratroopas
 - [ ] M38 — Piranha Plants, Jumping Piranhas & Munchers
 - [ ] M39 — Spiny, Buzzy Beetle, Lakitu & Swooper
