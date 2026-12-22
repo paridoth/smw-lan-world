@@ -1,0 +1,330 @@
+extends CharacterBody2D
+class_name Player
+
+## M06 — Faithful SMW core player physics & area-clamped camera.
+## Node origin sits at the player's FEET (collision shape offset by half height),
+## which keeps warp spawns, ground snapping, and camera math in tile coordinates.
+
+# --- SMW Central documented physics constants (60Hz, 16x16 px scale) ---
+const WALK_MAX_SPEED: float = 75.0
+const RUN_MAX_SPEED: float = 135.0
+const PSPEED_MAX_SPEED: float = 180.0
+const ACCEL_GROUND: float = 337.5
+const ACCEL_AIR: float = 337.5
+const DECEL_GROUND: float = 225.0
+const SKID_DECEL: float = 1125.0
+const PMETER_CHARGE_RATE: float = 0.54   # ~1.85s to full P-Meter at run speed
+const PMETER_DECAY_RATE: float = 0.35
+const GRAVITY_HOLD: float = 675.0        # while holding jump & rising (velocity.y < 0)
+const GRAVITY_NORMAL: float = 1350.0     # falling or jump released early
+const MAX_FALL_SPEED: float = 270.0
+const JUMP_VEL_BASE: float = -270.0      # scales up to -315.0 with horizontal speed / P-Meter
+const JUMP_VEL_PSPEED: float = -315.0
+const SPIN_JUMP_VEL_BASE: float = -255.0
+const SPIN_JUMP_VEL_PSPEED: float = -290.0
+const COYOTE_TIME: float = 0.10
+const JUMP_BUFFER_TIME: float = 0.12
+
+# --- Player state (network-syncable in M07) ---
+var peer_id: int = 1
+var player_name: String = "Player"
+var player_color: Color = Color("#e73b2f")
+var current_area_id: String = "hub_meadow"
+var is_local_player: bool = true
+var facing: int = 1                     # 1 right, -1 left
+var p_meter: float = 0.0                # 0.0 .. 1.0
+var is_spinning: bool = false
+var is_skidding: bool = false
+var is_crouching: bool = false
+var anim_state: String = "idle"         # idle, walk, run, skid, jump, fall, spin, crouch
+
+# --- Internal timers / visual handles ---
+var _coyote_timer: float = 0.0
+var _jump_buffer_timer: float = 0.0
+var _visual_root: Node2D = null
+var _body_visual: ColorRect = null
+var _eye_visual: ColorRect = null
+var _nameplate: Label = null
+
+# ------------------------------------------------------------------ lifecycle
+
+func _ready() -> void:
+	_ensure_input_actions()
+
+	collision_layer = 4   # Layer 3 (bit 2^2): Player
+	collision_mask = 1 | 2  # World + OneWay
+
+	var shape := CollisionShape2D.new()
+	shape.name = "CollisionShape2D"
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(12.0, 22.0)
+	shape.shape = rect
+	shape.position = Vector2(0.0, -11.0)  # origin at the feet
+	add_child(shape)
+
+	_build_visuals()
+	_build_camera()
+	_refresh_visual_state(1.0 / 60.0)
+
+func _physics_process(delta: float) -> void:
+	if not is_local_player:
+		return
+	var input := {
+		"move_x": Input.get_axis("move_left", "move_right"),
+		"run": Input.is_action_pressed("run"),
+		"jump_pressed": Input.is_action_just_pressed("jump"),
+		"jump_held": Input.is_action_pressed("jump"),
+		"spin_pressed": Input.is_action_just_pressed("spin_jump"),
+		"down": Input.is_action_pressed("move_down"),
+		"interact_pressed": Input.is_action_just_pressed("interact")
+	}
+	simulate_step(delta, input)
+
+# ------------------------------------------------------------------ public API
+
+## Applies party config for this player slot. Safe to call before or after tree entry.
+func configure(p_peer_id: int, p_name: String, p_color: Color, p_local: bool, area_id: String = "hub_meadow") -> void:
+	peer_id = p_peer_id
+	player_name = p_name
+	player_color = p_color
+	is_local_player = p_local
+	current_area_id = area_id
+
+	var camera := get_node_or_null("Camera2D") as Camera2D
+	if camera != null:
+		camera.enabled = is_local_player
+	if _nameplate != null:
+		_nameplate.text = player_name
+	if _body_visual != null:
+		_body_visual.color = player_color
+
+## Clamps this player's camera strictly to the destination area's world bounds.
+func apply_area_camera_limits(area_bounds: Rect2) -> void:
+	var camera := get_node_or_null("Camera2D") as Camera2D
+	if camera == null:
+		return
+	camera.limit_left = int(area_bounds.position.x)
+	camera.limit_top = int(area_bounds.position.y)
+	camera.limit_right = int(area_bounds.end.x)
+	camera.limit_bottom = int(area_bounds.end.y)
+
+## Moves this player into another area slot (warp arrival): resets motion and re-clamps the camera.
+func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -> void:
+	current_area_id = area_id
+	velocity = Vector2.ZERO
+	is_spinning = false
+	is_skidding = false
+	global_position = world_pos
+	apply_area_camera_limits(area_bounds)
+
+## Deterministic fixed-step simulation. `input` keys: move_x, run, jump_pressed,
+## jump_held, spin_pressed, down, interact_pressed. Used by _physics_process,
+## tests, and (in M07) remote-peer replay.
+func simulate_step(delta: float, input: Dictionary) -> void:
+	var move_x := clampf(float(input.get("move_x", 0.0)), -1.0, 1.0)
+	var run_held := bool(input.get("run", false))
+	var jump_pressed := bool(input.get("jump_pressed", false))
+	var jump_held := bool(input.get("jump_held", false))
+	var spin_pressed := bool(input.get("spin_pressed", false))
+	var down_held := bool(input.get("down", false))
+
+	is_crouching = down_held and is_on_floor()
+
+	# --- Timers: coyote grace + jump buffering ---
+	if is_on_floor():
+		_coyote_timer = COYOTE_TIME
+	else:
+		_coyote_timer = maxf(0.0, _coyote_timer - delta)
+	if jump_pressed or spin_pressed:
+		_jump_buffer_timer = JUMP_BUFFER_TIME
+	else:
+		_jump_buffer_timer = maxf(0.0, _jump_buffer_timer - delta)
+
+	if move_x != 0.0:
+		facing = 1 if move_x > 0.0 else -1
+
+	# --- P-Meter: charges while running fast, decays otherwise ---
+	var running_fast := run_held and absf(move_x) > 0.1 and absf(velocity.x) >= RUN_MAX_SPEED * 0.85
+	if running_fast:
+		p_meter = minf(1.0, p_meter + PMETER_CHARGE_RATE * delta)
+	else:
+		p_meter = maxf(0.0, p_meter - PMETER_DECAY_RATE * delta)
+
+	# --- Horizontal movement (accel / skid / decel) ---
+	var max_speed := WALK_MAX_SPEED
+	if run_held and absf(move_x) > 0.1:
+		max_speed = RUN_MAX_SPEED + p_meter * (PSPEED_MAX_SPEED - RUN_MAX_SPEED)
+
+	is_skidding = is_on_floor() and move_x != 0.0 and velocity.x != 0.0 \
+		and signi(velocity.x) != signi(move_x) and absf(velocity.x) > 15.0
+
+	if move_x != 0.0:
+		var target := move_x * max_speed
+		var h_accel := ACCEL_GROUND if is_on_floor() else ACCEL_AIR
+		if is_skidding:
+			velocity.x = move_toward(velocity.x, target, SKID_DECEL * delta)
+		else:
+			velocity.x = move_toward(velocity.x, target, h_accel * delta)
+	else:
+		var friction := DECEL_GROUND if is_on_floor() else ACCEL_AIR * 0.5
+		velocity.x = move_toward(velocity.x, 0.0, friction * delta)
+
+	# --- Jump & spin jump (variable height, speed/P-Meter boosted) ---
+	if _jump_buffer_timer > 0.0 and (is_on_floor() or _coyote_timer > 0.0):
+		var power := clampf(maxf(absf(velocity.x) / RUN_MAX_SPEED, p_meter), 0.0, 1.0)
+		if spin_pressed:
+			is_spinning = true
+			velocity.y = lerpf(SPIN_JUMP_VEL_BASE, SPIN_JUMP_VEL_PSPEED, power)
+		else:
+			velocity.y = lerpf(JUMP_VEL_BASE, JUMP_VEL_PSPEED, power)
+		_jump_buffer_timer = 0.0
+		_coyote_timer = 0.0
+	elif not jump_held and velocity.y < 0.0:
+		pass  # early release handled by GRAVITY_NORMAL in the gravity pass below
+
+	# --- Gravity (hold-to-hop) + terminal velocity ---
+	var gravity := GRAVITY_HOLD if (velocity.y < 0.0 and jump_held) else GRAVITY_NORMAL
+	velocity.y += gravity * delta
+	if velocity.y > MAX_FALL_SPEED:
+		velocity.y = MAX_FALL_SPEED
+
+	move_and_slide()
+
+	if is_on_floor():
+		is_spinning = false
+
+	# --- Warp portal interaction (Down / Interact) ---
+	if down_held or bool(input.get("interact_pressed", false)):
+		_try_warp(bool(down_held), bool(input.get("interact_pressed", false)))
+
+	_update_anim_state()
+	_refresh_visual_state(delta)
+
+# ------------------------------------------------------------------ warps
+
+func _try_warp(want_down: bool, want_interact: bool) -> void:
+	var world := get_world_2d()
+	if world == null:
+		return
+	var query := PhysicsShapeQueryParameters2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(12.0, 22.0)
+	query.shape = rect
+	query.transform = Transform2D(0.0, global_position + Vector2(0.0, -11.0))
+	query.collide_with_areas = true
+	query.collision_mask = 16  # Layer 5 (bit 16): Interactable
+	var results := world.direct_space_state.intersect_shape(query, 8)
+	for result in results:
+		var portal := result.get("collider") as WarpPortal
+		if portal == null or not portal.can_activate_for(peer_id):
+			continue
+		if portal.try_activate_for_player(self, want_down, want_interact):
+			return
+		# Standalone fallback (no NetworkManager): teleport this player directly.
+		var registry := get_node_or_null("/root/AreaRegistry") as Node
+		if registry != null and registry.has_area(portal.target_area):
+			teleport_to_area(
+				str(portal.target_area),
+				registry.get_world_spawn(str(portal.target_area), str(portal.target_spawn)),
+				registry.get_world_bounds(str(portal.target_area))
+			)
+			return
+
+# ------------------------------------------------------------------ visuals
+
+func _build_visuals() -> void:
+	_visual_root = Node2D.new()
+	_visual_root.name = "Visuals"
+	add_child(_visual_root)
+
+	_body_visual = ColorRect.new()
+	_body_visual.name = "Body"
+	_body_visual.position = Vector2(-5.0, -19.0)
+	_body_visual.size = Vector2(10.0, 19.0)
+	_body_visual.color = player_color
+	_body_visual.pivot_offset = Vector2(5.0, 9.5)
+	_visual_root.add_child(_body_visual)
+
+	var cap := ColorRect.new()
+	cap.name = "Cap"
+	cap.position = Vector2(-6.0, -22.0)
+	cap.size = Vector2(12.0, 4.0)
+	cap.color = player_color.darkened(0.35)
+	_visual_root.add_child(cap)
+
+	_eye_visual = ColorRect.new()
+	_eye_visual.name = "Eye"
+	_eye_visual.position = Vector2(2.0, -16.0)
+	_eye_visual.size = Vector2(2.0, 3.0)
+	_eye_visual.color = Color("#201818")
+	_visual_root.add_child(_eye_visual)
+
+	_nameplate = Label.new()
+	_nameplate.name = "Nameplate"
+	_nameplate.position = Vector2(-60.0, -44.0)
+	_nameplate.size = Vector2(120.0, 14.0)
+	_nameplate.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_nameplate.text = player_name
+	_nameplate.add_theme_font_size_override("font_size", 8)
+	_nameplate.add_theme_color_override("font_outline_color", Color.BLACK)
+	_nameplate.add_theme_constant_override("outline_size", 4)
+	_visual_root.add_child(_nameplate)
+
+func _build_camera() -> void:
+	var camera := Camera2D.new()
+	camera.name = "Camera2D"
+	camera.enabled = is_local_player
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 10.0
+	add_child(camera)
+
+func _update_anim_state() -> void:
+	if not is_on_floor():
+		anim_state = "jump" if velocity.y < 0.0 else "fall"
+	elif is_crouching:
+		anim_state = "crouch"
+	elif is_skidding:
+		anim_state = "skid"
+	elif absf(velocity.x) > WALK_MAX_SPEED + 1.0:
+		anim_state = "run"
+	elif absf(velocity.x) > 1.0:
+		anim_state = "walk"
+	else:
+		anim_state = "idle"
+
+func _refresh_visual_state(delta: float) -> void:
+	if _body_visual == null:
+		return
+	_body_visual.color = player_color
+	_eye_visual.position.x = 2.0 if facing > 0 else -4.0
+	if is_spinning and not is_on_floor():
+		_visual_root.rotation += 10.0 * delta * float(facing)
+		_body_visual.scale = Vector2(1.15, 0.85)
+	else:
+		_visual_root.rotation = 0.0
+		_body_visual.scale = Vector2.ONE
+
+# ------------------------------------------------------------------ input bootstrap
+
+## Mirrors InputConfig defaults so Player works even in headless --script runs
+## where autoload singletons may not have been instantiated yet.
+func _ensure_input_actions() -> void:
+	var bindings := {
+		"move_left": [KEY_A, KEY_LEFT],
+		"move_right": [KEY_D, KEY_RIGHT],
+		"move_up": [KEY_W, KEY_UP],
+		"move_down": [KEY_S, KEY_DOWN],
+		"jump": [KEY_SPACE, KEY_Z, KEY_K],
+		"spin_jump": [KEY_E, KEY_X, KEY_L],
+		"run": [KEY_SHIFT, KEY_J],
+		"interact": [KEY_F, KEY_E]
+	}
+	for action_name in bindings:
+		if InputMap.has_action(str(action_name)):
+			continue
+		InputMap.add_action(str(action_name))
+		var codes: Array = bindings[action_name]
+		for code in codes:
+			var ev := InputEventKey.new()
+			ev.physical_keycode = code as Key
+			InputMap.action_add_event(str(action_name), ev)
