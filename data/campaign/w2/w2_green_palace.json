@@ -1,0 +1,55 @@
+{
+	"id": "w2_green_palace",
+	"display_name": "Green Switch Palace",
+	"world": 2,
+	"biome": "plains",
+	"size_tiles": [80, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 80, 4],
+		[16, 26, 8, 4],
+		[36, 24, 10, 6],
+		[56, 18, 12, 3]
+	],
+	"slopes": [],
+	"one_ways": [
+		[12, 25, 5],
+		[28, 22, 6],
+		[48, 20, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 10, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 30, "ty": 23, "meta": {}},
+		{"type": "question", "tx": 31, "ty": 23, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 50, "ty": 21, "meta": {"reward_type": "coin"}},
+		{"type": "switch_palace", "tx": 62, "ty": 16, "meta": {"palace_color": "green", "is_giant_switch": true}}
+	],
+	"coins": [
+		[13, 23], [14, 23],
+		[29, 20], [30, 20], [31, 20],
+		[49, 18], [50, 18],
+		[58, 15], [59, 15], [66, 15]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "galoomba", "tx": 20, "ty": 25, "variant": ""},
+		{"type": "koopa", "tx": 42, "ty": 23, "variant": "green"},
+		{"type": "galoomba", "tx": 52, "ty": 17, "variant": ""}
+	],
+	"midpoint": [8, 29],
+	"goal_post": [74, 29],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The bonus-rush payoff: race a coin-dense vertical palace to stomp the Giant Green Switch, unlocking green dotted blocks across Worlds 2-3.",
+		"beat_sheet": [
+			"Beat 1 — Confetti corridor: a brick-and-coin runway teaches that every surface here is loot; speed over caution sets the rush tone.",
+			"Beat 2 — Bounce stairway: stacked one-ways and coin bricks form a rising bounce chain; the Green Koopa on the mid-ledge punishes careless hops with shell retaliation.",
+			"Beat 3 — The Giant Switch chamber: the colossal green button crowns the far tower under a final coin arc — the room's whole silhouette is a staircase to it.",
+			"Beat 4 — Stomp and celebrate: stomping the giant switch fires the unlock shower of coins, and the goal door opens for the victory lap back through Donut Plains."
+		],
+		"signature_set_piece": "The Giant Green Switch stomp: one hero lands the stomp as the whole team lapses into coin-grabbing chaos — the palace unlock reframes every earlier shortcut in Worlds 2-3 as an intended route.",
+		"callback": "Unlocked green blocks reappear as bridges in Highland Bridges and shortcuts in Donut Ridge, mirroring Yellow Palace's role in World 1."
+	}
+}

@@ -1,0 +1,69 @@
+{
+	"id": "w2_ghost_house_1",
+	"display_name": "Donut Ghost House",
+	"world": 2,
+	"biome": "ghost",
+	"size_tiles": [112, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 112, 4],
+		[24, 26, 8, 4],
+		[48, 24, 8, 6],
+		[72, 26, 8, 4],
+		[96, 20, 12, 3]
+	],
+	"slopes": [],
+	"one_ways": [
+		[14, 25, 6],
+		[38, 22, 6],
+		[62, 20, 6],
+		[86, 22, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 16, "ty": 24, "meta": {}},
+		{"type": "question", "tx": 17, "ty": 24, "meta": {"reward_type": "coin"}},
+		{"type": "invisible", "tx": 34, "ty": 25, "meta": {}},
+		{"type": "brick", "tx": 50, "ty": 22, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 64, "ty": 19, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 88, "ty": 21, "meta": {}},
+		{"type": "vine", "tx": 100, "ty": 18, "meta": {}}
+	],
+	"coins": [
+		[15, 22], [16, 22],
+		[39, 20], [40, 20],
+		[63, 18], [64, 18],
+		[87, 20], [88, 20],
+		[100, 16]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "ghost", "tx": 20, "ty": 14, "variant": "boo"},
+		{"type": "ghost", "tx": 44, "ty": 12, "variant": "eerie"},
+		{"type": "muncher", "tx": 56, "ty": 20, "variant": ""},
+		{"type": "ghost", "tx": 78, "ty": 14, "variant": "boo"},
+		{"type": "ghost", "tx": 92, "ty": 12, "variant": "eerie"},
+		{"type": "ghost", "tx": 104, "ty": 10, "variant": "big_boo"}
+	],
+	"midpoint": [58, 23],
+	"goal_post": [106, 19],
+	"secret_exit": {
+		"key_tx": 104,
+		"key_ty": 15,
+		"keyhole_tx": 84,
+		"keyhole_ty": 28,
+		"target_area": "w2_4_donut_secret"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Multi-player gaze mechanics: Boos only move while unseen, so LAN players must face away in relay while Eeries dive — plus the hidden-key door puzzle to the secret sanctuary.",
+		"beat_sheet": [
+			"Beat 1 — The shy gallery: entry hall of Boo portraits; walking forward freezes them, teaching the gaze rule and the first co-op relay (one player watches, others advance).",
+			"Beat 2 — The Eerie dive shaft: Eeries ignore eyes but swoop in arcs over chasms — players cross by timing dives while a partner baits the swoop.",
+			"Beat 3 — Muncher maze and door puzzle: an invisible block hides the key above a one-way; the far door only opens for a player who explored the maze instead of the safe floor route.",
+			"Beat 4 — Big Boo's alcove: a Big Boo guards the goal alcove until stared down by two steady players; clearing its gaze opens the exit — and the keyhole beneath unlocks the warp to Top Secret Sanctuary."
+		],
+		"signature_set_piece": "The four-player Boo relay: three players advance facing away while one 'torch' player stares the gallery frozen — a co-op trick no single-player level could stage.",
+		"callback": "Gaze-relay pressure returns in later ghost houses with Boo Rings, and the sanctuary warp seeded here makes the ghost house the campaign's first cross-route shortcut."
+	}
+}

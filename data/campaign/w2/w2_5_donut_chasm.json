@@ -1,0 +1,75 @@
+{
+	"id": "w2_5_donut_chasm",
+	"display_name": "Donut Ridge",
+	"world": 2,
+	"biome": "plains",
+	"size_tiles": [240, 34],
+	"spawns": {"default": [6, 29]},
+	"solids": [
+		[0, 30, 34, 4],
+		[46, 28, 16, 6],
+		[74, 30, 22, 4],
+		[110, 27, 12, 7],
+		[134, 30, 26, 4],
+		[172, 28, 14, 6],
+		[198, 30, 42, 4]
+	],
+	"slopes": [
+		[34, 46, 30, 28, 34],
+		[96, 110, 30, 27, 34],
+		[160, 172, 30, 28, 34],
+		[186, 198, 28, 30, 34]
+	],
+	"one_ways": [
+		[60, 22, 6],
+		[124, 20, 8],
+		[186, 22, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 20, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 21, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 78, "ty": 24, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 79, "ty": 24, "meta": {}},
+		{"type": "question", "tx": 116, "ty": 23, "meta": {"reward_type": "star"}},
+		{"type": "brick", "tx": 140, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 141, "ty": 25, "meta": {"reward_type": "coin"}}
+	],
+	"coins": [
+		[61, 20], [62, 20],
+		[125, 18], [126, 18], [127, 18],
+		[174, 25], [175, 25],
+		[210, 29], [211, 29], [212, 29]
+	],
+	"dragon_coins": [
+		[128, 18],
+		[52, 26],
+		[178, 24],
+		[30, 28],
+		[228, 28]
+	],
+	"enemies": [
+		{"type": "chargin_chuck", "tx": 26, "ty": 29, "variant": ""},
+		{"type": "koopa", "tx": 50, "ty": 27, "variant": "green"},
+		{"type": "chargin_chuck", "tx": 84, "ty": 29, "variant": ""},
+		{"type": "rex", "tx": 114, "ty": 26, "variant": ""},
+		{"type": "koopa", "tx": 138, "ty": 29, "variant": "red"},
+		{"type": "chargin_chuck", "tx": 176, "ty": 27, "variant": ""},
+		{"type": "galoomba", "tx": 216, "ty": 29, "variant": ""}
+	],
+	"midpoint": [108, 26],
+	"goal_post": [234, 29],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Shell combat literacy: Chargin' Chuck charges punish walls, and kicked Koopa shells become the tool to clear ridge squads in one motion.",
+		"beat_sheet": [
+			"Beat 1 — The first Chuck: a Chargin' Chuck pacing the opening rise teaches that head-on contact hurts — players learn to sidestep its charge or stomp from above.",
+			"Beat 2 — Shell alley: a Koopa patrols between two ridges; kicking its shell down the lane is the intended way to fold a Galoomba pair into one move.",
+			"Beat 3 — Ridge-hop assault: stepped donut ridges put Chargin' Chucks on alternating terraces; players chain shell clears and cape hops (callback) to cross without touching the ground line.",
+			"Beat 4 — The crest duel: a Red Koopa and Chuck share the final ridge above the goal approach — baiting a charge, countering with a kicked shell, then sprinting the flag completes the lesson."
+		],
+		"signature_set_piece": "The rolling shell fold: kicking the ridge Koopa's shell downhill to topple both Chargin' Chucks in one rumble while the player capes over the spray — combat solved by momentum, not reflex spam.",
+		"callback": "Shell-rolling clears return inside Morton Castle where shells ricochet off walls, and the ridge silhouette echoes Iggy Castle's arena framing."
+	}
+}

@@ -1,0 +1,81 @@
+{
+	"id": "w2_2_donut_subterranean",
+	"display_name": "Donut Caverns",
+	"world": 2,
+	"biome": "cavern",
+	"size_tiles": [224, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 36, 4],
+		[48, 30, 24, 4],
+		[86, 30, 26, 4],
+		[126, 30, 30, 4],
+		[170, 30, 26, 4],
+		[208, 30, 16, 4],
+		[20, 12, 30, 4],
+		[70, 10, 26, 5],
+		[140, 12, 24, 4]
+	],
+	"slopes": [],
+	"one_ways": [
+		[30, 24, 5],
+		[58, 22, 5],
+		[96, 24, 6],
+		[150, 22, 6],
+		[186, 24, 5]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 26, "meta": {}},
+		{"type": "question", "tx": 13, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 90, "ty": 25, "meta": {}},
+		{"type": "brick", "tx": 91, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 176, "ty": 25, "meta": {"reward_type": "life_mushroom"}}
+	],
+	"coins": [
+		[31, 22], [32, 22],
+		[59, 20], [60, 20],
+		[97, 22], [98, 22], [99, 22],
+		[151, 20], [152, 20],
+		[187, 22], [188, 22],
+		[74, 8], [75, 8], [76, 8]
+	],
+	"dragon_coins": [
+		[26, 10],
+		[78, 8],
+		[148, 10],
+		[112, 28],
+		[200, 28]
+	],
+	"enemies": [
+		{"type": "swooper", "tx": 24, "ty": 16, "variant": ""},
+		{"type": "spiny", "tx": 54, "ty": 29, "variant": "buzzy"},
+		{"type": "swooper", "tx": 80, "ty": 14, "variant": ""},
+		{"type": "spiny", "tx": 100, "ty": 29, "variant": "buzzy"},
+		{"type": "spiny", "tx": 108, "ty": 29, "variant": "buzzy"},
+		{"type": "swooper", "tx": 146, "ty": 16, "variant": ""},
+		{"type": "spiny", "tx": 178, "ty": 29, "variant": "buzzy"},
+		{"type": "piranha_plant", "tx": 132, "ty": 28, "variant": ""}
+	],
+	"midpoint": [118, 29],
+	"goal_post": [216, 29],
+	"secret_exit": {
+		"key_tx": 76,
+		"key_ty": 9,
+		"keyhole_tx": 194,
+		"keyhole_ty": 28,
+		"target_area": "w2_green_palace"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Cavern discipline: reading Swooper dive timing from ceiling nests, dodging shell-proof Buzzy Beetles in tight tunnels, and precision-jumping narrow rock gaps.",
+		"beat_sheet": [
+			"Beat 1 — Nest drips: Swoopers hang in the entry cavern's ceiling shelf; walking beneath one triggers a vertical dive that teaches players to move on rhythm, not sight.",
+			"Beat 2 — The buzzy gauntlet: two low corridors packed with Buzzy Beetles — stomp-proof shells force players to jump OVER rather than stomp, teaching tunnel etiquette in tight quarters.",
+			"Beat 3 — Narrow tunnel jumps: three precision gaps between rock slabs, one guarded by a pipe-dwelling Piranha Plant; short controlled hops replace the wide cape glides of the plains.",
+			"Beat 4 — Ceiling climb finale: stacked one-ways lead up to the high rock shelf holding a key and Dragon Coins #1-#3; the keyhole in the exit cavern rewards vertical exploration before the goal."
+		],
+		"signature_set_piece": "The buzzy tunnel squeeze: sprinting a two-tile-high corridor while shells skitter ahead and a Swooper dives through the far mouth — timing three threats in one breath, lit by cavern accent glow.",
+		"callback": "Buzzy Beetles migrate into Morton Castle's corridors as shell-hazard puzzles, and the ceiling-nest Swooper rhythm reappears in later ghost house rafters."
+	}
+}

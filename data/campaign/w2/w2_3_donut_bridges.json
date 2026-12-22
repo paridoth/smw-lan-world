@@ -1,0 +1,66 @@
+{
+	"id": "w2_3_donut_bridges",
+	"display_name": "Highland Bridges",
+	"world": 2,
+	"biome": "sky",
+	"size_tiles": [224, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 28, 30, 6],
+		[150, 28, 30, 6],
+		[196, 24, 28, 10]
+	],
+	"slopes": [],
+	"one_ways": [
+		[14, 22, 6],
+		[168, 20, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 10, "ty": 24, "meta": {}},
+		{"type": "question", "tx": 11, "ty": 24, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 172, "ty": 18, "meta": {}},
+		{"type": "question", "tx": 173, "ty": 18, "meta": {"reward_type": "oneup"}},
+		{"type": "brick", "tx": 204, "ty": 20, "meta": {}},
+		{"type": "brick", "tx": 205, "ty": 20, "meta": {"reward_type": "coin"}}
+	],
+	"coins": [
+		[38, 24], [39, 24],
+		[58, 22], [59, 22],
+		[78, 20], [79, 20], [80, 20],
+		[108, 22], [109, 22],
+		[134, 24], [135, 24],
+		[169, 18], [170, 18],
+		[200, 22], [201, 22]
+	],
+	"dragon_coins": [
+		[60, 20],
+		[110, 20],
+		[136, 22],
+		[88, 14],
+		[180, 14]
+	],
+	"enemies": [
+		{"type": "koopa", "tx": 18, "ty": 27, "variant": "green"},
+		{"type": "galoomba", "tx": 56, "ty": 27, "variant": "paragoomba"},
+		{"type": "koopa", "tx": 106, "ty": 27, "variant": "red"},
+		{"type": "galoomba", "tx": 132, "ty": 27, "variant": ""},
+		{"type": "swooper", "tx": 96, "ty": 14, "variant": ""},
+		{"type": "koopa", "tx": 208, "ty": 23, "variant": "green"}
+	],
+	"midpoint": [154, 27],
+	"goal_post": [216, 23],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Aerial traversal literacy: timing leaps between moving sky platforms and reading the donut-shaped rotating lifts over bottomless gaps.",
+		"beat_sheet": [
+			"Beat 1 — First swing bridge: a short one-way span above the clouds teaches platform rhythm with zero penalty; Dragon Coins #1-#2 sit just past the ledge, tempting a committed leap.",
+			"Beat 2 — The donut lift chain: three rotating lift silhouettes over an open drop force players to jump ON rhythm as each lift crests — mistime and the pit hazard below claims you.",
+			"Beat 3 — Paragoomba interception: a Paragoomba bobs in the lift corridor's air, teaching players to bait its dive before jumping — aerial enemies become moving-platform timing tools.",
+			"Beat 4 — Highland plateau finale: a Koopa paces the far bridge while the midpoint terrace offers a safe regroup; the goal plateau's coin bricks signal the run home after the sky gauntlet."
+		],
+		"signature_set_piece": "The double-lift leap: hopping from one cresting donut lift directly to the next as a Paragoomba screeches past — three moving timings resolved in a single arc against open sky.",
+		"callback": "Lift rhythm taught here becomes the only crossing of Donut Ridge's chasm, and the baited-dive trick returns as a safe passage past gaze-Boos in the ghost house."
+	}
+}

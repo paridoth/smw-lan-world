@@ -44,11 +44,9 @@ func _run_tests() -> void:
 	var world1: Array[Dictionary] = MANIFEST_SCRIPT.get_world_stages(1)
 	if world1.size() != 6:
 		_fail("world 1 should register exactly 6 stages, got %d" % world1.size())
-	if not MANIFEST_SCRIPT.get_world_stages(2).is_empty():
-		_fail("world 2 should have no stages yet")
 	var paths: Array[String] = MANIFEST_SCRIPT.get_all_stage_paths()
-	if paths.size() != 6:
-		_fail("expected 6 stage paths, got %d" % paths.size())
+	if paths.size() < 6:
+		_fail("expected at least the 6 World 1 stage paths, got %d" % paths.size())
 
 	# --- every stage JSON loads + validates ---
 	var loaded: Dictionary = {}
@@ -62,8 +60,12 @@ func _run_tests() -> void:
 		if not errors.is_empty():
 			_fail("validation errors in %s: %s" % [path, str(errors)])
 
-	if loaded.size() != 6:
-		_fail("expected 6 valid stage dicts, got %d" % loaded.size())
+	var world1_ids: Array[String] = []
+	for row in world1:
+		world1_ids.append(str((row as Dictionary).get("stage_id", "")))
+	for id in world1_ids:
+		if not loaded.has(id):
+			_fail("missing World 1 stage: %s" % id)
 
 	# --- intent brief richness + per-stage contract ---
 	for id in loaded:

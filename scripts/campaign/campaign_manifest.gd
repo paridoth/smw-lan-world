@@ -2,9 +2,10 @@ extends RefCounted
 class_name CampaignManifest
 
 ## M59 — Ordered campaign stage registry for the handcrafted worlds.
-## Each entry is a StageData manifest record: the on-disk JSON path plus the
-## overworld graph metadata (node id + outgoing edges) so later milestones
-## (M60-M68) can append Worlds 2-N and wire the LAN overworld cleanly.
+## M60 appended World 2. Each entry is a StageData manifest record: the
+## on-disk JSON path plus the overworld graph metadata (node id + outgoing
+## edges) so later milestones (M61-M68) can append Worlds 3-N and wire the
+## LAN overworld cleanly.
 
 const WORLD_1_STAGES: Array[Dictionary] = [
 	{
@@ -58,10 +59,80 @@ const WORLD_1_STAGES: Array[Dictionary] = [
 	},
 ]
 
-## Registry keyed by world number. M60-M68 append new worlds here without
+const WORLD_2_STAGES: Array[Dictionary] = [
+	{
+		"stage_id": "w2_1_donut_plains",
+		"display_name": "Donut Plains 1",
+		"biome": "plains",
+		"file": "res://data/campaign/w2/w2_1_donut_plains.json",
+		"overworld_node": "ow_w2_1",
+		"edges": ["ow_w2_2"],
+	},
+	{
+		"stage_id": "w2_2_donut_subterranean",
+		"display_name": "Donut Caverns",
+		"biome": "cavern",
+		"file": "res://data/campaign/w2/w2_2_donut_subterranean.json",
+		"overworld_node": "ow_w2_2",
+		"edges": ["ow_w2_3"],
+	},
+	{
+		"stage_id": "w2_3_donut_bridges",
+		"display_name": "Highland Bridges",
+		"biome": "sky",
+		"file": "res://data/campaign/w2/w2_3_donut_bridges.json",
+		"overworld_node": "ow_w2_3",
+		"edges": ["ow_w2_ghost", "ow_w2_5"],
+	},
+	{
+		"stage_id": "w2_ghost_house_1",
+		"display_name": "Donut Ghost House",
+		"biome": "ghost",
+		"file": "res://data/campaign/w2/w2_ghost_house_1.json",
+		"overworld_node": "ow_w2_ghost",
+		"edges": ["ow_w2_5"],
+	},
+	{
+		"stage_id": "w2_4_donut_secret",
+		"display_name": "Top Secret Sanctuary",
+		"biome": "meadow",
+		"file": "res://data/campaign/w2/w2_4_donut_secret.json",
+		"overworld_node": "ow_w2_secret",
+		"edges": ["ow_w2_5"],
+		"is_secret": true,
+	},
+	{
+		"stage_id": "w2_5_donut_chasm",
+		"display_name": "Donut Ridge",
+		"biome": "plains",
+		"file": "res://data/campaign/w2/w2_5_donut_chasm.json",
+		"overworld_node": "ow_w2_5",
+		"edges": ["ow_w2_castle", "ow_w2_palace"],
+	},
+	{
+		"stage_id": "w2_green_palace",
+		"display_name": "Green Switch Palace",
+		"biome": "plains",
+		"file": "res://data/campaign/w2/w2_green_palace.json",
+		"overworld_node": "ow_w2_palace",
+		"edges": ["ow_w2_castle"],
+		"is_secret": true,
+	},
+	{
+		"stage_id": "w2_castle_2",
+		"display_name": "Morton Castle",
+		"biome": "castle",
+		"file": "res://data/campaign/w2/w2_castle_2.json",
+		"overworld_node": "ow_w2_castle",
+		"edges": ["ow_w3_1"],
+	},
+]
+
+## Registry keyed by world number. M61-M68 append new worlds here without
 ## touching the accessor API below.
 const WORLD_REGISTRY: Dictionary = {
 	1: WORLD_1_STAGES,
+	2: WORLD_2_STAGES,
 }
 
 ## Returns deep-copied manifest records for `world_num` in play order.

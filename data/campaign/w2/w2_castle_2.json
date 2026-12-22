@@ -1,0 +1,59 @@
+{
+	"id": "w2_castle_2",
+	"display_name": "Morton Castle",
+	"world": 2,
+	"biome": "castle",
+	"size_tiles": [100, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 22, 4],
+		[28, 30, 18, 4],
+		[52, 28, 12, 6],
+		[70, 30, 30, 4],
+		[80, 27, 12, 3],
+		[10, 12, 6, 2],
+		[40, 9, 6, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[24, 27, 3],
+		[64, 25, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 16, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 17, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 30, "ty": 25, "meta": {}},
+		{"type": "on_off", "tx": 60, "ty": 24, "meta": {}}
+	],
+	"coins": [
+		[30, 29], [31, 29],
+		[56, 26], [57, 26],
+		[65, 24], [66, 24]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 12, "ty": 13, "variant": "thwomp"},
+		{"type": "galoomba", "tx": 18, "ty": 29, "variant": ""},
+		{"type": "castle", "tx": 34, "ty": 29, "variant": "dry_bones"},
+		{"type": "castle", "tx": 44, "ty": 29, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 56, "ty": 10, "variant": "thwomp"},
+		{"type": "castle", "tx": 58, "ty": 27, "variant": "dry_bones"},
+		{"type": "castle", "tx": 74, "ty": 29, "variant": "bony_beetle"}
+	],
+	"midpoint": [50, 27],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "koopaling_a", "tx": 88, "ty": 26, "archetype": "climber"},
+	"intent_brief": {
+		"mechanic_to_teach": "Vertical castle grammar: ceiling Thwomp slams over pits, Dry Bones/Bony Beetle rubble pressure, and Morton's wall-crawl finale where the boss climbs to drop-slam the arena.",
+		"beat_sheet": [
+			"Beat 1 — Slam overture: two ceiling Thwomps frame the entry corridor and first pit; players read slam rhythm before committing, exactly as in Iggy Castle but over deadlier drops.",
+			"Beat 2 — Rubble run: Dry Bones rise from the debris floor between broken pillars while an on/off bridge flickers over a lava-light pit — patience beats speed here.",
+			"Beat 3 — Bony Beetle terrace: spiky-backed Bony Beetles patrol the raised terrace; players learn shell timing and elevation pressure before the throne doors.",
+			"Beat 4 — Morton's climb arena: the throne hall gives Morton room to wall-crawl and ceiling-drop; slamming slam-timing lessons into a boss that punishes standing still."
+		],
+		"signature_set_piece": "The ceiling-drop dodge: sprinting as Morton slams down from the rafters, then countering during his stun slide — the arena's verticality turns the boss's own slam into the opening.",
+		"callback": "Morton's wall-crawl archetype returns in later castles with added Lava lifts, and Thwomp-over-pit framing seeds the World 3 fortress corridors."
+	}
+}
