@@ -80,6 +80,16 @@ func resolve_player_contact(player: Node) -> String:
 	if bool(player.get("is_dead")) or float(player.get("invuln_timer")) > 0.0:
 		return "none"
 
+	# M21: Starman contact defeats the enemy without hurting the player.
+	if bool(player.get("is_starman")):
+		is_defeated = true
+		visible = false
+		set_deferred("collision_layer", 0)
+		if _contact_area != null:
+			_contact_area.set_deferred("monitoring", false)
+		defeated.emit(int(player.get("peer_id")), false)
+		return "star_defeated"
+
 	# M11: slide-tackling the enemy defeats it harmlessly (no player hurt).
 	if bool(player.get("is_sliding")):
 		is_defeated = true

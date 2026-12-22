@@ -129,6 +129,17 @@ var reserve_item: String = ""  # '', 'mushroom', 'fire_flower', 'cape_feather'
 signal reserve_item_changed(peer_id: int, item_id: String)
 signal reserve_item_dropped(peer_id: int, item_id: String, drop_pos: Vector2)
 
+# --- M21: Starman invincibility & fireball barrage ---
+const STARMAN_DURATION: float = 10.0
+const STARMAN_SPEED_MULT: float = 1.25
+const MAX_ACTIVE_FIREBALLS: int = 2
+
+var starman_timer: float = 0.0
+var is_starman: bool = false
+var _active_fireballs: Array = []
+
+signal starman_changed(peer_id: int, active: bool)
+
 # --- Internal timers / visual handles ---
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -312,6 +323,12 @@ func set_in_water(in_water: bool, surface_y: float = 0.0) -> void:
 ## tests, and (in M07) remote-peer replay.
 func simulate_step(delta: float, input: Dictionary) -> void:
 	step_respawn(delta)
+	# M21: Starman invincibility timer.
+	if is_starman:
+		starman_timer -= delta
+		if starman_timer <= 0.0:
+			is_starman = false
+			starman_changed.emit(peer_id, false)
 	if is_dead:
 		return
 
@@ -432,7 +449,9 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 	if is_sliding:
 		pass  # slide acceleration already applied above
 	elif move_x != 0.0:
-		var target := move_x * max_speed
+		# M21: Starman grants a horizontal speed bonus.
+		var star_mult := STARMAN_SPEED_MULT if is_starman else 1.0
+		var target := move_x * max_speed * star_mult
 		var h_accel := ACCEL_GROUND * surf_scale if is_on_floor() else ACCEL_AIR
 		if is_skidding:
 			velocity.x = move_toward(velocity.x, target, SKID_DECEL * surf_scale * delta)
@@ -692,6 +711,44 @@ func set_reserve_item(item_id: String) -> void:
 	reserve_item = item_id
 	reserve_item_changed.emit(peer_id, item_id)
 
+# ------------------------------------------------------------------ M21 Starman & fireballs
+
+## Grants brief invincible Starman running (STARMAN_DURATION seconds by default).
+func activate_starman(duration: float = STARMAN_DURATION) -> void:
+	starman_timer = duration
+	is_starman = true
+	starman_changed.emit(peer_id, true)
+
+## Spawns a bouncing fireball ahead of this player. Only Fire-Form players can
+## throw, capped at MAX_ACTIVE_FIREBALLS simultaneously. Returns the new
+## Fireball node (added under `parent` or this player's parent), or null when
+## the shot is refused.
+func shoot_fireball(parent: Node = null) -> Node:
+	if power_state != POWER_FIRE or is_dead:
+		return null
+	# Prune freed/expired fireballs from the active list.
+	var alive: Array = []
+	for entry in _active_fireballs:
+		if is_instance_valid(entry) and bool(entry.get("is_active")):
+			alive.append(entry)
+	_active_fireballs = alive
+	if _active_fireballs.size() >= MAX_ACTIVE_FIREBALLS:
+		return null
+	var fireball_script := load("res://scripts/world/fireball.gd") as GDScript
+	if fireball_script == null:
+		return null
+	var fireball := fireball_script.new() as CharacterBody2D
+	fireball.position = global_position + Vector2(float(facing) * 10.0, -14.0)
+	fireball.set("owner_peer_id", peer_id)
+	fireball.set("facing", facing)
+	var host: Node = parent if parent != null else get_parent()
+	if host == null:
+		fireball.free()
+		return null
+	host.add_child(fireball)
+	_active_fireballs.append(fireball)
+	return fireball
+
 ## Drops the reserve item overhead (96px above the feet). Returns the dropped
 ## item id, or '' when the box is empty or this player is dead.
 func drop_reserve_item() -> String:
@@ -731,6 +788,8 @@ func can_break_bricks() -> bool:
 ## "defeated".
 func take_damage() -> String:
 	if is_dead or invuln_timer > 0.0 or is_in_bubble:
+		return "ignored"
+	if is_starman:  # M21: Starman negates all contact damage.
 		return "ignored"
 	if power_state == POWER_FIRE or power_state == POWER_CAPE:
 		set_power_state(POWER_SUPER)
