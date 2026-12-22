@@ -1,0 +1,62 @@
+{
+	"id": "star_road_3",
+	"display_name": "Star World 3",
+	"world": 8,
+	"biome": "star",
+	"size_tiles": [128, 34],
+	"spawns": { "default": [4, 30] },
+	"solids": [
+		[0, 32, 14, 2],
+		[30, 26, 8, 8],
+		[72, 24, 10, 10],
+		[112, 26, 12, 8]
+	],
+	"slopes": [
+		[14, 30, 32, 26, 34],
+		[48, 72, 26, 24, 34]
+	],
+	"one_ways": [
+		[18, 26, 4], [24, 22, 4], [40, 22, 5], [58, 18, 5],
+		[66, 16, 4], [84, 20, 5], [96, 16, 5], [104, 14, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 10, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 42, "ty": 18, "meta": {"reward_type": "vine"}},
+		{"type": "turn", "tx": 60, "ty": 15, "meta": {}},
+		{"type": "brick", "tx": 98, "ty": 12, "meta": {"reward_type": "life_fruit"}},
+		{"type": "turn", "tx": 106, "ty": 12, "meta": {}}
+	],
+	"coins": [
+		[18, 25], [42, 17], [60, 14], [98, 11], [106, 11]
+	],
+	"dragon_coins": [
+		[8, 30], [62, 13], [88, 18], [100, 11], [120, 24]
+	],
+	"enemies": [
+		{"type": "lakitu", "tx": 34, "ty": 12, "variant": ""},
+		{"type": "koopa", "tx": 50, "ty": 22, "variant": "paratroopa"},
+		{"type": "lakitu", "tx": 76, "ty": 10, "variant": ""},
+		{"type": "galoomba", "tx": 78, "ty": 23, "variant": ""},
+		{"type": "koopa", "tx": 114, "ty": 24, "variant": "paratroopa"}
+	],
+	"midpoint": [76, 22],
+	"goal_post": [125, 24],
+	"secret_exit": {
+		"key_tx": 107, "key_ty": 11,
+		"keyhole_tx": 114, "keyhole_ty": 6,
+		"target_area": "star_road_4"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The Lakitu cloud steal: Star Road's sky-shortcut stage — knock Lakitu off his cloud, ride his stolen ride across gaps no jump can clear, and manage its one-life timer over the void.",
+		"signature_set_piece": "A double-Lakitu gauntlet over a 14-tile chasm: players must chain cloud hops (kill one Lakitu, mount his cloud, reach the next) while Yellow Baby Yoshi's glow marks safe cloud landings.",
+		"callback": "Lakitu returns from World 3's fortress skies — same spiny toss, but now HIS cloud is the intended traversal tool.",
+		"beat_sheet": [
+			"Beat 1 — Cloud school: a lone Lakitu paces the first rise; stomp him to spill his cloud and learn mounting before the real gaps.",
+			"Beat 2 — The spiny rain: Yellow Baby Yoshi hovers as a beacon while Paratroopas bounce off one-ways — players cross the mid chasm on the stolen cloud before it expires.",
+			"Beat 3 — Double Lakitu relay: two Lakitu clouds over the long void teach handoff timing; the brick above the far shelf hides the SECRET KEY behind the life-fruit crack.",
+			"Beat 4 — The high keyhole: cape-flop up the final turn-block crest and drop the key down the warp shaft into Star World 4."
+		]
+	}
+}

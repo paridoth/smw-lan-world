@@ -1,0 +1,66 @@
+{
+	"id": "star_road_5",
+	"display_name": "Star World 5",
+	"world": 8,
+	"biome": "star",
+	"size_tiles": [144, 34],
+	"spawns": { "default": [4, 28] },
+	"solids": [
+		[0, 30, 18, 4],
+		[40, 26, 8, 8],
+		[76, 24, 8, 10],
+		[132, 26, 12, 8]
+	],
+	"slopes": [
+		[18, 40, 30, 26, 34],
+		[48, 76, 26, 24, 34],
+		[92, 132, 24, 26, 34]
+	],
+	"one_ways": [
+		[24, 24, 5], [32, 20, 5], [52, 20, 5], [62, 16, 5],
+		[86, 18, 5], [98, 14, 5], [110, 12, 5], [120, 16, 5]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 12, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 30, "ty": 22, "meta": {}},
+		{"type": "turn", "tx": 44, "ty": 22, "meta": {}},
+		{"type": "turn", "tx": 58, "ty": 17, "meta": {}},
+		{"type": "brick", "tx": 64, "ty": 13, "meta": {"reward_type": "life_fruit"}},
+		{"type": "turn", "tx": 90, "ty": 15, "meta": {}},
+		{"type": "brick", "tx": 104, "ty": 11, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 122, "ty": 13, "meta": {"reward_type": "oneup"}}
+	],
+	"coins": [
+		[30, 21], [44, 21], [58, 16], [90, 14], [104, 10]
+	],
+	"dragon_coins": [
+		[16, 28], [46, 20], [66, 11], [100, 11], [136, 24]
+	],
+	"enemies": [
+		{"type": "koopa", "tx": 26, "ty": 28, "variant": "paratroopa"},
+		{"type": "galoomba", "tx": 42, "ty": 25, "variant": ""},
+		{"type": "koopa", "tx": 60, "ty": 19, "variant": "red"},
+		{"type": "koopa", "tx": 82, "ty": 22, "variant": "paratroopa"},
+		{"type": "galoomba", "tx": 136, "ty": 25, "variant": ""}
+	],
+	"midpoint": [80, 22],
+	"goal_post": [141, 24],
+	"secret_exit": {
+		"key_tx": 65, "key_ty": 12,
+		"keyhole_tx": 70, "keyhole_ty": 5,
+		"target_area": "special_1_gnarly"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The cape sky sprint: Star Road's finale chains turn-block shafts with full-speed CAPE flight — every gap is a dive-and-climb arc, and the final sprint to the Special World gate demands a perfect high-altitude run.",
+		"signature_set_piece": "A 30-tile turn-block-and-cape gauntlet where players alternate cape-flop boosts off one-ways with turn-block landings; the SECRET KEY sits in the life-fruit brick at the gauntlet's apex over the void.",
+		"callback": "Everything Star Road taught — block flips, swim currents, cloud rides, switch bridges — compresses into one high-speed flight test before the Special World gate.",
+		"beat_sheet": [
+			"Beat 1 — The launch ramp: a slope-to-cape tutorial shelf; teams learn cape-flop lift off the first one-way before the void opens.",
+			"Beat 2 — Turn-block sky shafts: two flip-chain towers over bottomless starfields re-test World 1 discipline at sprint pace — Paratroopas bounce the landing rails.",
+			"Beat 3 — The apex gauntlet: alternate cape dives with one-way landings across 30 tiles; the life-fruit brick at the crest cracks open onto the SECRET KEY.",
+			"Beat 4 — The Special World gate: race the midpoint-to-goal sprint, then drop the key down the final shaft — it unlocks special_1_gnarly beyond the star gate."
+		]
+	}
+}

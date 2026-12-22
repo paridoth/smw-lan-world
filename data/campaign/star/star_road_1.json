@@ -1,0 +1,72 @@
+{
+	"id": "star_road_1",
+	"display_name": "Star World 1",
+	"world": 8,
+	"biome": "star",
+	"size_tiles": [128, 34],
+	"spawns": { "default": [4, 30] },
+	"solids": [
+		[0, 32, 20, 2],
+		[36, 30, 8, 4],
+		[60, 28, 10, 6],
+		[96, 26, 12, 8],
+		[118, 28, 10, 6]
+	],
+	"slopes": [
+		[20, 36, 32, 30, 34],
+		[70, 96, 28, 26, 34],
+		[108, 118, 26, 28, 34]
+	],
+	"one_ways": [
+		[24, 26, 4],
+		[48, 22, 5],
+		[84, 20, 5],
+		[104, 16, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 10, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 11, "ty": 28, "meta": {}},
+		{"type": "turn", "tx": 40, "ty": 26, "meta": {}},
+		{"type": "turn", "tx": 44, "ty": 22, "meta": {}},
+		{"type": "turn", "tx": 48, "ty": 18, "meta": {}},
+		{"type": "turn", "tx": 52, "ty": 14, "meta": {}},
+		{"type": "brick", "tx": 56, "ty": 14, "meta": {"reward_type": "life_fruit"}},
+		{"type": "turn", "tx": 88, "ty": 20, "meta": {}},
+		{"type": "turn", "tx": 92, "ty": 16, "meta": {}},
+		{"type": "question", "tx": 96, "ty": 12, "meta": {"reward_type": "oneup"}}
+	],
+	"coins": [
+		[26, 25], [40, 25], [44, 21], [48, 17], [52, 13],
+		[88, 19], [92, 15], [96, 11]
+	],
+	"dragon_coins": [
+		[12, 30], [46, 19], [90, 17], [106, 15], [122, 25]
+	],
+	"enemies": [
+		{"type": "galoomba", "tx": 8, "ty": 31, "variant": ""},
+		{"type": "koopa", "tx": 38, "ty": 29, "variant": "paratroopa"},
+		{"type": "galoomba", "tx": 64, "ty": 27, "variant": "red"},
+		{"type": "koopa", "tx": 100, "ty": 25, "variant": "blue"},
+		{"type": "galoomba", "tx": 122, "ty": 27, "variant": ""}
+	],
+	"midpoint": [64, 26],
+	"goal_post": [125, 26],
+	"secret_exit": {
+		"key_tx": 53, "key_ty": 13,
+		"keyhole_tx": 50, "keyhole_ty": 8,
+		"target_area": "star_road_2"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The TURN BLOCK ladder: Star Road opens with SMW's iconic sky shaft of single-block turn platforms — players relearn that hitting a block from below flips it solid for one bounce, and that shafts demand committed vertical chain-jumps over an empty starfield.",
+		"signature_set_piece": "A four-block ascending turn-block tower under the Red Baby Yoshi's glow, guarded by red & blue Paratroopas; the hidden key rides on top of the tallest tower inside a life-fruit brick crack.",
+		"callback": "Teams who learned block-flipping in World 1 now chain-flip blocks with zero ground beneath them — pure SMW muscle memory under Star Road's void.",
+		"beat_sheet": [
+			"Beat 1 — The landing shelf: a short star-lit shelf with one question block re-teaches the hit-from-below rhythm; red Paratroopa bounces off the edge as a living tutorial cursor.",
+			"Beat 2 — The first turn tower: three spaced turn blocks teach one-hit-one-jump cadence; miss a flip and the void below costs a respawn at the shelf.",
+			"Beat 3 — Blue Paratroopa gauntlet: winged Koopas patrol the shaft mouth — cape or shell them before attempting the tall four-block flip chain to the SECRET KEY brick.",
+			"Beat 4 — The star keyhole: carry the key up the final tower crest and drop into the keyhole that opens Star World 2's underwater warp."
+		]
+	}
+}

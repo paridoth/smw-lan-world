@@ -467,6 +467,103 @@ const WORLD_7_STAGES: Array[Dictionary] = [
 	},
 ]
 
+## M66 — World 8 is Star Road itself: five celestial stages chained ONLY
+## through their JSON secret exits (star_road_N -> star_road_N+1), with
+## star_road_5's secret exit unlocking the Special World. Every stage also
+## carries a bidirectional overworld shortcut back into the main campaign
+## (see STAR_ROAD_SHORTCUTS below).
+const STAR_ROAD_STAGES: Array[Dictionary] = [
+	{
+		"stage_id": "star_road_1",
+		"display_name": "Star World 1",
+		"biome": "star",
+		"file": "res://data/campaign/star/star_road_1.json",
+		"overworld_node": "ow_star_1",
+		"edges": ["ow_star_2"],
+	},
+	{
+		"stage_id": "star_road_2",
+		"display_name": "Star World 2",
+		"biome": "water",
+		"file": "res://data/campaign/star/star_road_2.json",
+		"overworld_node": "ow_star_2",
+		"edges": ["ow_star_3"],
+	},
+	{
+		"stage_id": "star_road_3",
+		"display_name": "Star World 3",
+		"biome": "star",
+		"file": "res://data/campaign/star/star_road_3.json",
+		"overworld_node": "ow_star_3",
+		"edges": ["ow_star_4"],
+	},
+	{
+		"stage_id": "star_road_4",
+		"display_name": "Star World 4",
+		"biome": "star",
+		"file": "res://data/campaign/star/star_road_4.json",
+		"overworld_node": "ow_star_4",
+		"edges": ["ow_star_5"],
+	},
+	{
+		"stage_id": "star_road_5",
+		"display_name": "Star World 5",
+		"biome": "star",
+		"file": "res://data/campaign/star/star_road_5.json",
+		"overworld_node": "ow_star_5",
+		"edges": ["ow_special_1"],
+	},
+]
+
+## M66 — Bidirectional world shortcuts: each Star Road node is two-way
+## linked with a main-campaign overworld node so teams can hop between
+## Star Road and Worlds 2-7 (and the Final Castle doorstep) in either
+## direction. star_road_5 additionally gates the Special World door.
+const STAR_ROAD_SHORTCUTS: Array[Dictionary] = [
+	{
+		"id": "star_w2",
+		"star_node": "ow_star_1",
+		"home_node": "ow_w2_secret",
+		"home_world": 2,
+		"bidirectional": true,
+	},
+	{
+		"id": "star_w3",
+		"star_node": "ow_star_2",
+		"home_node": "ow_w3_5",
+		"home_world": 3,
+		"bidirectional": true,
+	},
+	{
+		"id": "star_w4",
+		"star_node": "ow_star_3",
+		"home_node": "ow_w4_5",
+		"home_world": 4,
+		"bidirectional": true,
+	},
+	{
+		"id": "star_w5",
+		"star_node": "ow_star_4",
+		"home_node": "ow_w5_5",
+		"home_world": 5,
+		"bidirectional": true,
+	},
+	{
+		"id": "star_w7",
+		"star_node": "ow_star_5",
+		"home_node": "ow_w7_final_castle",
+		"home_world": 7,
+		"bidirectional": true,
+	},
+	{
+		"id": "star_special_gate",
+		"star_node": "ow_star_5",
+		"home_node": "ow_special_1",
+		"home_world": 0,
+		"bidirectional": false,
+	},
+]
+
 ## Registry keyed by world number. M61-M68 append new worlds here without
 ## touching the accessor API below.
 const WORLD_REGISTRY: Dictionary = {
@@ -477,6 +574,7 @@ const WORLD_REGISTRY: Dictionary = {
 	5: WORLD_5_STAGES,
 	6: WORLD_6_STAGES,
 	7: WORLD_7_STAGES,
+	8: STAR_ROAD_STAGES,
 }
 
 ## Returns deep-copied manifest records for `world_num` in play order.

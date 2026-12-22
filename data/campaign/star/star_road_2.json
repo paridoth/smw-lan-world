@@ -1,0 +1,65 @@
+{
+	"id": "star_road_2",
+	"display_name": "Star World 2",
+	"world": 8,
+	"biome": "water",
+	"size_tiles": [128, 34],
+	"spawns": { "default": [3, 30] },
+	"solids": [
+		[0, 32, 16, 2],
+		[0, 0, 2, 34],
+		[26, 28, 6, 6],
+		[52, 26, 8, 8],
+		[86, 28, 10, 6],
+		[116, 30, 12, 4]
+	],
+	"slopes": [
+		[16, 26, 32, 28, 34],
+		[60, 86, 26, 28, 34]
+	],
+	"one_ways": [
+		[34, 22, 5], [44, 18, 5], [66, 20, 6], [98, 16, 5], [108, 20, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 8, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 36, "ty": 20, "meta": {"reward_type": "coin"}},
+		{"type": "invisible", "tx": 46, "ty": 16, "meta": {}},
+		{"type": "question", "tx": 68, "ty": 18, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 100, "ty": 14, "meta": {}},
+		{"type": "turn", "tx": 102, "ty": 14, "meta": {}}
+	],
+	"coins": [
+		[36, 19], [46, 15], [68, 17], [98, 15], [100, 13]
+	],
+	"dragon_coins": [
+		[12, 30], [46, 17], [70, 16], [100, 15], [122, 28]
+	],
+	"enemies": [
+		{"type": "water", "tx": 14, "ty": 26, "variant": "cheep"},
+		{"type": "water", "tx": 30, "ty": 20, "variant": "cheep"},
+		{"type": "water", "tx": 58, "ty": 14, "variant": "torpedo_ted"},
+		{"type": "water", "tx": 80, "ty": 22, "variant": "blooper"},
+		{"type": "water", "tx": 96, "ty": 12, "variant": "cheep"},
+		{"type": "water", "tx": 112, "ty": 24, "variant": "urchin"}
+	],
+	"midpoint": [56, 24],
+	"goal_post": [125, 28],
+	"secret_exit": {
+		"key_tx": 103, "key_ty": 13,
+		"keyhole_tx": 110, "keyhole_ty": 6,
+		"target_area": "star_road_3"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "The underwater speedway: Star Road's Cheep-Chomp-current stage teaches swimming momentum management — Blue Baby Yoshi's bubble glide paired with Cheep schools that punish slow swimmers.",
+		"signature_set_piece": "A torpedo-Ted checkpoint corridor where players time dashes between charging fish, then ride a Blooper's ink-moment to a hidden turn-block shelf holding the secret key.",
+		"callback": "Water levels taught in World 2 (Soda Lake) return as pure velocity — no lava, just starlit current lanes and Cheep traffic.",
+		"beat_sheet": [
+			"Beat 1 — The launch tide: gentle cheep drifters teach swim-burst rhythm off the entry shelf; first dragon coin sits in the spawn alcove for confidence.",
+			"Beat 2 — The Cheep school slalom: three staggered one-ways split a fish highway — players weave bursts while cheeps telegraph charges.",
+			"Beat 3 — Torpedo Ted corridor: a slow dash window opens between torpedo runs; the hidden invisible block above parks the Blue Baby Yoshi bubble over the turn-block key shelf.",
+			"Beat 4 — Blooper lift & keyhole: bait a Blooper to ink-freeze the patrol, then surface-duck into the high keyhole that opens Star World 3's Lakitu sky shortcut."
+		]
+	}
+}
