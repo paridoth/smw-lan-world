@@ -6,8 +6,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M01 — Project Skeleton & Area Registry
 - [x] M02 — ENet Network Manager & Party Rules
 - [x] M03 — UDP LAN Auto-Discovery & Dedicated `--server` Flag
-- [~] M04 — Procedural 16x16 Generic Area Builder
-- [ ] M05 — Bidirectional Warp Portals (Pipes & Doors)
+- [x] M04 — Procedural 16x16 Generic Area Builder
+- [~] M05 — Bidirectional Warp Portals (Pipes & Doors)
 - [ ] M06 — SMW Core Player Movement & Area-Clamped Camera
 - [ ] M07 — Smooth Multiplayer Player Sync & Configurable Interactions
 - [ ] M08 — Synced Interactive World Objects

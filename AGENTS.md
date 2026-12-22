@@ -40,3 +40,4 @@ A Super Mario World–complete (and beyond) 2D platformer in Godot 4.8 designed 
 - **Typed Arrays**: `var ids: Array[String] = []` then append each item (don't return untyped `dict.keys()` directly for `Array[String]`).
 - **SceneTree headless tests (`--script`)**: Extend `SceneTree`, implement `func _initialize() -> void:`, load scripts via `load("res://...").new()` (not autoload names), free created nodes, and exit with `quit(0)` or `quit(1)` (NEVER `exit()`).
 - **Always verify**: Run `/home/josh/.local/bin/godot --headless --path /home/josh/projects/smw-lan-world --quit-after 2` and the milestone's `--script res://tests/test_mXX.gd` via bash before finishing.
+- **Never hang headless tests**: In `SceneTree` tests using `_process()`, set `var _ran: bool = false`, check `if _ran: return true; _ran = true` BEFORE running assertions, and ALWAYS invoke godot with `timeout 20 /home/josh/.local/bin/godot --headless ...` so a runtime error can never spin forever.
