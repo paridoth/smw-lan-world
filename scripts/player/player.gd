@@ -163,6 +163,9 @@ var _cape_spin_cooldown: float = 0.0
 signal cape_spin_used(peer_id: int)
 signal cape_dive_quake(peer_id: int, land_pos: Vector2)
 
+# --- M23: Yoshi mount hook ---
+var mounted_yoshi: Node = null # YoshiMount node currently being ridden (null = on foot)
+
 # --- Internal timers / visual handles ---
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
@@ -240,6 +243,10 @@ func configure(p_peer_id: int, p_name: String, p_color: Color, p_local: bool, ar
 		_nameplate.text = player_name
 	if _body_visual != null:
 		_body_visual.color = player_color
+
+## M23: mount/dismount callback from YoshiMount (null = dismounted).
+func set_mounted_yoshi(yoshi: Node) -> void:
+	mounted_yoshi = yoshi
 
 ## Clamps this player's camera strictly to the destination area's world bounds.
 func apply_area_camera_limits(area_bounds: Rect2) -> void:
@@ -902,6 +909,11 @@ func take_damage() -> String:
 		return "ignored"
 	if is_starman:  # M21: Starman negates all contact damage.
 		return "ignored"
+	# M23: classic SMW — Yoshi absorbs the hit and runs off!
+	if mounted_yoshi != null and mounted_yoshi.has_method("trigger_damage_flee"):
+		mounted_yoshi.call("trigger_damage_flee")
+		invuln_timer = DAMAGE_INVULN
+		return "yoshi_fled"
 	if power_state == POWER_FIRE or power_state == POWER_CAPE:
 		set_power_state(POWER_SUPER)
 		invuln_timer = DAMAGE_INVULN
