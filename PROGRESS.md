@@ -105,7 +105,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M81 — Party Mode: Free-Roam Tag / Super Crown Keep-Away
 - [x] M82 — Co-op Boss Rush Arena
 - [x] M83 — Live Friend Spectator Camera
-- [ ] M84 — End-of-Session LAN Party Awards Screen
+- [x] M84 — End-of-Session LAN Party Awards Screen
 
 ## Phase 11: Intentional 3-Tier AI World Generation & Live Level Editor
 - [ ] M85 — Tier 1: Intent Layer Brief Schema & Pluggable `IntentProvider`
