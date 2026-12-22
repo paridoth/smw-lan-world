@@ -1,0 +1,81 @@
+{
+	"id": "w7_1_valley_1",
+	"display_name": "Valley of Bowser 1",
+	"world": 7,
+	"biome": "cavern",
+	"size_tiles": [192, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 0, 192, 3],
+		[0, 32, 40, 4],
+		[56, 32, 36, 4],
+		[108, 30, 28, 6],
+		[152, 32, 40, 4],
+		[44, 3, 4, 16],
+		[92, 3, 4, 12],
+		[140, 18, 4, 14],
+		[70, 26, 6, 6],
+		[122, 26, 8, 4]
+	],
+	"slopes": [
+		[40, 56, 32, 32, 36],
+		[92, 108, 32, 30, 36],
+		[136, 152, 32, 32, 36]
+	],
+	"one_ways": [
+		[46, 24, 6],
+		[96, 20, 8],
+		[148, 24, 6],
+		[170, 26, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 13, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 60, "ty": 27, "meta": {}},
+		{"type": "dotted", "tx": 62, "ty": 27, "meta": {}},
+		{"type": "brick", "tx": 112, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 113, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "invisible", "tx": 160, "ty": 24, "meta": {}}
+	],
+	"coins": [
+		[12, 27], [13, 27],
+		[60, 26], [61, 26],
+		[96, 19], [97, 19],
+		[148, 23], [149, 23],
+		[171, 25]
+	],
+	"dragon_coins": [
+		[46, 22],
+		[72, 24],
+		[98, 16],
+		[124, 23],
+		[160, 22]
+	],
+	"enemies": [
+		{"type": "chargin_chuck", "tx": 20, "ty": 31, "variant": "charging"},
+		{"type": "spiny", "tx": 34, "ty": 31, "variant": "buzzy"},
+		{"type": "spiny", "tx": 64, "ty": 31, "variant": "buzzy"},
+		{"type": "chargin_chuck", "tx": 80, "ty": 31, "variant": "clapping"},
+		{"type": "galoomba", "tx": 100, "ty": 29, "variant": ""},
+		{"type": "spiny", "tx": 118, "ty": 25, "variant": "buzzy"},
+		{"type": "chargin_chuck", "tx": 130, "ty": 29, "variant": "charging"},
+		{"type": "spiny", "tx": 158, "ty": 31, "variant": "buzzy"},
+		{"type": "chargin_chuck", "tx": 176, "ty": 31, "variant": "pitchin"}
+	],
+	"midpoint": [96, 29],
+	"goal_post": [186, 31],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Cavern tunnel etiquette: low ceilings cap jump arcs and hanging stone pillars split the maze into lanes — teams learn to read ceiling gaps as navigation cues while Buzzy Beetles' stomp-proof shells punish careless corner pushes.",
+		"beat_sheet": [
+			"Beat 1 — The dripping mouth: a wide low tunnel introduces capped jumps; Chargin' Chuck walls near the entrance teach players to bait charges into the pillar instead of trading hits.",
+			"Beat 2 — The Buzzy warrens: two buzzy-beetle nests flank a crumbling ON/OFF block stair; shells skitter along cavern ledges, so teams kick them INTO the lane rather than across it.",
+			"Beat 3 — The hanging gauntlet: ceiling pillars force a one-way ledge climb over a buzzy patrol shelf; clapping Chargin' Chuck guards the pillar shadow and rewards precise run timing.",
+			"Beat 4 — The exit shaft: a final pitch-in Chuck plus buzzy pair defends the goal field; players stomp-bounce off shells to clear the last ceiling gap together."
+		],
+		"signature_set_piece": "The shell ferry: one player parks a kicked Buzzy shell under the pillar shadow while teammates jump it like a lift — then yeets it back down the lane at the pursuing Chuck.",
+		"callback": "Ceiling-capped jumps become the core skill of Shifting Cavern, and Buzzy shell ferrying returns in the Valley Chasm's timed lifts."
+	}
+}

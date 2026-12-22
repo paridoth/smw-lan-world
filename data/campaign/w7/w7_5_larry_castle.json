@@ -1,0 +1,64 @@
+{
+	"id": "w7_5_larry_castle",
+	"display_name": "Larry Castle",
+	"world": 7,
+	"biome": "castle",
+	"size_tiles": [112, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 32, 28, 4],
+		[42, 32, 24, 4],
+		[78, 30, 14, 6],
+		[98, 32, 14, 4],
+		[34, 27, 6, 2],
+		[66, 26, 6, 2]
+	],
+	"slopes": [
+		[28, 42, 32, 32, 36],
+		[92, 98, 30, 32, 36]
+	],
+	"one_ways": [
+		[18, 28, 5],
+		[48, 27, 6],
+		[70, 24, 6],
+		[86, 27, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 10, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 11, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 50, "ty": 26, "meta": {}},
+		{"type": "dotted", "tx": 52, "ty": 26, "meta": {}},
+		{"type": "brick", "tx": 80, "ty": 26, "meta": {}}
+	],
+	"coins": [
+		[10, 27], [11, 27],
+		[48, 25], [49, 25],
+		[70, 23], [71, 23],
+		[80, 25]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 16, "ty": 16, "variant": "thwomp"},
+		{"type": "castle", "tx": 24, "ty": 31, "variant": "dry_bones"},
+		{"type": "castle", "tx": 46, "ty": 31, "variant": "bony_beetle"},
+		{"type": "bullet_bill", "tx": 56, "ty": 30, "variant": "bullet"},
+		{"type": "castle", "tx": 68, "ty": 24, "variant": "dry_bones"},
+		{"type": "castle", "tx": 84, "ty": 29, "variant": "bony_beetle"}
+	],
+	"midpoint": [56, 31],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "koopaling_a", "tx": 88, "ty": 26, "archetype": "tilter"},
+	"intent_brief": {
+		"mechanic_to_teach": "Tilt-arena footing: Larry fights from a seesawing stone platform — teams learn that TILT is the weapon (his fireballs arc off the slope angle) and that Dry Bones escorts must be shell-jammed before they body-block the arena run.",
+		"beat_sheet": [
+			"Beat 1 — The thwomp hall: slam-cadence walking past ceiling Thwomps opens the castle; dry bones rise behind the walls to teach shell-carry etiquette through narrow halls.",
+			"Beat 2 — The bullet moat: a bill-launcher guards the mid-keep; teams jam its reload with kicked shells (the trick from Valley Chasm) to buy a safe ON/OFF crossing.",
+			"Beat 3 — The dry bones court: two reviving dry bones plus a bony beetle pack the arena approach — stomp them into shells and store one as a moving platform over the spike pit.",
+			"Beat 4 — Larry's tilting dais: the tilter archetype leans his platform, curving every fireball; players fight the TILT by attacking on the down-slope side where his shots fly high."
+		],
+		"signature_set_piece": "The tilt dump: two players stomp-jump the dais in sync on the platform's falling edge — Larry's slam stun lands on the SAME frame the third player cape-blasts him off the low side.",
+		"callback": "Larry's fireball arcs train the aim discipline used against Clown Car fire-rain, and shell-storing over spike pits returns as the team's default castle toolkit."
+	}
+}

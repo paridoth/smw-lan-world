@@ -1,0 +1,71 @@
+{
+	"id": "w7_fortress_3",
+	"display_name": "Valley Fortress",
+	"world": 7,
+	"biome": "castle",
+	"size_tiles": [140, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 32, 26, 4],
+		[40, 30, 20, 6],
+		[74, 32, 26, 4],
+		[114, 30, 26, 6],
+		[30, 27, 6, 2],
+		[62, 26, 6, 2],
+		[104, 27, 6, 2]
+	],
+	"slopes": [
+		[26, 40, 32, 30, 36],
+		[60, 74, 30, 32, 36],
+		[100, 114, 32, 30, 36]
+	],
+	"one_ways": [
+		[16, 28, 6],
+		[46, 26, 6],
+		[80, 27, 6],
+		[118, 26, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 13, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 46, "ty": 25, "meta": {}},
+		{"type": "dotted", "tx": 48, "ty": 25, "meta": {}},
+		{"type": "brick", "tx": 84, "ty": 27, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 122, "ty": 29, "meta": {"reward_type": "vine"}}
+	],
+	"coins": [
+		[12, 27], [13, 27],
+		[46, 24], [47, 24],
+		[80, 26], [81, 26],
+		[84, 26]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 14, "ty": 15, "variant": "thwomp"},
+		{"type": "castle", "tx": 22, "ty": 31, "variant": "dry_bones"},
+		{"type": "castle", "tx": 34, "ty": 31, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 50, "ty": 14, "variant": "thwomp"},
+		{"type": "bullet_bill", "tx": 58, "ty": 29, "variant": "bullet"},
+		{"type": "castle", "tx": 66, "ty": 30, "variant": "dry_bones"},
+		{"type": "castle", "tx": 86, "ty": 15, "variant": "thwomp"},
+		{"type": "castle", "tx": 94, "ty": 31, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 108, "ty": 26, "variant": "dry_bones"},
+		{"type": "castle", "tx": 124, "ty": 31, "variant": "bony_beetle"}
+	],
+	"midpoint": [76, 31],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "reznor", "tx": 86, "ty": 22, "archetype": "wheel"},
+	"intent_brief": {
+		"mechanic_to_teach": "Gauntlet cadence under fire: three hazard families (slamming Thwomps, reviving Dry Bones, rolling Bony Beetles) overlap on purpose — teams survive by assigning each family a dedicated counter-player instead of everyone freestyling.",
+		"beat_sheet": [
+			"Beat 1 — The slam gate: paired Thwomps frame the doorway; players learn the two-slam cadence that leaves a walkable beat between impacts.",
+			"Beat 2 — The bony tide: a rolling pack of Bony Beetles floods the low corridor — shell-carriers body-block the lead beetle so the line can pass above on the one-way shelf.",
+			"Beat 3 — The bill balcony: a bullet rail crosses the moat hall; teams jam or cape across while Dry Bones revive behind the walls, rewarding keeping ONE fire source ready to burn shells flat.",
+			"Beat 4 — Reznor's wheel deck: the four-headed wheel boss orbits a fire ring; players ride the wheel's own rotation to close distance, then stomp-cycle the heads in phase order."
+		],
+		"signature_set_piece": "The beetle bridge: the tank player carries a Bony Beetle shell as a rolling platform across the moat while the Thwomp-timer player counts slams aloud — the team crosses exactly on the third slam.",
+		"callback": "Assign-one-hazard-per-player discipline becomes the Final Castle's chamber doctrine, and Reznor's rotation-riding returns against the Clown Car's hover figure-eight."
+	}
+}

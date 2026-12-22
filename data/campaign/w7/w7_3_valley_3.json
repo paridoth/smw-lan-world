@@ -1,0 +1,81 @@
+{
+	"id": "w7_3_valley_3",
+	"display_name": "Valley Chasm",
+	"world": 7,
+	"biome": "cavern",
+	"size_tiles": [208, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 0, 208, 3],
+		[0, 32, 32, 4],
+		[52, 30, 20, 6],
+		[96, 28, 16, 8],
+		[140, 30, 24, 6],
+		[180, 32, 28, 4],
+		[76, 24, 6, 2],
+		[116, 22, 6, 2],
+		[168, 24, 6, 2]
+	],
+	"slopes": [
+		[32, 52, 32, 30, 36],
+		[72, 96, 30, 28, 36],
+		[112, 140, 28, 30, 36],
+		[164, 180, 30, 32, 36]
+	],
+	"one_ways": [
+		[36, 27, 8],
+		[58, 25, 8],
+		[100, 23, 8],
+		[148, 26, 8],
+		[192, 27, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 16, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 17, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 104, "ty": 25, "meta": {}},
+		{"type": "dotted", "tx": 106, "ty": 25, "meta": {}},
+		{"type": "brick", "tx": 150, "ty": 23, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 184, "ty": 29, "meta": {"reward_type": "vine"}}
+	],
+	"coins": [
+		[16, 27], [17, 27],
+		[58, 24], [59, 24],
+		[104, 24], [105, 24],
+		[150, 22], [151, 22],
+		[193, 26]
+	],
+	"dragon_coins": [
+		[38, 23],
+		[78, 20],
+		[104, 20],
+		[150, 19],
+		[196, 23]
+	],
+	"enemies": [
+		{"type": "bullet_bill", "tx": 40, "ty": 29, "variant": "bullet"},
+		{"type": "spiny", "tx": 58, "ty": 29, "variant": ""},
+		{"type": "bullet_bill", "tx": 84, "ty": 27, "variant": "bullet"},
+		{"type": "spiny", "tx": 100, "ty": 27, "variant": ""},
+		{"type": "bullet_bill", "tx": 128, "ty": 26, "variant": "banzai"},
+		{"type": "spiny", "tx": 144, "ty": 29, "variant": ""},
+		{"type": "lakitu", "tx": 152, "ty": 10, "variant": ""},
+		{"type": "bullet_bill", "tx": 172, "ty": 29, "variant": "bullet"},
+		{"type": "spiny", "tx": 190, "ty": 31, "variant": ""}
+	],
+	"midpoint": [104, 27],
+	"goal_post": [200, 31],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Timed chasm sprints: Bullet and Banzai Bills launch on fixed rails across the pit line — teams read each bill's cadence like a metronome and cross only in the dead beats between launches.",
+		"beat_sheet": [
+			"Beat 1 — The rail mouth: a single bullet rail teaches bill-reading; players learn that launched bills travel straight and NEVER track, so pillars are safe pockets.",
+			"Beat 2 — The double gap: two parallel rails cross the first chasm pair; one player tanks on the far shelf while the other sprints both dead-beat windows back to back.",
+			"Beat 3 — The Banzai crossing: the chasm's widest span is guarded by a roaming Banzai Bill plus Lakitu hover support — shell a bullet INTO the Banzai's lane to jam its reload window.",
+			"Beat 4 — The spiny stair: the exit climb stacks spiny-ledged shelves; players cape or shell-bounce past spinies rather than trading shield hits mid-jump."
+		],
+		"signature_set_piece": "The rail jam: a timed kick sends a Bullet Bill up the Banzai's launch rail exactly as it reloads — both bills collide and clear the crossing for the whole team.",
+		"callback": "Bill-rail cadence reading returns in the Lava Vault's timed steam vents, and the shell-jam trick reappears at Larry Castle's arena entrance."
+	}
+}

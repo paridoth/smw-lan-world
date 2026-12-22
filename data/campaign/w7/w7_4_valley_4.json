@@ -1,0 +1,88 @@
+{
+	"id": "w7_4_valley_4",
+	"display_name": "Lava Vault",
+	"world": 7,
+	"biome": "cavern",
+	"size_tiles": [192, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 0, 192, 3],
+		[0, 32, 28, 4],
+		[44, 30, 12, 6],
+		[70, 28, 10, 8],
+		[94, 26, 12, 10],
+		[120, 28, 12, 8],
+		[146, 30, 14, 6],
+		[172, 32, 20, 4]
+	],
+	"slopes": [
+		[28, 44, 32, 30, 36],
+		[56, 70, 30, 28, 36],
+		[106, 120, 26, 28, 36],
+		[132, 146, 28, 30, 36],
+		[160, 172, 30, 32, 36]
+	],
+	"one_ways": [
+		[34, 26, 6],
+		[60, 24, 6],
+		[86, 22, 6],
+		[134, 25, 6],
+		[158, 27, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 13, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 76, "ty": 24, "meta": {}},
+		{"type": "dotted", "tx": 78, "ty": 24, "meta": {}},
+		{"type": "brick", "tx": 98, "ty": 22, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 150, "ty": 27, "meta": {}},
+		{"type": "question", "tx": 166, "ty": 29, "meta": {"reward_type": "vine"}}
+	],
+	"coins": [
+		[12, 27], [13, 27],
+		[76, 23], [77, 23],
+		[86, 21], [87, 21],
+		[98, 21], [99, 21],
+		[134, 24]
+	],
+	"dragon_coins": [
+		[35, 22],
+		[76, 20],
+		[99, 18],
+		[135, 21],
+		[178, 28]
+	],
+	"enemies": [
+		{"type": "piranha_plant", "tx": 36, "ty": 30, "variant": ""},
+		{"type": "piranha_plant", "tx": 62, "ty": 28, "variant": ""},
+		{"type": "chargin_chuck", "tx": 74, "ty": 27, "variant": "charging"},
+		{"type": "piranha_plant", "tx": 96, "ty": 25, "variant": ""},
+		{"type": "rex", "tx": 100, "ty": 25, "variant": ""},
+		{"type": "piranha_plant", "tx": 124, "ty": 27, "variant": ""},
+		{"type": "chargin_chuck", "tx": 138, "ty": 29, "variant": "clapping"},
+		{"type": "piranha_plant", "tx": 150, "ty": 29, "variant": ""},
+		{"type": "galoomba", "tx": 178, "ty": 31, "variant": ""}
+	],
+	"midpoint": [96, 24],
+	"goal_post": [186, 31],
+	"secret_exit": {
+		"key_tx": 151,
+		"key_ty": 26,
+		"keyhole_tx": 134,
+		"keyhole_ty": 20,
+		"target_area": "w7_final_castle"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Lava-step precision: the vault floor is a stair of narrow shelves over glowing lava pits with piranha plants erupting from every riser — teams learn one-jump-per-shelf discipline and that pipe mouths telegraph their bite on a timer.",
+		"beat_sheet": [
+			"Beat 1 — The first risers: three single-tile-wide steps teach committed jumps; piranha plants in the side pipes bite on a visible in-out cadence players must wait out.",
+			"Beat 2 — The chuck ledge: a charging Chargin' Chuck paces the mid-vault shelf over lava — players lure his charge so he smashes himself past, then vault the gap he cleared.",
+			"Beat 3 — The Rex overpass: the high shelf pairs a Rex with twin pipe piranhas; one player draws fire while the other flips across on the one-way ledge line.",
+			"Beat 4 — The key crack: past the goal ridge a turn block hides the SECRET KEY; the fissure keyhole in the vault ceiling opens the BACK DOOR shortcut straight into Bowser's Final Castle."
+		],
+		"signature_set_piece": "The piranha ferry: players time kicks so a shell rides the erupting piranha's pipe updraft, carrying the key-holder across the widest lava gap without a single risky jump.",
+		"callback": "The key-crack back door is Valley 4's gift to teams that scout every turn block — the same fissure trick reappears inside the Final Castle's service tunnel."
+	}
+}

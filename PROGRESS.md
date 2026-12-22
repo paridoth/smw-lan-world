@@ -82,8 +82,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M62 — World 4: Twin Bridges & Skyways
 - [x] M63 — World 5: Forest of Illusion
 - [x] M64 — World 6: Chocolate Crags
-- [~] M65 — World 7: Valley of Bowser
-- [ ] M66 — Star Road (5 Secret Stages)
+- [x] M65 — World 7: Valley of Bowser
+- [~] M66 — Star Road (5 Secret Stages)
 - [ ] M67 — Special World (8 Expert Stages + Autumn Reward)
 - [ ] M68 — Automated Campaign Exit & Graph-Reachability Audit
 

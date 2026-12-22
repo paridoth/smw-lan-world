@@ -394,6 +394,79 @@ const WORLD_6_STAGES: Array[Dictionary] = [
 	},
 ]
 
+## M65 — World 7 is the subterranean climax: Valley of Bowser's five stages
+## plus Ghost House 3, Fortress 3, and the Final Castle. The FRONT DOOR route
+## chains ow_w7_1 -> ow_w7_ghost (Ghost House) -> ow_w7_fortress -> ow_w7_4 ->
+## ow_w7_larry -> ow_w7_final_castle, while BACK DOOR shortcuts ride on JSON
+## secret exits: w7_2's keyhole drops into Valley Fortress and w7_4's fissure
+## keyhole opens straight onto Bowser's doorstep.
+const WORLD_7_STAGES: Array[Dictionary] = [
+	{
+		"stage_id": "w7_1_valley_1",
+		"display_name": "Valley of Bowser 1",
+		"biome": "cavern",
+		"file": "res://data/campaign/w7/w7_1_valley_1.json",
+		"overworld_node": "ow_w7_1",
+		"edges": ["ow_w7_ghost", "ow_w7_2"],
+	},
+	{
+		"stage_id": "w7_ghost_house_3",
+		"display_name": "Valley Ghost House",
+		"biome": "ghost",
+		"file": "res://data/campaign/w7/w7_ghost_house_3.json",
+		"overworld_node": "ow_w7_ghost",
+		"edges": ["ow_w7_fortress"],
+	},
+	{
+		"stage_id": "w7_2_valley_2",
+		"display_name": "Shifting Cavern",
+		"biome": "cavern",
+		"file": "res://data/campaign/w7/w7_2_valley_2.json",
+		"overworld_node": "ow_w7_2",
+		"edges": ["ow_w7_3", "ow_w7_fortress"],
+	},
+	{
+		"stage_id": "w7_3_valley_3",
+		"display_name": "Valley Chasm",
+		"biome": "cavern",
+		"file": "res://data/campaign/w7/w7_3_valley_3.json",
+		"overworld_node": "ow_w7_3",
+		"edges": ["ow_w7_4"],
+	},
+	{
+		"stage_id": "w7_4_valley_4",
+		"display_name": "Lava Vault",
+		"biome": "cavern",
+		"file": "res://data/campaign/w7/w7_4_valley_4.json",
+		"overworld_node": "ow_w7_4",
+		"edges": ["ow_w7_larry", "ow_w7_final_castle"],
+	},
+	{
+		"stage_id": "w7_5_larry_castle",
+		"display_name": "Larry Castle",
+		"biome": "castle",
+		"file": "res://data/campaign/w7/w7_5_larry_castle.json",
+		"overworld_node": "ow_w7_larry",
+		"edges": ["ow_w7_final_castle"],
+	},
+	{
+		"stage_id": "w7_fortress_3",
+		"display_name": "Valley Fortress",
+		"biome": "castle",
+		"file": "res://data/campaign/w7/w7_fortress_3.json",
+		"overworld_node": "ow_w7_fortress",
+		"edges": ["ow_w7_4"],
+	},
+	{
+		"stage_id": "w7_final_castle",
+		"display_name": "Bowser Final Castle",
+		"biome": "castle",
+		"file": "res://data/campaign/w7/w7_final_castle.json",
+		"overworld_node": "ow_w7_final_castle",
+		"edges": [],
+	},
+]
+
 ## Registry keyed by world number. M61-M68 append new worlds here without
 ## touching the accessor API below.
 const WORLD_REGISTRY: Dictionary = {
@@ -403,6 +476,7 @@ const WORLD_REGISTRY: Dictionary = {
 	4: WORLD_4_STAGES,
 	5: WORLD_5_STAGES,
 	6: WORLD_6_STAGES,
+	7: WORLD_7_STAGES,
 }
 
 ## Returns deep-copied manifest records for `world_num` in play order.

@@ -1,0 +1,85 @@
+{
+	"id": "w7_2_valley_2",
+	"display_name": "Shifting Cavern",
+	"world": 7,
+	"biome": "cavern",
+	"size_tiles": [192, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 0, 192, 3],
+		[0, 32, 36, 4],
+		[72, 32, 40, 4],
+		[150, 32, 42, 4],
+		[36, 26, 8, 2],
+		[52, 22, 8, 2],
+		[112, 26, 8, 2],
+		[170, 24, 8, 2]
+	],
+	"slopes": [
+		[30, 36, 32, 26, 36],
+		[144, 150, 32, 32, 36]
+	],
+	"one_ways": [
+		[40, 29, 6],
+		[48, 25, 6],
+		[60, 21, 6],
+		[84, 27, 8],
+		[96, 23, 8],
+		[108, 19, 8],
+		[160, 28, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 14, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 15, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 96, "ty": 26, "meta": {}},
+		{"type": "dotted", "tx": 98, "ty": 26, "meta": {}},
+		{"type": "brick", "tx": 164, "ty": 27, "meta": {"reward_type": "vine"}},
+		{"type": "turn", "tx": 176, "ty": 30, "meta": {}}
+	],
+	"coins": [
+		[14, 27], [15, 27],
+		[84, 26], [85, 26],
+		[96, 25], [97, 25],
+		[108, 18], [109, 18],
+		[161, 26]
+	],
+	"dragon_coins": [
+		[42, 23],
+		[62, 17],
+		[110, 15],
+		[128, 20],
+		[178, 26]
+	],
+	"enemies": [
+		{"type": "swooper", "tx": 44, "ty": 8, "variant": ""},
+		{"type": "spiny", "tx": 56, "ty": 31, "variant": "buzzy"},
+		{"type": "swooper", "tx": 90, "ty": 6, "variant": ""},
+		{"type": "chargin_chuck", "tx": 104, "ty": 22, "variant": "clapping"},
+		{"type": "rex", "tx": 124, "ty": 31, "variant": ""},
+		{"type": "swooper", "tx": 156, "ty": 8, "variant": ""},
+		{"type": "chargin_chuck", "tx": 170, "ty": 23, "variant": "charging"},
+		{"type": "galoomba", "tx": 184, "ty": 31, "variant": ""}
+	],
+	"midpoint": [96, 25],
+	"goal_post": [186, 31],
+	"secret_exit": {
+		"key_tx": 177,
+		"key_ty": 29,
+		"keyhole_tx": 170,
+		"keyhole_ty": 19,
+		"target_area": "w7_fortress_3"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Ceiling-shift traversal: crumbling stone ledges drop on a rhythm while Swoopers dive from the rock head — teams learn to move BETWEEN swoop cycles and to treat one-way shelves as reload windows for the next jump.",
+		"beat_sheet": [
+			"Beat 1 — The drip entrance: first ledge shelf sits under a swooping ceiling; players practice waiting out the dive instead of jumping into it.",
+			"Beat 2 — The collapsing stair: three staggered one-way shelves force rhythm jumps timed between Swooper dives; buzzy beetles patrol the floor below to punish dropped runs.",
+			"Beat 3 — The ON/OFF chasm: a trick-block bridge crosses the deepest shaft while a clapping Chuck anchors the mid-shelf — tank players body-block, runners cross on the solid phase.",
+			"Beat 4 — The key shelf: past the goal field's ridge, a turn block hides the SECRET KEY; the cliff keyhole above opens the shortcut straight into Valley Fortress."
+		],
+		"signature_set_piece": "The swoop shield: one player stands on the lower ledge and dares the Swooper to dive (it locks on and stalls), buying the whole team a free rhythm-jump window across the ON/OFF chasm.",
+		"callback": "Rhythm-timed ledge hops become the backbone of Valley Chasm's timed jumps, and the key-shelf keyhole pattern reappears in the Lava Vault's final door."
+	}
+}
