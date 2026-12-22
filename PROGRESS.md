@@ -70,13 +70,13 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M52 — Interactive Overworld Map Engine
 - [x] M53 — Live Friend Pins & Warp-to-Friend
 - [x] M54 — Animated Path, Bridge & Boulder Unlocks
-- [~] M55 — Sub-Maps & Star Road / Special World Transitions
+- [x] M55 — Sub-Maps & Star Road / Special World Transitions
 - [x] M56 — Data-Driven `StageData` JSON Stage Loader
-- [ ] M57 — Camera Zones, Auto-Scroll & Bonus Sub-Areas
-- [ ] M58 — Non-Blocking Pause Menu & Host Rules Editor
+- [x] M57 — Camera Zones, Auto-Scroll & Bonus Sub-Areas
+- [x] M58 — Non-Blocking Pause Menu & Host Rules Editor
 
 ## Phase 8: Full Handcrafted Campaign Worlds
-- [ ] M59 — World 1: Yoshi's Meadow
+- [~] M59 — World 1: Yoshi's Meadow
 - [ ] M60 — World 2: Donut Highlands
 - [ ] M61 — World 3: Vanilla Caverns
 - [ ] M62 — World 4: Twin Bridges & Skyways
