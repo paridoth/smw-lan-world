@@ -117,7 +117,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M91 — Always-On Dedicated Server Admin CLI & Dashboard
 
 ## Phase 12: Hardening, Performance & Release Packaging
-- [ ] M92 — 16-Player Headless Bot Stress Test & Delta Compression
+- [x] M92 — 16-Player Headless Bot Stress Test & Delta Compression
 - [ ] M93 — Desync & Edge-Case Hardening Suite
 - [ ] M94 — Unified Automated Regression Suite (`scripts/run_tests.sh`)
 - [ ] M95 — Cross-Platform Export Presets (Linux & Windows)
