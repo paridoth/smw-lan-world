@@ -59,8 +59,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 
 ## Phase 6: Boss Encounters & Co-op Scaling
 - [x] M45 — Boss Arena Controller & Co-op HP Scaling
-- [~] M46 — Reznor (Fortress Rotating Wheel Boss)
-- [ ] M47 — Koopaling Archetypes A
+- [x] M46 — Reznor (Fortress Rotating Wheel Boss)
+- [~] M47 — Koopaling Archetypes A
 - [ ] M48 — Koopaling Archetypes B
 - [ ] M49 — Big Boo Boss
 - [ ] M50 — Final Boss: Clown Car Showdown & LAN Credits
