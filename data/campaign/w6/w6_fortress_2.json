@@ -1,0 +1,59 @@
+{
+	"id": "w6_fortress_2",
+	"display_name": "Chocolate Fortress",
+	"world": 6,
+	"biome": "castle",
+	"size_tiles": [112, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 32, 28, 4],
+		[36, 32, 24, 4],
+		[68, 30, 16, 6],
+		[92, 32, 20, 4]
+	],
+	"slopes": [],
+	"one_ways": [
+		[30, 28, 4],
+		[62, 27, 4],
+		[86, 26, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 10, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 11, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 64, "ty": 29, "meta": {}},
+		{"type": "dotted", "tx": 66, "ty": 29, "meta": {}},
+		{"type": "brick", "tx": 96, "ty": 27, "meta": {}}
+	],
+	"coins": [
+		[10, 27], [12, 27],
+		[30, 27],
+		[65, 28],
+		[97, 26]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 14, "ty": 16, "variant": "thwomp"},
+		{"type": "castle", "tx": 22, "ty": 31, "variant": "dry_bones"},
+		{"type": "castle", "tx": 40, "ty": 17, "variant": "thwomp"},
+		{"type": "castle", "tx": 50, "ty": 31, "variant": "dry_bones"},
+		{"type": "castle", "tx": 62, "ty": 31, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 76, "ty": 18, "variant": "thwomp"},
+		{"type": "castle", "tx": 94, "ty": 31, "variant": "dry_bones"}
+	],
+	"midpoint": [72, 29],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "reznor", "tx": 86, "ty": 22, "archetype": "wheel"},
+	"intent_brief": {
+		"mechanic_to_teach": "Ceiling discipline: Chocolate Fortress is a slam gallery — Thwomps telegraph on a rhythm while Dry Bones rise from fudge pits, teaching players to fight on the FLOOR plane and only commit upward for boss angles.",
+		"beat_sheet": [
+			"Beat 1 — The slam overture: two Thwomps gate the entry hall on alternating cadences; teams learn slam-and-wait spacing while Dry Bones shamble the gaps between.",
+			"Beat 2 — The pit line: a fudge-pit gap spanned by one-way ledges and ON/OFF trick steps; Dry Bones thrown into pits buy crossing windows.",
+			"Beat 3 — The boiler room: Bony Beetles boil up beside a mid-height Thwomp; the room's shell traffic is deliberately lethal — stomp timing over shell spam.",
+			"Beat 4 — Reznor's wheel hall: the four-Reznor arena sits behind the final slam; the 'wheel' archetype rolls fire across floor ledges, so teams fight from the high one-ways and drop to stomp."
+		],
+		"signature_set_piece": "The slam shield: a player body-blocks (invincibility-window style) under a Thwomp slam while teammates cross the pit line behind them — the fortress gate opens on borrowed timing.",
+		"callback": "Reznor's wheel-of-fire pattern returns in World 7's tower, and the pit-line one-way ledge trick previews Wendy's moat bridges."
+	}
+}

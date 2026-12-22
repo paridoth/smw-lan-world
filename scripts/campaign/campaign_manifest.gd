@@ -330,6 +330,70 @@ const WORLD_5_STAGES: Array[Dictionary] = [
 	},
 ]
 
+## M64 — World 6 is the Chocolate Island gauntlet. The main route chains
+## ow_w6_1 -> ... -> ow_w6_castle -> ow_w7_1, while w6_2's JSON secret exit
+## (hidden key + cliff keyhole) breaks out to the ow_w6_5 bonus cavern, which
+## shortcuts STRAIGHT past the fortress into Wendy Castle's doorstep.
+const WORLD_6_STAGES: Array[Dictionary] = [
+	{
+		"stage_id": "w6_1_choco_island",
+		"display_name": "Chocolate Crags 1",
+		"biome": "plains",
+		"file": "res://data/campaign/w6/w6_1_choco_island_1.json",
+		"overworld_node": "ow_w6_1",
+		"edges": ["ow_w6_2"],
+	},
+	{
+		"stage_id": "w6_2_choco_dynamic",
+		"display_name": "Chocolate Shifting Sands",
+		"biome": "plains",
+		"file": "res://data/campaign/w6/w6_2_choco_dynamic.json",
+		"overworld_node": "ow_w6_2",
+		"edges": ["ow_w6_3", "ow_w6_5"],
+	},
+	{
+		"stage_id": "w6_3_choco_canyon",
+		"display_name": "Cocoa Canyon",
+		"biome": "sky",
+		"file": "res://data/campaign/w6/w6_3_choco_canyon.json",
+		"overworld_node": "ow_w6_3",
+		"edges": ["ow_w6_4"],
+	},
+	{
+		"stage_id": "w6_4_choco_cavern",
+		"display_name": "Fudge Depths",
+		"biome": "cavern",
+		"file": "res://data/campaign/w6/w6_4_choco_cavern.json",
+		"overworld_node": "ow_w6_4",
+		"edges": ["ow_w6_fortress"],
+	},
+	{
+		"stage_id": "w6_5_choco_secret",
+		"display_name": "Chocolate Secret",
+		"biome": "cavern",
+		"file": "res://data/campaign/w6/w6_5_choco_secret.json",
+		"overworld_node": "ow_w6_5",
+		"edges": ["ow_w6_castle"],
+		"is_secret": true,
+	},
+	{
+		"stage_id": "w6_fortress",
+		"display_name": "Chocolate Fortress",
+		"biome": "castle",
+		"file": "res://data/campaign/w6/w6_fortress_2.json",
+		"overworld_node": "ow_w6_fortress",
+		"edges": ["ow_w6_castle"],
+	},
+	{
+		"stage_id": "w6_castle_6",
+		"display_name": "Wendy Castle",
+		"biome": "castle",
+		"file": "res://data/campaign/w6/w6_castle_6.json",
+		"overworld_node": "ow_w6_castle",
+		"edges": ["ow_w7_1"],
+	},
+]
+
 ## Registry keyed by world number. M61-M68 append new worlds here without
 ## touching the accessor API below.
 const WORLD_REGISTRY: Dictionary = {
@@ -338,6 +402,7 @@ const WORLD_REGISTRY: Dictionary = {
 	3: WORLD_3_STAGES,
 	4: WORLD_4_STAGES,
 	5: WORLD_5_STAGES,
+	6: WORLD_6_STAGES,
 }
 
 ## Returns deep-copied manifest records for `world_num` in play order.

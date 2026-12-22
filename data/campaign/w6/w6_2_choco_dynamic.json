@@ -1,0 +1,81 @@
+{
+	"id": "w6_2_choco_dynamic",
+	"display_name": "Chocolate Shifting Sands",
+	"world": 6,
+	"biome": "plains",
+	"size_tiles": [192, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 48, 4],
+		[64, 30, 40, 4],
+		[120, 30, 72, 4]
+	],
+	"slopes": [
+		[24, 40, 26, 30, 34],
+		[40, 48, 30, 24, 34],
+		[104, 120, 30, 26, 34],
+		[120, 136, 26, 30, 34]
+	],
+	"one_ways": [
+		[52, 22, 8],
+		[84, 24, 8],
+		[96, 20, 8],
+		[152, 24, 8],
+		[176, 22, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 13, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 86, "ty": 22, "meta": {}},
+		{"type": "dotted", "tx": 88, "ty": 22, "meta": {}},
+		{"type": "brick", "tx": 97, "ty": 18, "meta": {"reward_type": "coin"}},
+		{"type": "turn", "tx": 154, "ty": 26, "meta": {}},
+		{"type": "question", "tx": 160, "ty": 25, "meta": {"reward_type": "vine"}}
+	],
+	"coins": [
+		[12, 24], [13, 24],
+		[54, 21], [55, 21],
+		[86, 20], [87, 20],
+		[154, 22], [155, 22],
+		[178, 20]
+	],
+	"dragon_coins": [
+		[30, 16],
+		[98, 16],
+		[128, 24],
+		[155, 19],
+		[180, 17]
+	],
+	"enemies": [
+		{"type": "galoomba", "tx": 20, "ty": 29, "variant": ""},
+		{"type": "rex", "tx": 44, "ty": 23, "variant": ""},
+		{"type": "chargin_chuck", "tx": 70, "ty": 29, "variant": "charging"},
+		{"type": "koopa", "tx": 84, "ty": 29, "variant": "green"},
+		{"type": "rex", "tx": 126, "ty": 23, "variant": ""},
+		{"type": "chargin_chuck", "tx": 150, "ty": 29, "variant": "pitchin"},
+		{"type": "galoomba", "tx": 170, "ty": 29, "variant": ""},
+		{"type": "rex", "tx": 184, "ty": 29, "variant": ""}
+	],
+	"midpoint": [96, 23],
+	"goal_post": [186, 29],
+	"secret_exit": {
+		"key_tx": 155,
+		"key_ty": 24,
+		"keyhole_tx": 180,
+		"keyhole_ty": 20,
+		"target_area": "w6_5_choco_secret"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Dynamic route choice: the sand crumble into two simultaneous paths — a fast high one-way ledge line over crumbling ground, or a slow safe valley floor — and the stage REWARDS teams who split up, because each route arms the other.",
+		"beat_sheet": [
+			"Beat 1 — The twin gate: the fork is telegraphed — a one-way cloud line climbs LEFT while the ground route rolls RIGHT; both reach the midway, so teams choose their own tempo.",
+			"Beat 2 — High route, low risk: the ledge line crosses ON/OFF trick blocks above the floor Rexes' fireball arc, banking the high dragon coin without ever touching sand.",
+			"Beat 3 — Floor route, key hunt: valley runners push past Chargin' Chuck walls to a turn-block cache; the SECRET KEY hides under the turn block, visible only from the high route's viewpoint.",
+			"Beat 4 — Reunite at the dune: both routes converge on the goal field; the key-bearing player opens the cliff keyhole above the sand for a shortcut into Chocolate Secret."
+		],
+		"signature_set_piece": "The pincer reveal: floor runners kick a shell off the cliff edge mid-charge while high-route players shell-jump it across the gap — the bounce reveals the turn block AND clears the Chuck wall in one coordinated trick.",
+		"callback": "The two-route split returns as Wendy's own pipe-decoy gimmick, and the cliff keyhole shortcut is reused by the Chocolate Secret exit straight toward Wendy Castle."
+	}
+}

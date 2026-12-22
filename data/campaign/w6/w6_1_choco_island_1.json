@@ -1,0 +1,75 @@
+{
+	"id": "w6_1_choco_island_1",
+	"display_name": "Chocolate Crags 1",
+	"world": 6,
+	"biome": "plains",
+	"size_tiles": [208, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 36, 4],
+		[52, 26, 28, 8],
+		[96, 22, 20, 12],
+		[132, 30, 76, 4]
+	],
+	"slopes": [
+		[36, 52, 30, 26, 34],
+		[80, 96, 26, 22, 34],
+		[116, 132, 22, 30, 34]
+	],
+	"one_ways": [
+		[44, 24, 6],
+		[88, 20, 6],
+		[150, 24, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 10, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 11, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 12, "ty": 25, "meta": {}},
+		{"type": "on_off", "tx": 60, "ty": 20, "meta": {}},
+		{"type": "dotted", "tx": 62, "ty": 20, "meta": {}},
+		{"type": "brick", "tx": 100, "ty": 17, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 160, "ty": 25, "meta": {"reward_type": "vine"}},
+		{"type": "invisible", "tx": 196, "ty": 18, "meta": {}}
+	],
+	"coins": [
+		[10, 24], [11, 24], [12, 24],
+		[56, 25], [57, 25],
+		[88, 19], [89, 19],
+		[152, 23], [153, 23],
+		[161, 24]
+	],
+	"dragon_coins": [
+		[8, 15],
+		[61, 17],
+		[103, 14],
+		[151, 20],
+		[197, 15]
+	],
+	"enemies": [
+		{"type": "galoomba", "tx": 22, "ty": 29, "variant": ""},
+		{"type": "rex", "tx": 62, "ty": 25, "variant": ""},
+		{"type": "chargin_chuck", "tx": 70, "ty": 25, "variant": "charging"},
+		{"type": "koopa", "tx": 104, "ty": 21, "variant": "green"},
+		{"type": "rex", "tx": 110, "ty": 21, "variant": ""},
+		{"type": "chargin_chuck", "tx": 150, "ty": 29, "variant": "clapping"},
+		{"type": "galoomba", "tx": 168, "ty": 29, "variant": ""},
+		{"type": "chargin_chuck", "tx": 180, "ty": 29, "variant": "charging"},
+		{"type": "rex", "tx": 198, "ty": 29, "variant": ""}
+	],
+	"midpoint": [104, 21],
+	"goal_post": [202, 29],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Steep-slope momentum: Chocolate Island's signature crags are long rolling descents and sharp climbs — players learn that speed carries them up Chocolate slopes (and that a Rex's fireballs punish standing still at the crest).",
+		"beat_sheet": [
+			"Beat 1 — The cocoa foothill: a gentle ramp teaches slope momentum; Galoomba patrols on the flat warn that stopping dead is how you get body-checked into the first Rex.",
+			"Beat 2 — The twin crags: two steep stepped climbs (30->26->22) with an ON/OFF block shortcut stair; Chargin' Chucks pace the plateaus so players time runs BETWEEN chuck charges.",
+			"Beat 3 — The Rex ridge: the high plateau (y=22) is a red-Rex perch spitting fireballs downhill; players use the slope's speed to crest before the second fireball cycle.",
+			"Beat 4 — The long chocolate slide: one committed downhill run past clapping Chargin' Chuck walls into the goal field — brake too little and you overshoot the pipe-free landing."
+		],
+		"signature_set_piece": "The crest-check: one player tanks a Rex fireball on the ridge crest while another sprints the steep descent, trading hits to buy the whole team a downhill speed run.",
+		"callback": "The steep-climb momentum lesson becomes the core trick of Chocolate Shifting Sands, and Chargin' Chucks reappear as wall-hugging defenders in Fudge Depths."
+	}
+}

@@ -1,0 +1,78 @@
+{
+	"id": "w6_4_choco_cavern",
+	"display_name": "Fudge Depths",
+	"world": 6,
+	"biome": "cavern",
+	"size_tiles": [192, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 40, 4],
+		[56, 28, 32, 6],
+		[104, 30, 32, 4],
+		[152, 28, 40, 6],
+		[0, 0, 192, 6],
+		[60, 12, 20, 4],
+		[130, 10, 24, 4]
+	],
+	"slopes": [
+		[40, 56, 30, 28, 34],
+		[88, 104, 28, 30, 34],
+		[136, 152, 30, 28, 34]
+	],
+	"one_ways": [
+		[46, 24, 6],
+		[96, 24, 6],
+		[160, 22, 8]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 14, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 15, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 90, "ty": 26, "meta": {}},
+		{"type": "dotted", "tx": 92, "ty": 26, "meta": {}},
+		{"type": "on_off", "tx": 94, "ty": 25, "meta": {}},
+		{"type": "dotted", "tx": 96, "ty": 25, "meta": {}},
+		{"type": "brick", "tx": 134, "ty": 20, "meta": {"reward_type": "coin"}},
+		{"type": "question", "tx": 170, "ty": 23, "meta": {"reward_type": "vine"}}
+	],
+	"coins": [
+		[14, 24], [15, 24],
+		[62, 27], [63, 27],
+		[91, 24], [93, 24],
+		[135, 19],
+		[171, 22]
+	],
+	"dragon_coins": [
+		[30, 16],
+		[92, 20],
+		[118, 27],
+		[135, 16],
+		[180, 24]
+	],
+	"enemies": [
+		{"type": "galoomba", "tx": 20, "ty": 29, "variant": ""},
+		{"type": "spiny", "tx": 36, "ty": 29, "variant": "spiny"},
+		{"type": "spiny", "tx": 64, "ty": 27, "variant": "buzzy"},
+		{"type": "chargin_chuck", "tx": 74, "ty": 27, "variant": "charging"},
+		{"type": "spiny", "tx": 100, "ty": 29, "variant": "spiny"},
+		{"type": "spiny", "tx": 118, "ty": 29, "variant": "buzzy"},
+		{"type": "koopa", "tx": 144, "ty": 29, "variant": "red"},
+		{"type": "chargin_chuck", "tx": 162, "ty": 27, "variant": "clapping"},
+		{"type": "spiny", "tx": 184, "ty": 27, "variant": "spiny"}
+	],
+	"midpoint": [104, 29],
+	"goal_post": [188, 27],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Shell discipline underground: Spiny shells can't be safely kicked in corridors, while fireproof Buzzy shells CAN — Fudge Depths teaches players to sort every shell they meet by color before the ON/OFF bridge crossing.",
+		"beat_sheet": [
+			"Beat 1 — The drip entrance: a gentle subterranean slope pairs Spiny patrols with low ceilings; players learn that stomping Spinys beats shelling them in tight tunnels.",
+			"Beat 2 — The Buzzy vault: fireproof Buzzy Beetles hide under ceiling ledges; one well-placed stomp flips a shell that plows through the Chargin' Chuck wall further in.",
+			"Beat 3 — The ON/OFF chasm bridge: a dotted-block span over a bottomless fudge pit toggles on a timer; teams cross in cadence while Spinys throw shells that ricochet off the blocks.",
+			"Beat 4 — The goal grotto: a final slope run past clapping Chuck walls ends at a vine-gated exit — the vine is the fast route, the slope is the safe one."
+		],
+		"signature_set_piece": "The Buzzy avalanche: one player flips a Buzzy shell down the entry slope while others time the ON/OFF bridge — the ricocheting shell clears every Spiny line so the bridge crossing runs uncontested.",
+		"callback": "Ricocheting shells in tunnels return in the Chocolate Fortress boiler rooms, and the timed-block cadence previews Wendy's flick-screen bridges."
+	}
+}

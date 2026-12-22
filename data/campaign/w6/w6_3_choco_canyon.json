@@ -1,0 +1,77 @@
+{
+	"id": "w6_3_choco_canyon",
+	"display_name": "Cocoa Canyon",
+	"world": 6,
+	"biome": "sky",
+	"size_tiles": [192, 36],
+	"spawns": {"default": [5, 25]},
+	"solids": [
+		[0, 26, 20, 4],
+		[34, 24, 8, 3],
+		[52, 22, 6, 3],
+		[72, 26, 10, 4],
+		[104, 22, 6, 3],
+		[126, 24, 8, 3],
+		[156, 26, 12, 4],
+		[182, 24, 10, 4]
+	],
+	"slopes": [],
+	"one_ways": [
+		[24, 23, 6],
+		[44, 21, 5],
+		[62, 19, 6],
+		[86, 20, 5],
+		[98, 18, 5],
+		[138, 20, 6],
+		[172, 22, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 8, "ty": 21, "meta": {}},
+		{"type": "question", "tx": 9, "ty": 21, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 63, "ty": 16, "meta": {}},
+		{"type": "dotted", "tx": 65, "ty": 16, "meta": {}},
+		{"type": "brick", "tx": 99, "ty": 15, "meta": {"reward_type": "coin"}},
+		{"type": "invisible", "tx": 174, "ty": 18, "meta": {}}
+	],
+	"coins": [
+		[8, 20], [9, 20],
+		[64, 15], [66, 15],
+		[87, 19],
+		[139, 19],
+		[175, 21]
+	],
+	"dragon_coins": [
+		[10, 14],
+		[64, 12],
+		[99, 12],
+		[140, 16],
+		[175, 14]
+	],
+	"enemies": [
+		{"type": "bullet_bill", "tx": 28, "ty": 20, "variant": "bullet"},
+		{"type": "koopa", "tx": 38, "ty": 23, "variant": "paratroopa"},
+		{"type": "bullet_bill", "tx": 56, "ty": 17, "variant": "banzai"},
+		{"type": "koopa", "tx": 76, "ty": 25, "variant": "paratroopa"},
+		{"type": "bullet_bill", "tx": 92, "ty": 14, "variant": "bullet"},
+		{"type": "koopa", "tx": 110, "ty": 21, "variant": "paratroopa"},
+		{"type": "bullet_bill", "tx": 130, "ty": 19, "variant": "banzai"},
+		{"type": "koopa", "tx": 160, "ty": 25, "variant": "paratroopa"},
+		{"type": "bullet_bill", "tx": 184, "ty": 20, "variant": "bullet"}
+	],
+	"midpoint": [76, 25],
+	"goal_post": [188, 23],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Vertical dodge discipline: canyon air traffic — Bullet Bills fly flat lanes while Banzai Bills own the high lane and Paratroopas dive the gaps — teaches players to read THREE threat altitudes at once before committing a jump.",
+		"beat_sheet": [
+			"Beat 1 — The launch ledge: a short flat start with one low Bullet Bill lane; players learn the 'step, wait, dash' cadence of bill timing on narrow cocoa ledges.",
+			"Beat 2 — The Paratroopa gauntlet: three hopping Koopa Paratroopas patrol the gaps; shells kicked off ledges become bridges, but a mistimed kick drops a teammate into the canyon.",
+			"Beat 3 — The Banzai corridor: two giant Banzai Bills sweep the high lanes near the ON/OFF trick blocks — the dragon coin route is a timing puzzle, not a climb.",
+			"Beat 4 — The goal mesa: the final mesa pairs a Paratroopa with a low bill lane; teams either shell-ride the dive or sprint under the bill before it locks altitude."
+		],
+		"signature_set_piece": "The shell ferry: one player parks a Paratroopa on a ledge while another rides its descending bounce across the widest gap — a moving-platform trick built entirely from enemy AI.",
+		"callback": "Bill-lane altitude reading is reused in Fudge Depths' ceiling spikes, and the shell ferry previews Wendy's pipe-decoy elevator gimmick."
+	}
+}

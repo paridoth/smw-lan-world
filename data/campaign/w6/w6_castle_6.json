@@ -1,0 +1,63 @@
+{
+	"id": "w6_castle_6",
+	"display_name": "Wendy Castle",
+	"world": 6,
+	"biome": "castle",
+	"size_tiles": [112, 36],
+	"spawns": {"default": [5, 31]},
+	"solids": [
+		[0, 32, 30, 4],
+		[40, 32, 22, 4],
+		[70, 30, 14, 6],
+		[92, 32, 20, 4],
+		[58, 26, 6, 2],
+		[84, 27, 6, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[32, 29, 4],
+		[64, 28, 4],
+		[86, 25, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 12, "ty": 28, "meta": {}},
+		{"type": "question", "tx": 13, "ty": 28, "meta": {"reward_type": "coin"}},
+		{"type": "on_off", "tx": 60, "ty": 25, "meta": {}},
+		{"type": "dotted", "tx": 62, "ty": 25, "meta": {}},
+		{"type": "brick", "tx": 88, "ty": 24, "meta": {}}
+	],
+	"coins": [
+		[12, 27], [14, 27],
+		[33, 28],
+		[61, 24],
+		[89, 23]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 16, "ty": 16, "variant": "thwomp"},
+		{"type": "castle", "tx": 24, "ty": 31, "variant": "dry_bones"},
+		{"type": "castle", "tx": 44, "ty": 17, "variant": "thwomp"},
+		{"type": "castle", "tx": 52, "ty": 31, "variant": "bony_beetle"},
+		{"type": "bullet_bill", "tx": 54, "ty": 30, "variant": "bullet"},
+		{"type": "castle", "tx": 60, "ty": 24, "variant": "dry_bones"},
+		{"type": "castle", "tx": 74, "ty": 29, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 96, "ty": 18, "variant": "thwomp"},
+		{"type": "castle", "tx": 104, "ty": 31, "variant": "dry_bones"}
+	],
+	"midpoint": [72, 29],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "koopaling_b", "tx": 88, "ty": 26, "archetype": "pipe_decoy"},
+	"intent_brief": {
+		"mechanic_to_teach": "Decoy reading: Wendy hides and swaps among decoy pipes — the stage teaches teams to identify the TRUE pipe by tell-tales (she surfaces mid-hop, not mid-steam), a lesson the whole castle's layout is built around.",
+		"beat_sheet": [
+			"Beat 1 — The frost gate: Thwomp slams plus Dry Bones escorts open the courtyard; teams learn slam cadence before any deception starts.",
+			"Beat 2 — The decoy pipe yard: three pipes stand in the courtyard and two puff steam on a loop; only careful observers note which one NEVER pops its head.",
+			"Beat 3 — The bullet bridge: a bill-launcher guards the moat crossing over ON/OFF trick steps; shells kicked at the launcher jam its reload for the team's crossing window.",
+			"Beat 4 — Wendy's arena: the 'pipe_decoy' archetype hops between arena pipes with fire breath; the winning read is chasing the pipe where her hop lands LATE — the decoys vanish on schedule."
+		],
+		"signature_set_piece": "The steam bluff: two players bait decoy-pipe hops from opposite sides while the third flanks the real pipe mid-hop — Wendy's fire breath whiffs over the decoy pair.",
+		"callback": "Wendy's late-hop tell becomes the pattern teams reuse against Iggy's clones in World 7, and the moat shell-jam trick returns in Roy's rematch balcony."
+	}
+}
