@@ -85,7 +85,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M65 — World 7: Valley of Bowser
 - [x] M66 — Star Road (5 Secret Stages)
 - [x] M67 — Special World (8 Expert Stages + Autumn Reward)
-- [ ] M68 — Automated Campaign Exit & Graph-Reachability Audit
+- [x] M68 — Automated Campaign Exit & Graph-Reachability Audit
 
 ## Phase 9: 16-bit SNES Art, Parallax & Retro Audio
 - [ ] M69 — 16x16 SNES Tilesets & Auto-Tiling

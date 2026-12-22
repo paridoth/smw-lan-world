@@ -38,7 +38,7 @@ const WORLD_1_STAGES: Array[Dictionary] = [
 		"biome": "meadow",
 		"file": "res://data/campaign/w1/w1_4_pipe_garden.json",
 		"overworld_node": "ow_w1_4",
-		"edges": ["ow_w1_castle"],
+		"edges": ["ow_w1_castle", "ow_w1_palace"],
 	},
 	{
 		"stage_id": "w1_yellow_palace",
@@ -46,7 +46,7 @@ const WORLD_1_STAGES: Array[Dictionary] = [
 		"biome": "meadow",
 		"file": "res://data/campaign/w1/w1_yellow_palace.json",
 		"overworld_node": "ow_w1_palace",
-		"edges": ["ow_w1_5"],
+		"edges": ["ow_w1_castle"],
 		"is_secret": true,
 	},
 	{
@@ -82,7 +82,7 @@ const WORLD_2_STAGES: Array[Dictionary] = [
 		"biome": "sky",
 		"file": "res://data/campaign/w2/w2_3_donut_bridges.json",
 		"overworld_node": "ow_w2_3",
-		"edges": ["ow_w2_ghost", "ow_w2_5"],
+		"edges": ["ow_w2_ghost", "ow_w2_secret", "ow_w2_5"],
 	},
 	{
 		"stage_id": "w2_ghost_house_1",
@@ -159,7 +159,7 @@ const WORLD_3_STAGES: Array[Dictionary] = [
 		"biome": "sky",
 		"file": "res://data/campaign/w3/w3_4_sky_bridge.json",
 		"overworld_node": "ow_w3_4",
-		"edges": ["ow_w3_5"],
+		"edges": ["ow_w3_5", "ow_w3_palace"],
 	},
 	{
 		"stage_id": "w3_5_secret_cavern",
