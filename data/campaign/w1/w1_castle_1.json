@@ -1,0 +1,59 @@
+{
+	"id": "w1_castle",
+	"display_name": "Iggy Castle",
+	"world": 1,
+	"biome": "castle",
+	"size_tiles": [96, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 20, 4],
+		[26, 30, 18, 4],
+		[52, 27, 12, 7],
+		[64, 22, 8, 3],
+		[76, 30, 20, 4],
+		[8, 10, 6, 2],
+		[34, 8, 6, 2]
+	],
+	"slopes": [],
+	"one_ways": [
+		[46, 27, 3],
+		[70, 26, 4]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 16, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 17, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 30, "ty": 25, "meta": {}},
+		{"type": "on_off", "tx": 60, "ty": 24, "meta": {}}
+	],
+	"coins": [
+		[28, 29], [29, 29],
+		[55, 26], [56, 26],
+		[71, 24], [72, 24]
+	],
+	"dragon_coins": [],
+	"enemies": [
+		{"type": "castle", "tx": 10, "ty": 12, "variant": "thwomp"},
+		{"type": "galoomba", "tx": 14, "ty": 29, "variant": ""},
+		{"type": "castle", "tx": 36, "ty": 10, "variant": "thwomp"},
+		{"type": "castle", "tx": 31, "ty": 29, "variant": "dry_bones"},
+		{"type": "castle", "tx": 40, "ty": 29, "variant": "bony_beetle"},
+		{"type": "castle", "tx": 56, "ty": 26, "variant": "dry_bones"},
+		{"type": "castle", "tx": 80, "ty": 29, "variant": "dry_bones"}
+	],
+	"midpoint": [48, 29],
+	"goal_post": null,
+	"secret_exit": null,
+	"boss": {"type": "koopaling_a", "tx": 86, "ty": 26, "archetype": "tilter"},
+	"intent_brief": {
+		"mechanic_to_teach": "Castle grammar: ceiling Thwomp slams frame timed hops, Dry Bones rise from the debris, and Iggy tilts the arena floor in the finale.",
+		"beat_sheet": [
+			"Beat 1 — Thwomp overture: two slamblocking Thwomps hang over the entry corridor and first chasm; players learn to read slam timing before committing to jumps.",
+			"Beat 2 — The rubble run: Dry Bones patrol between collapsed pillars while an on/off block bridge flickers over a debris pit — castle hazards teach patience between slams.",
+			"Beat 3 — Tilt preview terrace: the raised terrace with Bony Beetles introduces elevation pressure and falling debris before the throne room doors.",
+			"Beat 4 — Iggy's arena: a wide throne hall where koopaling_a 'tilter' archetypes rock the floor; every slam-jump lesson from beats 1-2 pays off in the boss duel."
+		],
+		"signature_set_piece": "The slam-and-dash window: sprinting under a Thwomp's ceiling slam, vaulting the debris pit exactly on the rebound frame — the castle's defining rhythm, framed by throne-hall silhouettes.",
+		"callback": "Iggy's tilt-arena physics return as recurring boss gimmicks across Worlds 1-4 castles, and Thwomp timing is reused in later fortress corridors."
+	}
+}

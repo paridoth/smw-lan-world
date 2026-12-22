@@ -1,0 +1,59 @@
+{
+	"id": "w1_yellow_palace",
+	"display_name": "Yellow Switch Palace",
+	"world": 1,
+	"biome": "meadow",
+	"size_tiles": [72, 34],
+	"spawns": {"default": [5, 29]},
+	"solids": [
+		[0, 30, 72, 4],
+		[18, 26, 6, 4],
+		[40, 26, 8, 4],
+		[52, 18, 10, 3]
+	],
+	"slopes": [],
+	"one_ways": [
+		[12, 26, 4],
+		[28, 23, 5],
+		[44, 21, 5]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "brick", "tx": 10, "ty": 26, "meta": {}},
+		{"type": "brick", "tx": 11, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 34, "ty": 25, "meta": {}},
+		{"type": "question", "tx": 35, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "switch_palace", "tx": 57, "ty": 16, "meta": {"palace_color": "yellow", "is_giant_switch": true}}
+	],
+	"coins": [
+		[13, 24], [14, 24], [15, 24],
+		[29, 21], [30, 21], [31, 21],
+		[45, 19], [46, 19], [47, 19],
+		[53, 16], [54, 16], [61, 16]
+	],
+	"dragon_coins": [
+		[30, 20],
+		[46, 18],
+		[58, 14]
+	],
+	"enemies": [
+		{"type": "galoomba", "tx": 22, "ty": 25, "variant": ""},
+		{"type": "galoomba", "tx": 37, "ty": 25, "variant": ""},
+		{"type": "koopa", "tx": 48, "ty": 17, "variant": "yellow"}
+	],
+	"midpoint": [20, 29],
+	"goal_post": [66, 29],
+	"secret_exit": null,
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "A joyful bonus rush whose payoff is the Giant Yellow Switch: stomp it to unlock yellow dotted blocks everywhere in Worlds 1-2.",
+		"beat_sheet": [
+			"Beat 1 — Coin confetti entry: a short celebratory corridor of coin bricks and one-way puffs teaches that palace rooms reward greed at speed.",
+			"Beat 2 — Bounce stairway: stacked one-ways and blocks form a rising bounce chain; the Yellow Koopa on the upper deck punishes rushing without rhythm.",
+			"Beat 3 — The Giant Switch chamber: the giant yellow button sits atop the far tower under a coin arc — the whole room is built as a staircase to its silhouette.",
+			"Beat 4 — Stomp and exit: stomping the giant switch fires the palace unlock; the goal post door opens for the victory lap back to Pipe Garden's world."
+		],
+		"signature_set_piece": "The Giant Switch stomp: a full-screen beat where the colossal yellow button is the skyline itself — one stomp, a shower of coins, and every yellow dotted block in Worlds 1-2 blinking awake.",
+		"callback": "The unlocked yellow blocks reappear as shortcuts in later World 1 stages and re-frame Pipe Garden's secret route as the intended fast path."
+	}
+}

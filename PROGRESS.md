@@ -76,8 +76,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M58 — Non-Blocking Pause Menu & Host Rules Editor
 
 ## Phase 8: Full Handcrafted Campaign Worlds
-- [~] M59 — World 1: Yoshi's Meadow
-- [ ] M60 — World 2: Donut Highlands
+- [x] M59 — World 1: Yoshi's Meadow
+- [~] M60 — World 2: Donut Highlands
 - [ ] M61 — World 3: Vanilla Caverns
 - [ ] M62 — World 4: Twin Bridges & Skyways
 - [ ] M63 — World 5: Forest of Illusion

@@ -314,14 +314,14 @@ static func instantiate_stage(data: Dictionary, world_offset: Vector2 = Vector2.
 		dragon_coins.add_child(coin_node)
 		dc_index += 1
 
-	if data.has("midpoint") and (data["midpoint"] as Array).size() >= 2:
+	if data.get("midpoint") is Array and (data["midpoint"] as Array).size() >= 2:
 		var m: Array = data["midpoint"]
 		var gate: Area2D = load("res://scripts/world/midpoint_gate.gd").new()
 		gate.set("stage_id", stage_id)
 		gate.position = _tile_center(_as_int(m[0]), _as_int(m[1]))
 		root.add_child(gate)
 
-	if data.has("goal_post") and (data["goal_post"] as Array).size() >= 2:
+	if data.get("goal_post") is Array and (data["goal_post"] as Array).size() >= 2:
 		var g: Array = data["goal_post"]
 		var post: Area2D = load("res://scripts/world/goal_post.gd").new()
 		post.set("stage_id", stage_id)
@@ -400,7 +400,11 @@ static func _make_enemy(enemy_type: String, variant: String) -> CharacterBody2D:
 			"ghost", "castle", "water":
 				node.set("variant", variant)
 			"koopa":
-				node.set("koopa_color", variant)
+				if variant == "paratroopa":
+					node.set("koopa_color", "green")
+					node.set("has_wings", true)
+				elif variant != "":
+					node.set("koopa_color", variant)
 			"galoomba":
 				node.set("has_parachute", variant == "paragoomba")
 	return node

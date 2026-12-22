@@ -1,0 +1,78 @@
+{
+	"id": "w1_4",
+	"display_name": "Pipe Garden",
+	"world": 1,
+	"biome": "meadow",
+	"size_tiles": [180, 34],
+	"spawns": {"default": [6, 29]},
+	"solids": [
+		[0, 30, 180, 4],
+		[30, 27, 2, 3],
+		[68, 26, 2, 4],
+		[118, 27, 2, 3],
+		[92, 22, 12, 2],
+		[104, 24, 8, 2],
+		[160, 28, 20, 6]
+	],
+	"slopes": [],
+	"one_ways": [
+		[24, 25, 4],
+		[52, 22, 5],
+		[94, 20, 6],
+		[130, 24, 6]
+	],
+	"warps": [],
+	"blocks": [
+		{"type": "question", "tx": 14, "ty": 25, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 58, "ty": 26, "meta": {}},
+		{"type": "brick", "tx": 59, "ty": 26, "meta": {}},
+		{"type": "question", "tx": 60, "ty": 26, "meta": {"reward_type": "coin"}},
+		{"type": "brick", "tx": 112, "ty": 29, "meta": {}},
+		{"type": "brick", "tx": 113, "ty": 28, "meta": {}}
+	],
+	"coins": [
+		[53, 21], [54, 21], [55, 21],
+		[95, 19], [96, 19], [97, 19],
+		[131, 23], [132, 23],
+		[168, 27], [169, 27]
+	],
+	"dragon_coins": [
+		[54, 18],
+		[110, 21],
+		[140, 21],
+		[124, 29],
+		[170, 25]
+	],
+	"enemies": [
+		{"type": "galoomba", "tx": 20, "ty": 29, "variant": ""},
+		{"type": "piranha_plant", "tx": 30, "ty": 25, "variant": ""},
+		{"type": "koopa", "tx": 44, "ty": 29, "variant": "green"},
+		{"type": "galoomba", "tx": 66, "ty": 29, "variant": ""},
+		{"type": "piranha_plant", "tx": 68, "ty": 24, "variant": ""},
+		{"type": "rex", "tx": 84, "ty": 29, "variant": ""},
+		{"type": "piranha_plant", "tx": 118, "ty": 25, "variant": ""},
+		{"type": "koopa", "tx": 136, "ty": 29, "variant": "green"},
+		{"type": "galoomba", "tx": 150, "ty": 29, "variant": ""}
+	],
+	"midpoint": [90, 29],
+	"goal_post": [166, 27],
+	"secret_exit": {
+		"key_tx": 110,
+		"key_ty": 22,
+		"keyhole_tx": 176,
+		"keyhole_ty": 29,
+		"target_area": "w1_yellow_palace"
+	},
+	"boss": null,
+	"intent_brief": {
+		"mechanic_to_teach": "Piranha Plants as timing puzzles on pipes, and the first hidden Key & Keyhole secret exit into the Yellow Switch Palace.",
+		"beat_sheet": [
+			"Beat 1 — Garden stroll: three pipes with bobbing Piranha Plants teach pipe-timing hops; the first plant guards a coin cache overhead.",
+			"Beat 2 — The vine ledge: bouncing off the mid-pipe plant's head reaches a one-way hedge shelf holding Dragon Coin #1, teaching that plants cut both ways — hazard and trampoline.",
+			"Beat 3 — The hidden wall: a cracked brick stack near the raised terrace hides a sunken alcove with the KEY (Dragon Coin #2 sits guard); breaking through reveals the secret.",
+			"Beat 4 — Keyhole door: carrying the Key past the goal post to the far-right Keyhole opens the way into the Yellow Switch Palace — the reward route waits for the curious."
+		],
+		"signature_set_piece": "The plant-bounce reveal: stomping a Piranha Plant's head pops the player onto the hedge terrace where the KEY glints behind breakable brick — a secret exit that reads as garden magic, not menu logic.",
+		"callback": "Pipe-timing planted here returns as pressure in Castle 1's moat section; the palace this stage unlocks pays out the yellow dotted blocks used across Worlds 1-2."
+	}
+}
