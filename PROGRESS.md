@@ -10,8 +10,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M05 — Bidirectional Warp Portals (Pipes & Doors)
 - [x] M06 — Faithful SMW Core Player Physics & Area-Clamped Camera
 - [x] M07 — Smooth Multiplayer Player Sync & Configurable Interactions
-- [~] M08 — Synced Interactive World Objects
-- [ ] M09 — Stompable Test Enemy & Fast Respawn
+- [x] M08 — Synced Interactive World Objects
+- [~] M09 — Stompable Test Enemy & Fast Respawn
 - [ ] M10 — Lobby UI, Live HUD, `main.gd` & 2-Instance LAN Smoke Test
 
 ## Phase 2: Full SMW Movement, Physics & Terrain Mastery
