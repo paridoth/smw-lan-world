@@ -9,6 +9,15 @@ signal node_selected(node_id: String, stage_id: String)
 signal player_moved_to_node(peer_id: int, node_id: String)
 signal stage_entry_requested(peer_id: int, stage_id: String)
 signal friend_warp_requested(from_peer_id: int, target_peer_id: int, target_stage_id: String)
+signal unlock_animation_started(edge_key: String, style: String)
+signal unlock_animation_finished(edge_key: String, style: String)
+
+## Seconds a rising bridge / exploding boulder / emerging path animation takes.
+const UNLOCK_ANIM_DURATION: float = 0.9
+
+## edge_key ('from->to') -> {from: String, to: String, style: String,
+##                           progress: float (0..1), duration: float}
+var active_unlock_anims: Dictionary = {}
 
 ## Identifier for this map graph.
 var map_id: String = "main_overworld"
@@ -112,6 +121,79 @@ func _opposite_dir(dir: String) -> String:
 		"up": return "down"
 		"down": return "up"
 	return dir
+
+
+# ------------------------------------------------------- unlock animations
+
+## Connects `ws.exit_unlocked` so ANY friend clearing a stage or secret exit
+## automatically plays the rising bridge / exploding boulder / emerging path
+## animation for every newly-unlocked matching edge.
+func bind_world_state(ws: Node) -> void:
+	if ws == null:
+		return
+	var callback := Callable(self, "_on_world_exit_unlocked")
+	if not ws.is_connected("exit_unlocked", callback):
+		ws.connect("exit_unlocked", callback)
+
+## WorldState.exit_unlocked handler: starts unlock animations for all edges
+## gated by this stage/exit combination.
+func _on_world_exit_unlocked(stage_id: String, exit_type: String, _peer_id: int) -> void:
+	for edge in edges:
+		if String(edge.get("required_stage", "")) != stage_id:
+			continue
+		var required_exit := String(edge.get("required_exit", ""))
+		if required_exit == "" or required_exit == exit_type:
+			start_unlock_animation(edge)
+
+## Registers a rising-bridge / exploding-boulder / emerging-path animation for
+## `edge`. Returns the edge key ('from->to').
+func start_unlock_animation(edge: Dictionary) -> String:
+	var from_id := String(edge["from"])
+	var to_id := String(edge["to"])
+	var style := String(edge.get("style", "path"))
+	var edge_key := from_id + "->" + to_id
+	active_unlock_anims[edge_key] = {
+		"from": from_id,
+		"to": to_id,
+		"style": style,
+		"progress": 0.0,
+		"duration": UNLOCK_ANIM_DURATION,
+	}
+	emit_signal("unlock_animation_started", edge_key, style)
+	queue_redraw()
+	return edge_key
+
+## Advances every active unlock animation by `delta` seconds; finished
+## animations are removed and emit unlock_animation_finished.
+func step_unlock_animations(delta: float) -> void:
+	if active_unlock_anims.is_empty():
+		return
+	var any_active := false
+	for key in active_unlock_anims.keys():
+		var anim: Dictionary = active_unlock_anims[key]
+		var duration := maxf(float(anim["duration"]), 0.0001)
+		anim["progress"] = float(anim["progress"]) + delta / duration
+		if float(anim["progress"]) >= 1.0:
+			active_unlock_anims.erase(key)
+			emit_signal("unlock_animation_finished", String(key), String(anim["style"]))
+		else:
+			any_active = true
+	if any_active:
+		queue_redraw()
+
+## Visual reveal progress (0..1) for `edge`: animating progress while its
+## unlock animation plays, 1.0 once unlocked, 0.0 while still locked.
+func get_edge_reveal_progress(edge: Dictionary, world_state: Node = null) -> float:
+	var edge_key := String(edge["from"]) + "->" + String(edge["to"])
+	if active_unlock_anims.has(edge_key):
+		var anim: Dictionary = active_unlock_anims[edge_key]
+		return clampf(float(anim["progress"]), 0.0, 1.0)
+	if is_edge_unlocked(edge, world_state):
+		return 1.0
+	return 0.0
+
+func _process(delta: float) -> void:
+	step_unlock_animations(delta)
 
 
 # ------------------------------------------------------------------ movement
@@ -229,6 +311,10 @@ func _draw() -> void:
 			continue
 		var a: Vector2 = nodes[String(edge["from"])]["pos"]
 		var b: Vector2 = nodes[String(edge["to"])]["pos"]
+		var edge_key := String(edge["from"]) + "->" + String(edge["to"])
+		if active_unlock_anims.has(edge_key):
+			_draw_animating_edge(a, b, active_unlock_anims[edge_key])
+			continue
 		var color := Color(0.35, 0.35, 0.4, 0.5)
 		if is_edge_unlocked(edge, get_tree().root.get_node_or_null("WorldState")):
 			color = Color(0.85, 0.75, 0.3, 1.0)
@@ -248,6 +334,41 @@ func _draw() -> void:
 		draw_circle(pos, 8.0, color)
 		draw_circle(pos, 8.0, Color.BLACK, false, 1.5)
 	_draw_friend_pins()
+
+## Draws a partially revealed edge during its unlock animation: the route is
+## drawn up to lerp(a, b, progress) with a bright spark at the leading tip.
+## Style flavor: 'bridge' draws rising planks, 'boulder' a bursting flash,
+## 'path' a glowing line.
+func _draw_animating_edge(from: Vector2, to: Vector2, anim: Dictionary) -> void:
+	var progress := clampf(float(anim["progress"]), 0.0, 1.0)
+	var tip := from.lerp(to, progress)
+	var style := String(anim["style"])
+	match style:
+		"bridge":
+			draw_line(from, tip, Color(0.65, 0.45, 0.25, 1.0), 3.0)
+			var dir := (to - from).normalized()
+			var perp := dir.orthogonal()
+			# Rising planks trailing behind the leading tip.
+			var plank_count := int(progress * 8.0)
+			for i in range(1, plank_count + 1):
+				var t := float(i) / 8.0
+				if t > progress:
+					break
+				var center := from.lerp(to, t)
+				draw_line(center - perp * 4.0, center + perp * 4.0, Color(0.5, 0.32, 0.18, 1.0), 2.0)
+		"boulder":
+			draw_line(from, tip, Color(0.85, 0.75, 0.3, 1.0), 2.0)
+			# Bursting flash at the leading tip.
+			var burst := 4.0 + 6.0 * sin(progress * PI)
+			draw_circle(tip, burst, Color(1.0, 0.9, 0.5, 0.8))
+		"path":
+			# Glowing emerging path.
+			draw_line(from, tip, Color(0.95, 0.9, 0.6, 0.35), 5.0)
+			draw_line(from, tip, Color(1.0, 1.0, 0.85, 0.9), 1.5)
+		_:
+			draw_line(from, tip, Color(0.9, 0.85, 0.4, 1.0), 2.0)
+	# Bright spark circle at the leading tip of every animating edge.
+	draw_circle(tip, 3.0, Color(1.0, 1.0, 0.9, 0.9))
 
 func _draw_friend_pins() -> void:
 	# Group pins per node so multiple friends sharing a node get radial offsets.

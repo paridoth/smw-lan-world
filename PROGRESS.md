@@ -69,8 +69,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M51 — On-Demand `AreaManager` Streaming
 - [x] M52 — Interactive Overworld Map Engine
 - [x] M53 — Live Friend Pins & Warp-to-Friend
-- [~] M54 — Animated Path, Bridge & Boulder Unlocks
-- [ ] M55 — Sub-Maps & Star Road / Special World Transitions
+- [x] M54 — Animated Path, Bridge & Boulder Unlocks
+- [~] M55 — Sub-Maps & Star Road / Special World Transitions
 - [ ] M56 — Data-Driven `TileMapLayer` Stage Loader
 - [ ] M57 — Camera Zones, Auto-Scroll & Bonus Sub-Areas
 - [ ] M58 — Non-Blocking Pause Menu & Host Rules Editor
