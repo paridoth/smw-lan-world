@@ -47,7 +47,7 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 ## Phase 5: Classic SMW Enemy Bestiary
 - [x] M35 — `EnemyBase` Architecture & Combo Score Matrix
 - [x] M36 — Galoombas, Paragoombas & Rex
-- [~] M37 — Koopas, Beach Koopas & Paratroopas
+- [x] M37 — Koopas, Beach Koopas & Paratroopas
 - [ ] M38 — Piranha Plants, Jumping Piranhas & Munchers
 - [ ] M39 — Spiny, Buzzy Beetle, Lakitu & Swooper
 - [ ] M40 — Chargin' Chuck & Monty Mole
