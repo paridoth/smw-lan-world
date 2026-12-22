@@ -35,8 +35,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M26 — Power-Up & Mount Network Sync Audit
 
 ## Phase 4: Interactive Blocks, Switches, Secrets & Persistence
-- [~] M27 — Rotating Turn Blocks, Multi-Coin, Invisible & Vine Blocks
-- [ ] M28 — Blue & Silver P-Switches
+- [x] M27 — Rotating Turn Blocks, Multi-Coin, Invisible & Vine Blocks
+- [~] M28 — Blue & Silver P-Switches
 - [ ] M29 — ON/OFF Switches & Dotted Track/Block Toggles
 - [ ] M30 — Color Switch Palaces (Live Global World Unlock)
 - [ ] M31 — Midpoint Tape Gates, Goal Posts & Bonus Star Roulette
