@@ -3,6 +3,8 @@ class_name YoshiMount
 
 ## M23 — Yoshi Mount Core: ride, tongue grab/swallow/spit, damage-flee,
 ## and shell-swallow timing (classic SMW Yoshi behavior).
+## M24 — Shell powers: classic SMW Yoshi-color x shell-color matrix grants
+## fire breath, wing flap, and landing stomp abilities.
 ## Node origin sits at the FEET (like Player/TestEnemy), so riders can
 ## share coordinates cleanly.
 
@@ -11,6 +13,8 @@ signal mounted(rider_peer_id: int)
 signal dismounted(rider_peer_id: int)
 signal tongue_ate(item_kind: String)
 signal spat_item(item_kind: String, launch_vel: Vector2)
+signal fire_breath_spat(directions: Array)
+signal stomp_quake_triggered(center: Vector2, radius: float)
 signal started_fleeing()
 
 # --- Constants ---
@@ -22,6 +26,9 @@ const DISMOUNT_JUMP_VEL: float = -265.0
 const MOUTH_SWALLOW_TIME: float = 4.0
 # Mirrors Player.DAMAGE_INVULN (granted when Yoshi absorbs a hit).
 const RIDER_DAMAGE_INVULN: float = 1.6
+# M24 shell powers.
+const WING_FLAP_VEL_Y: float = -190.0
+const STOMP_QUAKE_RADIUS: float = 72.0
 
 # --- State ---
 var yoshi_color: String = "green"   # 'green', 'red', 'blue', 'yellow'
@@ -132,15 +139,89 @@ func try_tongue_grab(targets: Array) -> String:
 	return ""
 
 ## Fires the swallowed item forward. Returns the spat kind, or '' if empty.
+## M24: fire shells (red Yoshi or red_shell in mouth) breathe a 3-way spread
+## of fire instead of spitting the shell.
 func spit_mouth_item() -> String:
 	if mouth_contents == "":
 		return ""
+	var powers: Dictionary = get_active_shell_powers()
+	if bool(powers["fire"]):
+		var directions: Array = [
+			Vector2(float(facing) * 200.0, -45.0),
+			Vector2(float(facing) * 210.0, 0.0),
+			Vector2(float(facing) * 200.0, 45.0),
+		]
+		mouth_contents = ""
+		_mouth_timer = 0.0
+		fire_breath_spat.emit(directions)
+		return "fire_breath"
 	var spat := mouth_contents
 	mouth_contents = ""
 	_mouth_timer = 0.0
 	var vel := Vector2(float(facing) * 230.0, -40.0)
 	spat_item.emit(spat, vel)
 	return spat
+
+## Classic SMW Yoshi-color x shell-color power matrix. Returns
+## {fire: bool, wings: bool, stomp: bool} for the current mount state.
+func get_active_shell_powers() -> Dictionary:
+	if mouth_contents == "" or not mouth_contents.ends_with("_shell"):
+		return {"fire": false, "wings": false, "stomp": false}
+	var has_fire: bool = (yoshi_color == 'red') or (mouth_contents == 'red_shell')
+	var has_wings: bool = (yoshi_color == 'blue') or (mouth_contents == 'blue_shell')
+	var has_stomp: bool = (yoshi_color == 'yellow') or (mouth_contents == 'yellow_shell')
+	return {"fire": has_fire, "wings": has_wings, "stomp": has_stomp}
+
+## M24 wing ability: while ridden with the wings power active, gives the
+## rider an upward flap velocity. Returns true if the flap applied.
+func try_wing_flap() -> bool:
+	if state != "ridden" or rider == null:
+		return false
+	if not bool(get_active_shell_powers()["wings"]):
+		return false
+	var rv: Vector2 = rider.get("velocity")
+	rider.set("velocity", Vector2(rv.x, WING_FLAP_VEL_Y))
+	return true
+
+## M24 ground-pound stomp: defeats every live enemy within
+## STOMP_QUAKE_RADIUS of the mount. Returns the count defeated.
+func trigger_landing_stomp(enemies: Array = []) -> int:
+	if state != "ridden" or not bool(get_active_shell_powers()["stomp"]):
+		return 0
+	var defeated_count := 0
+	for t in enemies:
+		var node := t as Node2D
+		if node == null or bool(node.get("is_defeated")):
+			continue
+		if (node.global_position - global_position).length() > STOMP_QUAKE_RADIUS:
+			continue
+		node.set("is_defeated", true)
+		node.visible = false
+		if node.has_signal("defeated"):
+			node.defeated.emit(rider_peer_id, false)
+		defeated_count += 1
+	stomp_quake_triggered.emit(global_position, STOMP_QUAKE_RADIUS)
+	return defeated_count
+
+## M24: recolors the Yoshi (retint visuals) — used by shell-swallow flavor.
+func set_yoshi_color(color_name: String) -> void:
+	yoshi_color = color_name
+	_refresh_tint()
+
+func _refresh_tint() -> void:
+	if _body_visual == null:
+		return
+	_body_visual.color = _tint_for_color(yoshi_color)
+
+static func _tint_for_color(color_name: String) -> Color:
+	match color_name:
+		"red":
+			return Color("#e03830")
+		"blue":
+			return Color("#3878e8")
+		"yellow":
+			return Color("#f0d028")
+	return Color("#48c838") # green (default)
 
 ## Per-frame Yoshi logic: cooldown/mouth timers, rider follow, flee run,
 ## and idle gravity. Called by the world loop (tests drive it directly).
@@ -169,14 +250,7 @@ func step_yoshi(delta: float) -> void:
 
 ## Crisp retro Yoshi palette: tinted body, white belly, red saddle.
 func _build_visuals() -> void:
-	var tint := Color("#48c838") # green (default)
-	match yoshi_color:
-		"red":
-			tint = Color("#e03830")
-		"blue":
-			tint = Color("#3878e8")
-		"yellow":
-			tint = Color("#f0d028")
+	var tint := _tint_for_color(yoshi_color)
 
 	var visuals := Node2D.new()
 	visuals.name = "Visuals"

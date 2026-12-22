@@ -30,8 +30,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M21 — Super Mushroom, Fire Flower & Starman
 - [x] M22 — Cape Feather (Spin Attack, Takeoff, Glide & Dive-Bomb)
 - [x] M23 — Yoshi Mount Core (Ride, Tongue, Swallow & Flutter)
-- [~] M24 — 4 Yoshi Shell Powers & Color Variants
-- [ ] M25 — Baby Yoshi, Berries & Yoshi Wings Coin Heaven
+- [x] M24 — 4 Yoshi Shell Powers & Color Variants
+- [~] M25 — Baby Yoshi, Berries & Yoshi Wings Coin Heaven
 - [ ] M26 — Power-Up & Mount Network Sync Audit
 
 ## Phase 4: Interactive Blocks, Switches, Secrets & Persistence
