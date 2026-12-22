@@ -22,6 +22,13 @@ var total_exits_count: int = 0
 func is_switch_unlocked(color_name: String) -> bool:
 	return bool(switch_palaces.get(color_name, false))
 
+## True once this stage's exit of the given type has been unlocked (M31).
+func is_exit_unlocked(stage_id: String, exit_type: String = "normal") -> bool:
+	if not unlocked_exits.has(stage_id):
+		return false
+	var flags: Dictionary = unlocked_exits[stage_id]
+	return bool(flags.get(exit_type, false))
+
 # ------------------------------------------------------------------ unlock API
 
 ## Unlocks a Switch Palace live. Returns false when the color is unknown or
@@ -63,6 +70,25 @@ func _rpc_apply_switch_palace(color_name: String, peer_id: int) -> void:
 		return
 	switch_palaces[color_name] = true
 	emit_signal("switch_palace_unlocked", color_name, peer_id)
+
+# ------------------------------------------------------------------ exit unlock API (M31)
+
+## Unlocks a stage exit. Validates exit_type; returns false when the exit is
+## already unlocked (idempotent), true on a fresh unlock.
+func unlock_exit(stage_id: String, exit_type: String = "normal", peer_id: int = 1) -> bool:
+	if stage_id == "":
+		return false
+	if exit_type != "normal" and exit_type != "secret":
+		return false
+	if not unlocked_exits.has(stage_id):
+		unlocked_exits[stage_id] = {"normal": false, "secret": false}
+	var flags: Dictionary = unlocked_exits[stage_id]
+	if bool(flags.get(exit_type, false)):
+		return false
+	flags[exit_type] = true
+	total_exits_count += 1
+	emit_signal("exit_unlocked", stage_id, exit_type, peer_id)
+	return true
 
 # ------------------------------------------------------------------ reset
 
