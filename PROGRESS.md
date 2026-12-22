@@ -42,10 +42,10 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M31 — Midpoint Tape Gates, Goal Posts & Bonus Star Roulette
 - [x] M32 — Key & Keyhole Secret Exits
 - [x] M33 — Dragon Coins & Exit Progress Trackers
-- [~] M34 — `WorldState` JSON Save / Load & Backup System
+- [x] M34 — `WorldState` JSON Save / Load & Backup System
 
 ## Phase 5: Classic SMW Enemy Bestiary
-- [ ] M35 — `EnemyBase` Architecture & Combo Score Matrix
+- [~] M35 — `EnemyBase` Architecture & Combo Score Matrix
 - [ ] M36 — Galoombas, Paragoombas & Rex
 - [ ] M37 — Koopas, Beach Koopas & Paratroopas
 - [ ] M38 — Piranha Plants, Jumping Piranhas & Munchers

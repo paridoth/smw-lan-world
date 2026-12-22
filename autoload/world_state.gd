@@ -9,6 +9,13 @@ signal exit_unlocked(stage_id: String, exit_type: String, unlocked_by_peer: int)
 signal dragon_coin_collected(stage_id: String, coin_index: int)
 signal stage_all_dragon_coins_collected(stage_id: String)
 signal world_state_synced()
+signal world_saved(save_path: String)
+signal world_loaded(save_path: String)
+
+## Bump when the save-file schema changes.
+const SAVE_VERSION: int = 1
+## Default directory (under user://) for world saves.
+const SAVE_DIR: String = "user://saves"
 
 ## Every stage hides exactly this many Dragon Coins (SMW convention).
 const DRAGON_COINS_PER_STAGE: int = 5
@@ -162,3 +169,111 @@ func reset_state() -> void:
 	unlocked_exits.clear()
 	dragon_coins.clear()
 	total_exits_count = 0
+
+# ------------------------------------------------------------ save/load (M34)
+
+## Serializes the current world progress (plus optional party rules) into a
+## plain Dictionary suitable for JSON.stringify().
+func to_save_dict(party_rules: Dictionary = {}) -> Dictionary:
+	return {
+		"version": SAVE_VERSION,
+		"saved_unix": Time.get_unix_time_from_system(),
+		"switch_palaces": switch_palaces.duplicate(true),
+		"unlocked_exits": unlocked_exits.duplicate(true),
+		"dragon_coins": dragon_coins.duplicate(true),
+		"total_exits_count": total_exits_count,
+		"party_rules": party_rules.duplicate(true),
+	}
+
+## Restores state from a save dictionary. Returns false when the dict is
+## malformed (missing version or switch_palaces).
+func from_save_dict(data: Dictionary) -> bool:
+	if not data.has("version"):
+		return false
+	if not data.has("switch_palaces"):
+		return false
+	reset_state()
+	var saved_switches: Dictionary = data["switch_palaces"]
+	for key in saved_switches:
+		if switch_palaces.has(str(key)):
+			switch_palaces[key] = bool(saved_switches[key])
+	var saved_exits: Dictionary = data.get("unlocked_exits", {})
+	unlocked_exits.clear()
+	for key in saved_exits:
+		if saved_exits[key] is Dictionary:
+			var flags: Dictionary = (saved_exits[key] as Dictionary).duplicate(true)
+			unlocked_exits[str(key)] = flags
+	var saved_coins: Dictionary = data.get("dragon_coins", {})
+	dragon_coins.clear()
+	for key in saved_coins:
+		if saved_coins[key] is Array:
+			var indices: Array[int] = []
+			for element in saved_coins[key]:
+				indices.append(int(element))
+			dragon_coins[str(key)] = indices
+	total_exits_count = 0
+	for key in unlocked_exits:
+		var flags: Dictionary = unlocked_exits[key]
+		if bool(flags.get("normal", false)):
+			total_exits_count += 1
+		if bool(flags.get("secret", false)):
+			total_exits_count += 1
+	emit_signal("world_state_synced")
+	return true
+
+## Sanitized save-file path for `world_name` under SAVE_DIR.
+func get_save_path(world_name: String) -> String:
+	var safe := world_name.strip_edges()
+	if safe.is_empty():
+		safe = "world"
+	var chars: PackedStringArray = PackedStringArray()
+	for i in range(safe.length()):
+		var c := safe[i]
+		if c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-.":
+			chars.append(c)
+		else:
+			chars.append("_")
+	return SAVE_DIR + "/" + "".join(chars) + ".json"
+
+## Writes the current state to `file_path` as pretty-printed JSON, keeping an
+## atomic `.bak` backup of any previous file. Returns a Godot Error code.
+func save_to_file(file_path: String, party_rules: Dictionary = {}) -> Error:
+	var dir_path := ProjectSettings.globalize_path(file_path.get_base_dir())
+	if not DirAccess.dir_exists_absolute(dir_path):
+		DirAccess.make_dir_recursive_absolute(dir_path)
+	if FileAccess.file_exists(file_path):
+		var existing := FileAccess.open(file_path, FileAccess.READ)
+		if existing != null:
+			var backup := FileAccess.open(file_path + ".bak", FileAccess.WRITE)
+			if backup != null:
+				backup.store_buffer(existing.get_buffer(existing.get_length()))
+			existing.close()
+	var file := FileAccess.open(file_path, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_string(JSON.stringify(to_save_dict(party_rules), "\t"))
+	file.close()
+	emit_signal("world_saved", file_path)
+	return OK
+
+## Loads a save from `file_path`, transparently falling back to the `.bak`
+## backup when the primary file is missing or corrupt. Returns the parsed
+## dictionary (or {} on failure).
+func load_from_file(file_path: String) -> Dictionary:
+	var candidates: Array[String] = [file_path]
+	if not file_path.ends_with(".bak"):
+		candidates.append(file_path + ".bak")
+	for candidate in candidates:
+		if not FileAccess.file_exists(candidate):
+			continue
+		var file := FileAccess.open(candidate, FileAccess.READ)
+		if file == null:
+			continue
+		var text := file.get_as_text()
+		file.close()
+		var parsed: Variant = JSON.parse_string(text)
+		if parsed is Dictionary:
+			if from_save_dict(parsed):
+				emit_signal("world_loaded", file_path)
+				return parsed
+	return {}
