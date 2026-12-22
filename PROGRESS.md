@@ -63,10 +63,10 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M47 — Koopaling Archetypes A
 - [x] M48 — Koopaling Archetypes B
 - [x] M49 — Big Boo Boss
-- [~] M50 — Final Boss: Clown Car Showdown & LAN Credits
+- [x] M50 — Final Boss: Clown Car Showdown & LAN Credits
 
 ## Phase 7: Playable Overworld Map & Area Streaming
-- [ ] M51 — On-Demand `AreaManager` Streaming
+- [~] M51 — On-Demand `AreaManager` Streaming
 - [ ] M52 — Interactive Overworld Map Engine
 - [ ] M53 — Live Friend Pins & Warp-to-Friend
 - [ ] M54 — Animated Path, Bridge & Boulder Unlocks
