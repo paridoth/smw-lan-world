@@ -26,6 +26,18 @@ const SPIN_JUMP_VEL_PSPEED: float = -290.0
 const COYOTE_TIME: float = 0.10
 const JUMP_BUFFER_TIME: float = 0.12
 
+# --- M09: fast respawn, no game over ---
+const RESPAWN_DELAY: float = 1.5
+const RESPAWN_INVULN: float = 1.5
+var is_dead: bool = false
+var respawn_timer: float = 0.0
+var invuln_timer: float = 0.0
+var respawn_pos: Vector2 = Vector2.ZERO
+var _area_bounds: Rect2 = Rect2()
+
+signal player_defeated(peer_id: int)
+signal player_respawned(peer_id: int, pos: Vector2)
+
 # --- Player state (network-syncable in M07) ---
 var peer_id: int = 1
 var player_name: String = "Player"
@@ -123,6 +135,7 @@ func configure(p_peer_id: int, p_name: String, p_color: Color, p_local: bool, ar
 
 ## Clamps this player's camera strictly to the destination area's world bounds.
 func apply_area_camera_limits(area_bounds: Rect2) -> void:
+	_area_bounds = area_bounds
 	var camera := get_node_or_null("Camera2D") as Camera2D
 	if camera == null:
 		return
@@ -134,6 +147,7 @@ func apply_area_camera_limits(area_bounds: Rect2) -> void:
 ## Moves this player into another area slot (warp arrival): resets motion and re-clamps the camera.
 func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -> void:
 	current_area_id = area_id
+	respawn_pos = world_pos
 	velocity = Vector2.ZERO
 	is_spinning = false
 	is_skidding = false
@@ -144,6 +158,10 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 ## jump_held, spin_pressed, down, interact_pressed. Used by _physics_process,
 ## tests, and (in M07) remote-peer replay.
 func simulate_step(delta: float, input: Dictionary) -> void:
+	step_respawn(delta)
+	if is_dead:
+		return
+
 	var move_x := clampf(float(input.get("move_x", 0.0)), -1.0, 1.0)
 	var run_held := bool(input.get("run", false))
 	var jump_pressed := bool(input.get("jump_pressed", false))
@@ -216,12 +234,46 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 	if is_on_floor():
 		is_spinning = false
 
+	# --- Pit fall: falling past the area floor triggers fast-respawn defeat ---
+	if _area_bounds.size.y > 0.0 and global_position.y > _area_bounds.end.y + 48.0:
+		trigger_defeat()
+
 	# --- Warp portal interaction (Down / Interact) ---
 	if down_held or bool(input.get("interact_pressed", false)):
 		_try_warp(bool(down_held), bool(input.get("interact_pressed", false)))
 
 	_update_anim_state()
 	_refresh_visual_state(delta)
+
+# ------------------------------------------------------------------ M09 fast respawn
+
+## Enters the dead state with a short defeat hop. Returns false if already dead
+## or currently invulnerable.
+func trigger_defeat() -> bool:
+	if is_dead or invuln_timer > 0.0:
+		return false
+	is_dead = true
+	respawn_timer = RESPAWN_DELAY
+	velocity = Vector2(0.0, -180.0)
+	is_spinning = false
+	anim_state = "dead"
+	player_defeated.emit(peer_id)
+	return true
+
+## Advances defeat/invulnerability timers and performs the fast respawn.
+func step_respawn(delta: float) -> void:
+	if invuln_timer > 0.0:
+		invuln_timer = maxf(0.0, invuln_timer - delta)
+	if is_dead:
+		respawn_timer -= delta
+		if respawn_timer <= 0.0:
+			is_dead = false
+			invuln_timer = RESPAWN_INVULN
+			global_position = respawn_pos
+			velocity = Vector2.ZERO
+			is_spinning = false
+			anim_state = "idle"
+			player_respawned.emit(peer_id, respawn_pos)
 
 # ------------------------------------------------------------ network sync (M07)
 
