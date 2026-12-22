@@ -40,8 +40,8 @@ Status Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Verified & Committed
 - [x] M29 — ON/OFF Switches & Dotted Track/Block Toggles
 - [x] M30 — Color Switch Palaces (Live Global World Unlock)
 - [x] M31 — Midpoint Tape Gates, Goal Posts & Bonus Star Roulette
-- [~] M32 — Key & Keyhole Secret Exits
-- [ ] M33 — Dragon Coins & Exit Progress Trackers
+- [x] M32 — Key & Keyhole Secret Exits
+- [~] M33 — Dragon Coins & Exit Progress Trackers
 - [ ] M34 — `WorldState` JSON Save / Load & Backup System
 
 ## Phase 5: Classic SMW Enemy Bestiary
