@@ -56,6 +56,9 @@ jobs:
           echo "$HOME/godot" >> "$GITHUB_PATH"
           echo "GODOT_BIN=$HOME/godot/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
 
+      - name: Godot project import
+        run: godot --headless --path . --import --quit || true
+
       - name: Run regression suite (headless)
         run: ./scripts/run_tests.sh
 

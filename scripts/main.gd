@@ -58,6 +58,7 @@ func _ready() -> void:
 
 	players_root = Node2D.new()
 	players_root.name = "PlayersRoot"
+	players_root.z_index = 10
 	add_child(players_root)
 
 	stage_root = Node2D.new()
@@ -318,7 +319,6 @@ func _on_start_campaign_requested(player_name: String, room_name: String, port: 
 	_campaign_mode = true
 	_stage_mode = "campaign"
 	_host_lan(player_name, room_name, port, rules)
-	_build_world()
 	lobby_ui.hide()
 	game_hud.show()
 	if not load_campaign_stage(0):

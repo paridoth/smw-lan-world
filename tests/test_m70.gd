@@ -3,7 +3,7 @@ extends SceneTree
 ## M70 — Multi-layer parallax backdrops per biome. Verifies:
 ##   - ParallaxBgBuilder builds valid 3-layer Parallax2D rigs for all 9
 ##     biomes + the autumn variant of each
-##   - every layer has a non-null 256x144 texture and repeat_size.x == 256
+##   - every layer has a non-null 256x144 texture scaled 2.5x and repeat_size.x == 640
 ##   - scroll_scale.x strictly increases Far < Mid < Near per rig
 ##   - meadow/castle/cave/autumn-meadow produce visually distinct pixels
 ##   - all rigs free cleanly with zero script errors
@@ -57,9 +57,10 @@ func _physics_process(_delta: float) -> bool:
 				_check(sc.x > prev_x, "%s: layer %d scroll_scale.x increasing" % [tag, i])
 				prev_x = sc.x
 				var rs: Vector2 = layer.repeat_size
-				_check(rs.x == 256.0 and rs.y == 0.0, "%s: repeat_size (256,0)" % tag)
+				_check(rs.x == 640.0 and rs.y == 0.0, "%s: repeat_size (640,0)" % tag)
 				_check(layer.get_child_count() == 1, "%s: layer sprite child" % tag)
 				var spr: Sprite2D = layer.get_child(0)
+				_check(spr.scale == Vector2(2.5, 2.5), "%s: layer sprite scale 2.5x" % tag)
 				var tex := spr.texture
 				_check(tex != null, "%s: layer texture non-null" % tag)
 				if tex != null:

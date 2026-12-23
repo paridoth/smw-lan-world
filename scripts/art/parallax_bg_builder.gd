@@ -38,10 +38,11 @@ static func build_parallax(biome: String, autumn: bool = false) -> Node2D:
 		var layer := Parallax2D.new()
 		layer.name = LAYER_NAMES[i]
 		layer.scroll_scale = scales[i]
-		layer.repeat_size = Vector2(TEX_W, 0) ## seamless horizontal repeat
+		layer.repeat_size = Vector2(640, 0) ## seamless horizontal repeat at 2.5x scale (256 * 2.5)
 		var spr := Sprite2D.new()
 		spr.name = "LayerSprite"
 		spr.centered = false
+		spr.scale = Vector2(2.5, 2.5) ## 256x144 texture -> 640x360 viewport
 		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		spr.texture = ImageTexture.create_from_image(_layer_image(biome, autumn, i))
 		layer.add_child(spr)
