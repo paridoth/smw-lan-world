@@ -8,10 +8,39 @@ const PLAYER_SCRIPT_PATH := "res://scripts/player/player.gd"
 const LOBBY_UI_SCRIPT_PATH := "res://scripts/ui/lobby_ui.gd"
 const GAME_HUD_SCRIPT_PATH := "res://scripts/ui/game_hud.gd"
 
+# Playable Integration Pass — data-driven stage pipeline scripts. Preloaded by
+# path (headless-safe: never rely on the global-class cache). Static helpers
+# are called directly through these constants.
+const StageLoaderScript := preload("res://scripts/world/stage_loader.gd")
+const CampaignManifestScript := preload("res://scripts/campaign/campaign_manifest.gd")
+const ParallaxBgBuilderScript := preload("res://scripts/art/parallax_bg_builder.gd")
+const DisplayScalerScript := preload("res://scripts/art/display_scaler.gd")
+# AI Frontier host node script (instantiated at runtime).
+const AiFrontierManagerScript := preload("res://scripts/gen/ai_frontier_manager.gd")
+
+## StageData biome -> AudioManager theme id.
+const BIOME_MUSIC: Dictionary = {
+	"meadow": "meadow", "plains": "forest", "cavern": "cave", "sky": "sky",
+	"water": "water", "ghost": "ghost", "castle": "castle", "star": "star",
+	"special": "special",
+}
+
 var world_root: Node2D = null
 var players_root: Node2D = null
+var stage_root: Node2D = null
 var lobby_ui: CanvasLayer = null
 var game_hud: CanvasLayer = null
+
+# Playable Integration Pass state.
+var _frontier_manager: Node = null
+var _pause_overlay: CanvasLayer = null
+var _crt_overlay: CanvasLayer = null
+var _crt_on: bool = false
+var _campaign_mode: bool = false
+var _stage_mode: String = ""          # 'campaign' | 'frontier' | ''
+var _stage_index: int = -1
+## stage_id -> display_name overrides for HUD area labels (campaign stages).
+var _hud_area_names: Dictionary = {}
 
 var _net: Node = null        # NetworkManager autoload
 var _registry: Node = null   # AreaRegistry autoload
@@ -31,8 +60,14 @@ func _ready() -> void:
 	players_root.name = "PlayersRoot"
 	add_child(players_root)
 
+	stage_root = Node2D.new()
+	stage_root.name = "StageRoot"
+	add_child(stage_root)
+
 	lobby_ui = (load(LOBBY_UI_SCRIPT_PATH) as GDScript).new()
 	lobby_ui.host_requested.connect(_on_host_requested)
+	lobby_ui.start_campaign_requested.connect(_on_start_campaign_requested)
+	lobby_ui.start_frontier_requested.connect(_on_start_frontier_requested)
 	lobby_ui.join_requested.connect(_on_join_requested)
 	add_child(lobby_ui)
 
@@ -160,6 +195,9 @@ func _refresh_roster() -> void:
 # ------------------------------------------------------------------ per-frame
 
 func _physics_process(delta: float) -> void:
+	# Pause / Stage Switcher overlay toggle (Start on Steam Deck, Escape).
+	if Input.is_action_just_pressed("pause") and not bool(_net.get("is_dedicated_server")):
+		_toggle_pause_overlay()
 	var local_player := _get_local_player()
 	if local_player == null or _net == null:
 		return
@@ -174,7 +212,9 @@ func _update_hud_for_local(player_node: Node2D) -> void:
 		return
 	var area_id: String = str(player_node.get("current_area_id"))
 	var display_name := area_id
-	if _registry != null and _registry.has_area(area_id):
+	if _hud_area_names.has(area_id):
+		display_name = str(_hud_area_names[area_id])
+	elif _registry != null and _registry.has_area(area_id):
 		display_name = str(_registry.get_area(area_id).get("display_name", area_id))
 	var coins := 0
 	var info: Dictionary = _net.players.get(int(player_node.get("peer_id")), {})
@@ -251,16 +291,47 @@ func _on_server_disconnected() -> void:
 # ------------------------------------------------------------------ lobby actions
 
 func _on_host_requested(player_name: String, room_name: String, port: int, rules: Dictionary) -> void:
+	if _host_lan(player_name, room_name, port, rules):
+		_build_world()
+		_sync_player_nodes()
+		lobby_ui.hide()
+		game_hud.show()
+
+## Shared LAN-host path. Returns true when hosting succeeded. Used by the
+## M10 host button AND the new campaign/frontier launch buttons WITHOUT
+## double-firing (lobby only emits one signal per press).
+func _host_lan(player_name: String, room_name: String, port: int, rules: Dictionary) -> bool:
+	if bool(_net.is_hosting):
+		return true
 	var err: Error = _net.host_game(player_name, port, room_name, false)
 	if err != OK:
 		lobby_ui.call("set_status", "Host failed (port %d in use?)." % port)
-		return
+		return false
 	_net.set_party_rules(rules)
 	_net.start_lan_broadcast(port)
-	_build_world()
 	_sync_player_nodes()
+	return true
+
+func _on_start_campaign_requested(player_name: String, room_name: String, port: int, rules: Dictionary) -> void:
+	if _campaign_mode and _stage_index >= 0:
+		return # guard against double-run
+	_campaign_mode = true
+	_stage_mode = "campaign"
+	_host_lan(player_name, room_name, port, rules)
+	_build_world()
 	lobby_ui.hide()
 	game_hud.show()
+	if not load_campaign_stage(0):
+		lobby_ui.call("set_status", "Failed to load World 1-1.")
+
+func _on_start_frontier_requested(_player_name: String, port: int) -> void:
+	_stage_mode = "frontier"
+	if not bool(_net.is_hosting):
+		_host_lan("Host", str(_net.room_name), int(port), _net.party_rules)
+	lobby_ui.hide()
+	game_hud.show()
+	if not load_frontier_stage(0):
+		lobby_ui.call("set_status", "Failed to curate AI frontier stage.")
 
 func _on_join_requested(address: String, player_name: String, port: int) -> void:
 	lobby_ui.call("set_status", "Connecting to %s:%d ..." % [address, port])
@@ -270,3 +341,197 @@ func _on_join_requested(address: String, player_name: String, port: int) -> void
 
 func _on_warp_to_friend_requested(target_peer_id: int) -> void:
 	_net.request_warp_to_friend(target_peer_id)
+
+# -------------------------------------------------- playable stage pipeline
+
+## Loads + activates handcrafted campaign stage `stage_index` (0 = World 1-1
+## Yoshi's Meadow) from CampaignManifestScript.get_all_stage_paths() — all 65 stages.
+func load_campaign_stage(stage_index: int) -> bool:
+	var paths: Array[String] = CampaignManifestScript.get_all_stage_paths()
+	if stage_index < 0 or stage_index >= paths.size():
+		return false
+	var data: Dictionary = StageLoaderScript.load_stage_json(paths[stage_index])
+	if data.is_empty():
+		return false
+	_stage_mode = "campaign"
+	_stage_index = stage_index
+	return _activate_stage(data)
+
+## Curates (host) and activates AI Frontier stage `frontier_index`.
+func load_frontier_stage(frontier_index: int) -> bool:
+	if _frontier_manager == null:
+		_frontier_manager = AiFrontierManagerScript.new()
+		_frontier_manager.name = "AiFrontierManager"
+		add_child(_frontier_manager)
+	var record: Dictionary = _frontier_manager.call("host_get_or_generate_stage", frontier_index)
+	if record.is_empty():
+		return false
+	_stage_mode = "frontier"
+	_stage_index = frontier_index
+	return _activate_stage(record["stage_data"] as Dictionary)
+
+## Core activation: swaps the active StageRoot child for `data` with 16-bit
+## tile visuals + parallax, plays biome music, teleports the local player to
+## the spawn point, refreshes the HUD, and wires GoalPost stage completion.
+func _activate_stage(data: Dictionary) -> bool:
+	if stage_root == null or data.is_empty():
+		return false
+	# Clear any previous active stage (and its parallax backdrop).
+	for child in stage_root.get_children():
+		stage_root.remove_child(child)
+		child.free()
+	# M69 16x16 auto-tiled TileVisuals art overlay + M67 autumn palette.
+	data["tile_visuals"] = true
+	var world_state := get_node_or_null("/root/WorldState") as Node
+	if world_state != null:
+		data["autumn"] = bool(world_state.get("autumn_palette_unlocked"))
+	var biome := str(data.get("biome", "meadow"))
+	# Parallax backdrop behind the stage (child order = draw order).
+	stage_root.add_child(ParallaxBgBuilderScript.build_parallax(biome, bool(data.get("autumn", false))))
+	var stage: Node2D = StageLoaderScript.instantiate_stage(data)
+	if stage == null:
+		return false
+	stage_root.add_child(stage)
+	# Wire the flagpole GoalPost: fanfare SFX + exit unlock + next-stage advance.
+	var stage_id := str(data.get("id", "stage"))
+	var display_name := str(data.get("display_name", stage_id))
+	_hud_area_names[stage_id] = display_name
+	_connect_goal_post(stage)
+	# Biome music + SFX area context.
+	var audio := get_node_or_null("/root/AudioManager") as Node
+	if audio != null:
+		audio.call("set_current_area", stage_id)
+		if BIOME_MUSIC.has(biome):
+			audio.call("play_area_music", str(BIOME_MUSIC[biome]))
+	# Spawn + camera: teleport the local player into the fresh stage.
+	var size_tiles: Array = data.get("size_tiles", [40, 34])
+	var bounds := Rect2(Vector2.ZERO, Vector2(float(int(size_tiles[0])) * 16.0, float(int(size_tiles[1])) * 16.0))
+	var spawn: Array = (data.get("spawns", {}) as Dictionary).get("default", [4, 30])
+	var spawn_pos := Vector2(float(int(spawn[0])) * 16.0 + 8.0, float(int(spawn[1])) * 16.0)
+	var local_player := _get_local_player()
+	if local_player != null:
+		local_player.call("teleport_to_area", stage_id, spawn_pos, bounds)
+		var camera := local_player.get_node_or_null("Camera2D") as Camera2D
+		if camera != null and camera.is_inside_tree():
+			camera.make_current()
+		_update_hud_for_local(local_player)
+	elif game_hud != null:
+		game_hud.call("update_local_stats", display_name, 0, 0.0)
+	return true
+
+## Finds GoalPost children in a fresh stage and advances to the next stage.
+func _connect_goal_post(stage: Node) -> void:
+	for child in stage.get_children():
+		if child.has_signal("stage_cleared"):
+			child.connect("stage_cleared",
+				func(_peer_id: int, cleared_stage: String, _bonus: int, _bg: bool) -> void:
+					_on_campaign_stage_cleared(cleared_stage))
+		if child.get_child_count() > 0 and not (child is Area2D):
+			_connect_goal_post(child)
+
+func _on_campaign_stage_cleared(_stage_id: String) -> void:
+	var audio := get_node_or_null("/root/AudioManager") as Node
+	if audio != null:
+		audio.call("play_sfx", "goal_fanfare") # '' area = global fanfare
+	var world_state := get_node_or_null("/root/WorldState") as Node
+	if world_state != null:
+		world_state.call("unlock_exit", _stage_id, "normal", _local_peer_id())
+	if _stage_mode == "frontier":
+		call_deferred("_advance_to", _stage_index + 1)
+	elif _stage_mode == "campaign":
+		var paths: Array[String] = CampaignManifestScript.get_all_stage_paths()
+		if _stage_index < paths.size() - 1:
+			call_deferred("_advance_to", _stage_index + 1)
+
+func _advance_to(index: int) -> void:
+	if _stage_mode == "frontier":
+		load_frontier_stage(index)
+	else:
+		load_campaign_stage(index)
+
+# ---------------------------------------------- pause / stage switcher overlay
+
+## Gamepad-navigable Pause / Stage Switcher (Start on Steam Deck, Escape).
+## Buttons: Resume, Next Stage, Previous Stage, Endless Star Road (AI),
+## Toggle CRT Filter, Return to Lobby.
+func _toggle_pause_overlay() -> void:
+	if _pause_overlay == null:
+		_build_pause_overlay()
+	var opening := not _pause_overlay.visible
+	_pause_overlay.visible = opening
+	if opening:
+		(_pause_overlay.get_node("Center/VBox/ResumeButton") as Button).grab_focus()
+
+func _build_pause_overlay() -> void:
+	_pause_overlay = CanvasLayer.new()
+	_pause_overlay.name = "PauseOverlay"
+	_pause_overlay.layer = 20
+	_pause_overlay.visible = false
+	var dim := ColorRect.new()
+	dim.color = Color(0.0, 0.0, 0.0, 0.55)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pause_overlay.add_child(dim)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.name = "Center"
+	_pause_overlay.add_child(center)
+	var panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("#101820")
+	sb.border_color = Color("#f8d830")
+	sb.set_border_width_all(2)
+	sb.set_content_margin_all(16)
+	panel.add_theme_stylebox_override("panel", sb)
+	center.add_child(panel)
+	var box := VBoxContainer.new()
+	box.name = "VBox"
+	box.add_theme_constant_override("separation", 6)
+	panel.add_child(box)
+	var title := Label.new()
+	title.text = "PAUSE / STAGE SWITCHER"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 12)
+	title.add_theme_color_override("font_color", Color("#f8d830"))
+	box.add_child(title)
+	_add_pause_button(box, "ResumeButton", "Resume", _toggle_pause_overlay)
+	_add_pause_button(box, "NextStageButton", "Next Stage",
+		func() -> void: _switch_stage(1))
+	_add_pause_button(box, "PrevStageButton", "Previous Stage",
+		func() -> void: _switch_stage(-1))
+	_add_pause_button(box, "FrontierButton", "Endless Star Road (AI)",
+		func() -> void: load_frontier_stage(0); _toggle_pause_overlay())
+	_add_pause_button(box, "CrtButton", "Toggle CRT Filter",
+		func() -> void:
+			if _crt_overlay == null:
+				_crt_overlay = DisplayScalerScript.create_crt_overlay(false)
+				add_child(_crt_overlay)
+			_crt_on = not _crt_on
+			DisplayScalerScript.set_crt_enabled(_crt_overlay, _crt_on))
+	_add_pause_button(box, "LobbyButton", "Return to Lobby",
+		func() -> void:
+			_toggle_pause_overlay()
+			lobby_ui.show()
+			game_hud.hide())
+	add_child(_pause_overlay)
+
+func _is_crt_active() -> bool:
+	return _crt_on
+
+func _switch_stage(direction: int) -> void:
+	_toggle_pause_overlay()
+	if _stage_mode == "":
+		return
+	if _stage_mode == "campaign":
+		var paths: Array[String] = CampaignManifestScript.get_all_stage_paths()
+		load_campaign_stage(clampi(_stage_index + direction, 0, paths.size() - 1))
+	else:
+		load_frontier_stage(maxi(0, _stage_index + direction))
+
+func _add_pause_button(parent: VBoxContainer, node_name: String, text: String, handler: Callable) -> void:
+	var button := Button.new()
+	button.name = node_name
+	button.text = text
+	button.focus_mode = Control.FOCUS_ALL
+	button.pressed.connect(handler)
+	parent.add_child(button)

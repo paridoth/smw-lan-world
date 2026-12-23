@@ -81,6 +81,7 @@ func ensure_actions() -> void:
 		if not InputMap.has_action(action_name):
 			InputMap.add_action(action_name)
 	_apply_defaults(true)
+	_ensure_ui_gamepad_bindings()
 
 # ---------------------------------------------------------------- construction helpers
 
@@ -92,13 +93,18 @@ static func _key_event(code: Key) -> InputEventKey:
 static func _joy_button_event(button_index: JoyButton) -> InputEventJoypadButton:
 	var ev := InputEventJoypadButton.new()
 	ev.button_index = button_index
+	# Steam Deck / Steam Input exposes virtual pads on non-zero slots; binding
+	# device = -1 (ALL_DEVICES) guarantees EVERY gamepad slot is recognized.
+	ev.device = -1
 	return ev
 
 static func _joy_motion_event(axis_index: JoyAxis, direction: int) -> InputEventJoypadMotion:
 	var ev := InputEventJoypadMotion.new()
 	ev.axis = axis_index
-	# Deadzone: the event fires once the stick passes +/- STICK_DEADZONE.
-	ev.axis_value = -STICK_DEADZONE if direction < 0 else STICK_DEADZONE
+	ev.device = -1 # ALL_DEVICES (Steam Deck virtual gamepads)
+	# Full +/-1.0 thresholds: Godot 4 applies the action's configured deadzone
+	# (see _apply_defaults -> InputMap.action_set_deadzone) on top of this.
+	ev.axis_value = -1.0 if direction < 0 else 1.0
 	return ev
 
 func _apply_defaults(only_missing: bool = true) -> void:
@@ -118,6 +124,58 @@ func _apply_defaults(only_missing: bool = true) -> void:
 		if DEFAULT_JOY_AXIS_BINDINGS.has(source):
 			for pair in DEFAULT_JOY_AXIS_BINDINGS[source]:
 				InputMap.action_add_event(action_name, _joy_motion_event(pair[0] as JoyAxis, int(pair[1])))
+		# Godot 4 registers stick/trigger deadzones per action; without this the
+		# Steam Deck left stick & analog triggers never register motion events.
+		if DEFAULT_JOY_AXIS_BINDINGS.has(source):
+			InputMap.action_set_deadzone(action_name, STICK_DEADZONE)
+
+# ---------------------------------------------------------------- Steam Deck UI gamepad support
+
+## Godot's built-in UI actions -> joypad button bindings so the Steam Deck /
+## Steam Input virtual pad can drive EVERY menu (lobby, pause overlay,
+## settings). Idempotent: only appends events that aren't present yet.
+const UI_JOY_BUTTON_BINDINGS: Dictionary = {
+	"ui_accept": [JOY_BUTTON_A],
+	"ui_cancel": [JOY_BUTTON_B],
+	"ui_left": [JOY_BUTTON_DPAD_LEFT],
+	"ui_right": [JOY_BUTTON_DPAD_RIGHT],
+	"ui_up": [JOY_BUTTON_DPAD_UP],
+	"ui_down": [JOY_BUTTON_DPAD_DOWN],
+}
+
+## Built-in UI actions -> left-stick axis bindings ([axis, direction] pairs).
+const UI_JOY_AXIS_BINDINGS: Dictionary = {
+	"ui_left": [[JOY_AXIS_LEFT_X, -1]],
+	"ui_right": [[JOY_AXIS_LEFT_X, 1]],
+	"ui_up": [[JOY_AXIS_LEFT_Y, -1]],
+	"ui_down": [[JOY_AXIS_LEFT_Y, 1]],
+}
+
+func _ensure_ui_gamepad_bindings() -> void:
+	for action_name in UI_JOY_BUTTON_BINDINGS:
+		if not InputMap.has_action(str(action_name)):
+			InputMap.add_action(str(action_name))
+	for action_name in UI_JOY_BUTTON_BINDINGS:
+		var existing_buttons: Array[int] = []
+		for ev in InputMap.action_get_events(str(action_name)):
+			if ev is InputEventJoypadButton:
+				existing_buttons.append(int((ev as InputEventJoypadButton).button_index))
+		for button in UI_JOY_BUTTON_BINDINGS[action_name]:
+			if not existing_buttons.has(int(button)):
+				InputMap.action_add_event(str(action_name), _joy_button_event(button as JoyButton))
+	for action_name in UI_JOY_AXIS_BINDINGS:
+		var existing_axes: Array = []
+		for ev in InputMap.action_get_events(str(action_name)):
+			if ev is InputEventJoypadMotion:
+				var motion := ev as InputEventJoypadMotion
+				existing_axes.append([int(motion.axis), signf(motion.axis_value)])
+		for pair in UI_JOY_AXIS_BINDINGS[action_name]:
+			var axis := int((pair as Array)[0])
+			var direction := int((pair as Array)[1])
+			if not existing_axes.has([axis, direction]):
+				InputMap.action_add_event(str(action_name), _joy_motion_event(axis as JoyAxis, direction))
+	for action_name in UI_JOY_AXIS_BINDINGS:
+		InputMap.action_set_deadzone(str(action_name), STICK_DEADZONE)
 
 func _action_binding_is_empty(action_name: String) -> bool:
 	if not InputMap.has_action(action_name):

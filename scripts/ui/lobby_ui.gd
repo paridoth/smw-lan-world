@@ -5,6 +5,11 @@ extends CanvasLayer
 
 signal host_requested(player_name: String, room_name: String, port: int, rules: Dictionary)
 signal join_requested(address: String, player_name: String, port: int)
+# Playable Integration Pass: new launch paths (Part 1 of 2) — existing signals above stay intact for M10.
+signal start_campaign_requested(player_name: String, room_name: String, port: int, rules: Dictionary)
+signal start_frontier_requested(player_name: String, port: int)
+
+var _primary_button: Button = null
 
 const RULE_KEYS: Array[String] = [
 	"player_head_bounce",
@@ -27,21 +32,37 @@ var _status_label: Label
 func _ready() -> void:
 	layer = 10
 	_build_ui()
+	visibility_changed.connect(_on_visibility_changed)
+	_focus_primary.call_deferred()
 
 func _build_ui() -> void:
-	var root := Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(root)
+	# Crisp retro dark backdrop covering the whole viewport.
+	var backdrop := ColorRect.new()
+	backdrop.name = "Backdrop"
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	backdrop.color = Color(0.05, 0.04, 0.09, 1.0)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(backdrop)
+
+	# CenterContainer full-rect keeps the panel crisp & centered at 640x360,
+	# 1280x720 and 1280x800 (Steam Deck) without hard-coded positions.
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(center)
 
 	var panel := PanelContainer.new()
 	panel.name = "LobbyPanel"
-	panel.position = Vector2(160.0, 24.0)
-	panel.size = Vector2(320.0, 312.0)
-	root.add_child(panel)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.10, 0.09, 0.14)
+	sb.border_color = Color("#f8d830")
+	sb.set_border_width_all(2)
+	sb.set_content_margin_all(8)
+	panel.add_theme_stylebox_override("panel", sb)
+	center.add_child(panel)
 
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 5)
+	box.add_theme_constant_override("separation", 4)
 	box.add_theme_font_size_override("font_size", 8)
 	panel.add_child(box)
 
@@ -57,17 +78,25 @@ func _build_ui() -> void:
 	_ip_edit = _add_labeled_line_edit(box, "Join IP", "127.0.0.1")
 	_port_edit = _add_labeled_line_edit(box, "Port", "42420")
 
-	var buttons := HBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 8)
-	box.add_child(buttons)
-	var host_button := Button.new()
-	host_button.text = "Host LAN Party"
-	host_button.pressed.connect(_on_host_pressed)
-	buttons.add_child(host_button)
+	# Prominent gamepad-navigable launch buttons (Steam Deck A/B friendly).
+	var campaign_button := Button.new()
+	campaign_button.text = "Play Campaign (Solo / Host LAN)"
+	campaign_button.focus_mode = Control.FOCUS_ALL
+	campaign_button.pressed.connect(_on_campaign_pressed)
+	box.add_child(campaign_button)
+	_primary_button = campaign_button
+
+	var frontier_button := Button.new()
+	frontier_button.text = "Endless Star Road (AI Frontier)"
+	frontier_button.focus_mode = Control.FOCUS_ALL
+	frontier_button.pressed.connect(_on_frontier_pressed)
+	box.add_child(frontier_button)
+
 	var join_button := Button.new()
-	join_button.text = "Join IP"
+	join_button.text = "Join LAN IP"
+	join_button.focus_mode = Control.FOCUS_ALL
 	join_button.pressed.connect(_on_join_pressed)
-	buttons.add_child(join_button)
+	box.add_child(join_button)
 
 	var rules_title := Label.new()
 	rules_title.text = "Party Rules"
@@ -91,6 +120,12 @@ func _build_ui() -> void:
 	_status_label.text = "Ready."
 	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_status_label)
+
+	var footer := Label.new()
+	footer.text = "Steam Deck / Gamepad: D-Pad Navigate · A Select · B Back"
+	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	footer.add_theme_color_override("font_color", Color("#9a94b8"))
+	box.add_child(footer)
 
 # ------------------------------------------------------------------ public API
 
@@ -169,6 +204,23 @@ func _resolve_port() -> int:
 	if _port_edit != null and _port_edit.text.is_valid_int():
 		return maxi(1, int(_port_edit.text))
 	return 42420
+
+func _on_visibility_changed() -> void:
+	if visible:
+		_focus_primary.call_deferred()
+
+func _focus_primary() -> void:
+	if is_inside_tree() and is_instance_valid(_primary_button):
+		_primary_button.grab_focus()
+
+func _on_campaign_pressed() -> void:
+	# Single emit: main.gd hosts LAN inside the campaign handler (host_requested
+	# stays for legacy/M10 callers), so no double host_requested firing.
+	var rules := _collect_rules()
+	start_campaign_requested.emit(_name_edit.text, _room_edit.text, _resolve_port(), rules)
+
+func _on_frontier_pressed() -> void:
+	start_frontier_requested.emit(_name_edit.text, _resolve_port())
 
 func _on_host_pressed() -> void:
 	host_requested.emit(_name_edit.text, _room_edit.text, _resolve_port(), _collect_rules())

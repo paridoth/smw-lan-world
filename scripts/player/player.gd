@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Player
 
+const PlayerSpriteBuilder := preload("res://scripts/art/player_sprite_builder.gd")
+
 ## M06/M07 — Faithful SMW core player physics, area-clamped camera,
 ## 30Hz multiplayer state sync with smooth interpolation, and party-rule interactions.
 ## Node origin sits at the player's FEET (collision shape offset by half height),
@@ -179,6 +181,10 @@ var _fire_trim: ColorRect = null
 var _cape_strip: ColorRect = null
 var _eye_visual: ColorRect = null
 var _nameplate: Label = null
+# Playable Integration Pass: clean-room animated sprite rig (M71 builder).
+var _sprite: AnimatedSprite2D = null
+var _sprite_form: String = ""
+var _sprite_palette: int = -1
 
 # ------------------------------------------------------------------ lifecycle
 
@@ -242,6 +248,9 @@ func configure(p_peer_id: int, p_name: String, p_color: Color, p_local: bool, ar
 	var camera := get_node_or_null("Camera2D") as Camera2D
 	if camera != null:
 		camera.enabled = is_local_player
+		if is_local_player and camera.is_inside_tree():
+			camera.make_current()  # viewport ALWAYS follows the local player
+	_rebuild_player_sprite()
 	if _nameplate != null:
 		_nameplate.text = player_name
 	if _body_visual != null:
@@ -286,6 +295,11 @@ func teleport_to_area(area_id: String, world_pos: Vector2, area_bounds: Rect2) -
 	release_carried_item(true) # gentle drop before warping
 	global_position = world_pos
 	apply_area_camera_limits(area_bounds)
+	var camera := get_node_or_null("Camera2D") as Camera2D
+	if is_local_player and camera != null:
+		camera.enabled = true
+		if camera.is_inside_tree():
+			camera.make_current()
 
 ## Reference-counted water membership: entering sets swim state (and stashes the
 ## surface height for surface-escape jumps); leaving after the last volume clears.
@@ -449,6 +463,7 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 	if is_climbing:
 		if jump_pressed or spin_pressed:
 			# Hop off the vine/fence with a jump or spin jump.
+			_play_jump_sfx(spin_pressed)
 			is_climbing = false
 			velocity.y = SPIN_JUMP_VEL_BASE if spin_pressed else JUMP_VEL_BASE
 			is_spinning = spin_pressed
@@ -557,6 +572,7 @@ func simulate_step(delta: float, input: Dictionary) -> void:
 			cape_dive_energy = 0.0
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
+		_play_jump_sfx(spin_pressed)
 	elif not jump_held and velocity.y < 0.0:
 		pass  # early release handled by GRAVITY_NORMAL in the gravity pass below
 
@@ -1114,6 +1130,63 @@ func _build_visuals() -> void:
 	_bubble_visual.visible = false
 	add_child(_bubble_visual)
 
+	# Playable Integration Pass: hide the legacy ColorRect placeholder body
+	# visually (nodes & .color stay intact for M19-style tests), then attach
+	# the clean-room M71 animated sprite rig on top.
+	for placeholder in [_body_visual, _cap_visual, _fire_trim, _cape_strip, _eye_visual]:
+		(placeholder as ColorRect).self_modulate.a = 0.0
+	_rebuild_player_sprite(true)
+
+## Builds/replaces the 'Sprite' AnimatedSprite2D child for the current power
+## form & palette (no-op when already matching, unless force == true).
+func _rebuild_player_sprite(force: bool = false) -> void:
+	var form := power_state if PlayerSpriteBuilder.FORM_SIZES.has(power_state) else POWER_SMALL
+	var palette := peer_id % 16
+	if not force and _sprite != null and is_instance_valid(_sprite) \
+			and _sprite_form == form and _sprite_palette == palette:
+		return
+	if _sprite != null and is_instance_valid(_sprite):
+		_sprite.queue_free()
+	var spr := PlayerSpriteBuilder.build_animated_player_sprite(form, palette) as AnimatedSprite2D
+	if spr == null:
+		return
+	spr.name = "Sprite"
+	spr.position = Vector2(0.0, -14.0 if form != POWER_SMALL else -10.0)
+	add_child(spr)
+	_sprite = spr
+	_sprite_form = form
+	_sprite_palette = palette
+	_sync_sprite_playback()
+
+## Maps a gameplay anim_state onto the sprite rig's animation vocabulary and
+## keeps flip_h / playback in sync every frame.
+func _sync_sprite_playback() -> void:
+	if _sprite == null or not is_instance_valid(_sprite):
+		return
+	_sprite.flip_h = facing < 0
+	var anim := anim_state
+	if not PlayerSpriteBuilder.ANIMATIONS.has(anim):
+		match anim:
+			"slide":
+				anim = "crouch"
+			"cape_fly":
+				anim = "jump"
+			"bubble":
+				anim = "idle"
+			"dead":
+				anim = "crouch"
+			_:
+				anim = "idle"
+	var frames := _sprite.sprite_frames
+	if frames != null and frames.has_animation(anim) and _sprite.animation != anim:
+		_sprite.play(anim)
+
+## Retro SFX for jump/spin-jump (no-op when AudioManager is absent).
+func _play_jump_sfx(was_spin: bool) -> void:
+	var am := get_node_or_null("/root/AudioManager")
+	if am != null and am.has_method("play_sfx"):
+		am.call("play_sfx", "spin_jump" if was_spin else "jump", current_area_id)
+
 func _build_camera() -> void:
 	var camera := Camera2D.new()
 	camera.name = "Camera2D"
@@ -1161,6 +1234,7 @@ func _refresh_visuals() -> void:
 	if _cap_visual != null:
 		_cap_visual.color = Color("#f8f8f8") if power_state == POWER_FIRE \
 			else player_color.darkened(0.35)
+	_rebuild_player_sprite()  # swap the SpriteFrames rig when the form changes
 
 func _refresh_visual_state(delta: float) -> void:
 	if _body_visual == null:
@@ -1176,6 +1250,7 @@ func _refresh_visual_state(delta: float) -> void:
 	else:
 		_visual_root.rotation = 0.0
 		_body_visual.scale = Vector2.ONE
+	_sync_sprite_playback()  # keep flip_h + animation locked to gameplay state
 
 # ------------------------------------------------------------------ input bootstrap
 
