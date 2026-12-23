@@ -4,6 +4,32 @@ A **Super Mario World–complete (and beyond)** 2D platformer built in **Godot 4
 
 ---
 
+## 🚀 Install (Windows, Linux & Steam Deck)
+
+One-line installers — no build tools required:
+
+**Windows** (PowerShell, from a terminal in the repo folder or after downloading):
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/paridoth/smw-lan-world/master/installers/install-windows.ps1' -OutFile install-windows.ps1; .\install-windows.ps1"
+```
+(Or grab [`installers/install-windows.bat`](installers/install-windows.bat) and double-click it.)
+
+**Linux** (any distro — installs to `~/.local/share/smw-lan-world`, launcher at `~/.local/bin/smw-lan-world`):
+```bash
+curl -fsSL https://raw.githubusercontent.com/paridoth/smw-lan-world/master/installers/install-linux.sh | bash
+```
+Add `-- --server` to also enable the always-on dedicated server (`deploy/smw-lan-server.service`). Use `--uninstall` to remove.
+
+**Steam Deck (SteamOS)** — Desktop Mode terminal, then “Add to Steam”:
+```bash
+curl -fsSL https://raw.githubusercontent.com/paridoth/smw-lan-world/master/installers/install-steamdeck.sh | bash
+```
+Installs to `~/Applications/smw-lan-world` (immutable-rootfs friendly: zero sudo, zero pacman) and puts `SMW-LAN-World.desktop` on your Desktop for one right-click → **Add to Steam**.
+
+> Prefer to install from a local clone? Run `./installers/install-linux.sh`, `./installers/install-steamdeck.sh`, or `installers\install-windows.bat` from the repo — they detect the repo copy and skip downloads where possible.
+
+---
+
 ## Quick Start: Host / Join on LAN
 
 ### Requirements

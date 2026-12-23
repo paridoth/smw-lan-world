@@ -16,7 +16,9 @@
 # =============================================================================
 set -u
 
-PROJECT_DIR="/home/josh/projects/smw-lan-world"
+# Repo root is resolved relative to this script (works locally AND in CI),
+# overridable via SMW_PROJECT_DIR.
+PROJECT_DIR="${SMW_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
 # --- Resolve Godot binary: env GODOT_BIN -> known install -> PATH ------------
 resolve_godot() {

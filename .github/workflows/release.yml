@@ -1,0 +1,86 @@
+# =============================================================================
+# SMW LAN World — tagged release workflow
+#
+# Triggers on tags matching 'v*' (e.g. v1.0.0) plus manual runs.
+# Installs Godot 4.8-stable + export templates, runs the regression suite,
+# exports Linux x86_64 / Windows Desktop / Linux Dedicated Server via
+# export_presets.cfg, zips them and attaches everything to the GitHub Release.
+#
+# Asset names match what installers/install-linux.sh, install-steamdeck.sh
+# and install-windows.ps1 look for:
+#   smw-lan-world-linux-x86_64.zip
+#   smw-lan-world-windows-x86_64.zip
+#   smw-lan-server-linux-x86_64.zip
+# =============================================================================
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.8-stable"
+
+jobs:
+  release:
+    name: Test, export & publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot ${{ env.GODOT_VERSION }} + export templates
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/godot"
+          TEMPLATE_VER="$(printf '%s' "$GODOT_VERSION" | sed 's/-stable//')".stable
+          mkdir -p "$HOME/.local/share/godot/export_templates/$TEMPLATE_VER"
+
+          curl -fsSL -L \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" \
+            -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip 'Godot_v*_linux.x86_64' -d "$HOME/godot"
+          chmod +x "$HOME/godot/Godot_v${GODOT_VERSION}_linux.x86_64"
+          ln -sf "$HOME/godot/Godot_v${GODOT_VERSION}_linux.x86_64" "$HOME/godot/godot"
+
+          curl -fsSL -L \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz" \
+            -o /tmp/templates.zip
+          unzip -q /tmp/templates.zip 'templates/*' -d /tmp
+          mv /tmp/templates/* "$HOME/.local/share/godot/export_templates/$TEMPLATE_VER/"
+
+          echo "$HOME/godot" >> "$GITHUB_PATH"
+          echo "GODOT_BIN=$HOME/godot/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Run regression suite (headless)
+        run: ./scripts/run_tests.sh
+
+      - name: Export Linux x86_64
+        run: |
+          mkdir -p builds/linux builds/windows builds/server
+          godot --headless --path . --export-release "Linux x86_64" builds/linux/smw-lan-world.x86_64
+          cd builds/linux && zip -q "$GITHUB_WORKSPACE/smw-lan-world-linux-x86_64.zip" smw-lan-world.x86_64
+
+      - name: Export Windows Desktop
+        run: |
+          godot --headless --path . --export-release "Windows Desktop" builds/windows/smw-lan-world.exe
+          cd builds/windows && zip -q "$GITHUB_WORKSPACE/smw-lan-world-windows-x86_64.zip" smw-lan-world.exe
+
+      - name: Export Linux Dedicated Server
+        run: |
+          godot --headless --path . --export-release "Linux Dedicated Server" builds/server/smw-lan-server.x86_64
+          cd builds/server && zip -q "$GITHUB_WORKSPACE/smw-lan-server-linux-x86_64.zip" smw-lan-server.x86_64
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            smw-lan-world-linux-x86_64.zip
+            smw-lan-world-windows-x86_64.zip
+            smw-lan-server-linux-x86_64.zip
