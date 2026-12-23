@@ -76,6 +76,8 @@ func advance_timer(delta: float) -> void:
 	total_elapsed_sec += delta
 
 func notify_current_boss_defeated() -> Dictionary:
+	if not active:
+		return {}
 	if current_boss != null and is_instance_valid(current_boss):
 		current_boss.free()
 	var split_sec: float = wave_elapsed_sec

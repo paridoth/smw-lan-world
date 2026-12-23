@@ -131,8 +131,9 @@ func tick(delta: float) -> void:
 		hold_times[holder_peer_id] = t + delta
 		if target_hold_sec > 0.0 and t + delta >= target_hold_sec:
 			_finish_match("target_hold_reached")
-		elif remaining_sec <= 0.0:
-			_finish_match("time_expired")
+			return
+	if remaining_sec <= 0.0:
+		_finish_match("time_expired")
 
 
 ## Standings sorted descending by hold_time, tie-break peer_id ascending.

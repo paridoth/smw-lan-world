@@ -18,6 +18,8 @@ var castle_demolished: bool = false
 func bind_boss(boss: Node) -> void:
 	if boss == null or boss == _bound_boss:
 		return
+	if is_instance_valid(_bound_boss) and _bound_boss.has_signal("boss_defeated") and _bound_boss.is_connected("boss_defeated", _on_boss_defeated):
+		_bound_boss.disconnect("boss_defeated", _on_boss_defeated)
 	boss_node = boss
 	_bound_boss = boss
 	if boss_node.has_signal("boss_defeated"):
@@ -31,7 +33,8 @@ func player_enter_arena(peer_id: int) -> bool:
 		state = "active"
 		if boss_node != null:
 			boss_node.set("is_active", true)
-			boss_node.call("scale_for_players", active_peers.size())
+			if boss_node.has_method("scale_for_players"):
+				boss_node.call("scale_for_players", active_peers.size())
 		fight_started.emit(stage_id)
 	else:
 		if boss_node != null and boss_node.has_method("scale_for_players"):

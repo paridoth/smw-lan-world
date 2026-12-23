@@ -79,6 +79,8 @@ func step_koopa(delta: float, has_floor_ahead: bool = true) -> void:
 		# Winged Koopas hop horizontally, flapping upward off the floor.
 		if is_on_floor():
 			velocity.y = HOP_VEL_Y
+		else:
+			velocity.y = minf(velocity.y + GRAVITY * delta, MAX_FALL)
 		_fly_time += delta
 		velocity.x = WALK_SPEED * float(facing)
 		move_and_slide()

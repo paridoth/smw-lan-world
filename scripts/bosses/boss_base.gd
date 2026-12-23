@@ -23,6 +23,8 @@ func _ready() -> void:
 	super()
 
 func scale_for_players(player_count: int) -> void:
+	if is_defeated:
+		return
 	var clamped: int = maxi(1, player_count)
 	if clamped <= scaled_player_count:
 		return
